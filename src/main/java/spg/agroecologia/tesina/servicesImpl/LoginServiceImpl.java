@@ -18,9 +18,10 @@ public class LoginServiceImpl implements LoginService {
 	
 	@Autowired
 	private UsuarioRepository usuarioRepository;
-	
-	PasswordEncryptor encryptor = new BasicPasswordEncryptor();
 
+	PasswordEncryptor encryptor = new BasicPasswordEncryptor();
+	
+	private static final String ESTADO_HABILITADO = "1";
 
 	@Override
 	public Boolean login(LoginDTO login) throws BadRequestExc {
@@ -31,6 +32,10 @@ public class LoginServiceImpl implements LoginService {
 		Boolean coincidePassword = encryptor.checkPassword(login.getPassword(), usuario.getPassword());
 		if (!coincidePassword) {
 			throw new BadRequestExc("La clave ingresada para ese usuario es incorrecta.");
+		}
+		Boolean estaHabilitado = ESTADO_HABILITADO.equals(usuario.getEstado()) ? Boolean.TRUE : Boolean.FALSE;
+		if (!estaHabilitado) {
+			throw new BadRequestExc("El usuario no se encuentra habilitado.");
 		}
 		return true;
 	}

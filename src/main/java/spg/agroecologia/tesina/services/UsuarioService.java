@@ -17,7 +17,7 @@ public interface UsuarioService {
 	
 	public void deleteUsuarioByID(Long id);
 	
-	public Usuario updateUsuarioByID(Usuario t);
+	public Usuario updateStatusUsuarioByID(Usuario t);
 	
 	public Boolean existeEmailUsuario(String email);
 }

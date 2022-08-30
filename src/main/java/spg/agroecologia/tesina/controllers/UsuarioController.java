@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -76,6 +77,19 @@ public class UsuarioController {
 		}
 		Usuario u= this.usuarioService.saveUsuario(usuario);
 		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
+	}
+	
+	@ApiOperation(value = "Actualiza el estado de un usuario según su ID")
+	@PatchMapping("/updateStatusByID/{id}")
+	public ResponseEntity<UsuarioResponse> updateStatusByID(@PathVariable Long id) throws BadRequestExc {
+		log.info("Request received for Update [/usuarios/updateStatusByID/:id]");
+		this.usuarioValidation.validateID(id);
+		Optional<Usuario> u = this.usuarioService.getUsuario(id);
+		if (u.isPresent()) {
+			Usuario usuarioActualizado = this.usuarioService.updateStatusUsuarioByID(u.get());
+			return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(true, "Usuario actualizado", HttpStatus.OK, new ArrayList<>(Arrays.asList(usuarioActualizado))),HttpStatus.OK);
+		}
+		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(false, "Usuario no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
 	}
 	
 	

@@ -18,6 +18,10 @@ import spg.agroecologia.tesina.services.UsuarioService;
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
+	private static final String ESTADO_DESHABILITADO = "0";
+	private static final String ESTADO_HABILITADO = "1";
+	
+	
 	@Autowired
 	private UsuarioRepository repository;
 	
@@ -48,7 +52,8 @@ public class UsuarioServiceImpl implements UsuarioService {
 	}
 
 	@Override
-	public Usuario updateUsuarioByID(Usuario t) {
+	public Usuario updateStatusUsuarioByID(Usuario t) {
+		t.setEstado(t.getEstado().equals(ESTADO_DESHABILITADO) ? ESTADO_HABILITADO : ESTADO_DESHABILITADO);
 		return this.repository.save(t);
 	}
 

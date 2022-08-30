@@ -18,6 +18,6 @@ public class UsuarioDTO {
 	
 	private String password;
 	
-//	private String estado;
+	private String estado;
 	
 }
