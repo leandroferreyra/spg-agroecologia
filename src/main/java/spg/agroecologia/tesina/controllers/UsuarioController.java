@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -20,8 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dto.responses.UsuarioResponse;
 import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
@@ -66,19 +67,20 @@ public class UsuarioController {
 	}
 	
 	
-	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El usuario y el correo no deben estar utilizados.")
-	@PostMapping("/")
-	public ResponseEntity<UsuarioResponse> saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
-		log.info("Request received for POST [/usuarios/]");
-		this.usuarioValidation.validateUser(usuario);
-		Boolean existeEmailUsuario = this.usuarioService.existeEmailUsuario(usuario.getEmail());
-		if (existeEmailUsuario) {
-			throw new ConflictEmailExc("El email ya se encuentra registrado.");
-		}
-		Usuario u= this.usuarioService.saveUsuario(usuario);
-		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
-	}
+//	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El usuario y el correo no deben estar utilizados.")
+//	@PostMapping("/")
+//	public ResponseEntity<UsuarioResponse> saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
+//		log.info("Request received for POST [/usuarios/]");
+//		this.usuarioValidation.validateUser(usuario);
+//		Boolean existeEmailUsuario = this.usuarioService.existeEmailUsuario(usuario.getEmail());
+//		if (existeEmailUsuario) {
+//			throw new ConflictEmailExc("El email ya se encuentra registrado.");
+//		}
+//		Usuario u= this.usuarioService.saveUsuario(usuario);
+//		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
+//	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza el estado de un usuario según su ID")
 	@PatchMapping("/updateStatusByID/{id}")
 	public ResponseEntity<UsuarioResponse> updateStatusByID(@PathVariable Long id) throws BadRequestExc {
@@ -92,7 +94,7 @@ public class UsuarioController {
 		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(false, "Usuario no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
 	}
 	
-	
+	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Elimina un usuario según su ID")
 	@DeleteMapping("/deleteByID/{id}")
 	public ResponseEntity<UsuarioResponse> deleteByID(@PathVariable Long id) throws BadRequestExc {

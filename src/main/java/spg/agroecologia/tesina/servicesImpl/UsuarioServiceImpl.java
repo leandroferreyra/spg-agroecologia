@@ -1,20 +1,26 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
-import org.jasypt.util.password.BasicPasswordEncryptor;
-import org.jasypt.util.password.PasswordEncryptor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
+import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
+import spg.agroecologia.tesina.services.RolService;
 import spg.agroecologia.tesina.services.UsuarioService;
 
 @Service
+@Transactional
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
@@ -28,7 +34,11 @@ public class UsuarioServiceImpl implements UsuarioService {
 	@Autowired
 	private UsuarioDTOtoUsuario usuarioMapper;
 	
-	PasswordEncryptor encryptor = new BasicPasswordEncryptor();
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+	
+	@Autowired
+	RolService rolService;
 
 	@Override
 	public List<Usuario> getAllUsuarios() {
@@ -42,8 +52,15 @@ public class UsuarioServiceImpl implements UsuarioService {
 
 	@Override
 	public Usuario saveUsuario(UsuarioDTO t) {
-		t.setPassword(encryptor.encryptPassword(t.getPassword()));
-		return this.repository.save(this.usuarioMapper.map(t));
+		t.setPassword(passwordEncoder.encode(t.getPassword()));
+		Set<Rol> roles = new HashSet<>();
+		roles.add(rolService.getRolByNombre(RolNombre.ROLE_USER).get());
+		if (t.getRoles().contains("admin")) {
+			roles.add(rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get());
+		}
+		Usuario usuario = this.usuarioMapper.map(t);
+		usuario.setRoles(roles);
+		return this.repository.save(usuario);
 	}
 
 	@Override
@@ -59,11 +76,17 @@ public class UsuarioServiceImpl implements UsuarioService {
 
 	@Override
 	public Boolean existeEmailUsuario(String email) {
-		Usuario u = this.repository.findByEmail(email);
-		if (u != null) {
-			return true;
-		}
-		return false;
+//		Usuario u = this.repository.findByEmail(email);
+//		if (u != null) {
+//			return true;
+//		}
+//		return false;
+		return this.repository.existsByEmail(email);
+	}
+
+	@Override
+	public Optional<Usuario> getUsuarioByEmail(String email) {
+		return this.repository.findByEmail(email);
 	}
 
 

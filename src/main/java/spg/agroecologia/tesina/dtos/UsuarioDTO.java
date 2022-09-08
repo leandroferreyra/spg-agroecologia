@@ -1,6 +1,10 @@
 package spg.agroecologia.tesina.dtos;
 
 
+import java.util.HashSet;
+import java.util.Set;
+
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +22,9 @@ public class UsuarioDTO {
 	
 	private String password;
 	
+    @ApiModelProperty(value = "estado", hidden = true)
 	private String estado;
+	
+	private Set<String> roles = new HashSet<>();
 	
 }

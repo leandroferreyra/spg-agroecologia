@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.dto.responses;
+package spg.agroecologia.tesina.dtos.responses;
 
 import java.util.List;
 

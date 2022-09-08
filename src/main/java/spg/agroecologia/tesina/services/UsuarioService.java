@@ -13,6 +13,8 @@ public interface UsuarioService {
 	
 	public Optional<Usuario> getUsuario(Long id);
 	
+	public Optional<Usuario> getUsuarioByEmail(String email);
+	
 	public Usuario saveUsuario(UsuarioDTO t);
 	
 	public void deleteUsuarioByID(Long id);
@@ -20,4 +22,5 @@ public interface UsuarioService {
 	public Usuario updateStatusUsuarioByID(Usuario t);
 	
 	public Boolean existeEmailUsuario(String email);
+	
 }
