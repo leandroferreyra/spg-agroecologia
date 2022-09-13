@@ -14,12 +14,12 @@ import spg.agroecologia.tesina.entities.Usuario;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class UsuarioResponse {
+public class ResponseDTO {
 	
 	private Boolean ok;
 	private String mensaje;
 	private HttpStatus status;
-	private List<Usuario> usuarios;
+	private List<?> value;
 	
 
 }

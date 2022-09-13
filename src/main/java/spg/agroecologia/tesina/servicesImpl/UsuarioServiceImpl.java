@@ -10,7 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.enums.RolNombre;

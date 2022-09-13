@@ -4,8 +4,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.LoginDTO;
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.requests.LoginDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 

@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.dtos;
+package spg.agroecologia.tesina.dtos.requests;
 
 import java.util.Collection;
 
@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 public class JwtDTO {
 	
 	private String token;
-	private String bearer = "Bearer ";
+//	private String bearer = "Bearer ";
 	private String usuario;
 	private Collection<? extends GrantedAuthority> authorities;
 	

@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.dtos;
+package spg.agroecologia.tesina.dtos.requests;
 
 
 import lombok.AllArgsConstructor;

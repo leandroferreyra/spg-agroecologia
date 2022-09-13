@@ -1,0 +1,26 @@
+package spg.agroecologia.tesina.mappers;
+
+import org.springframework.stereotype.Component;
+
+import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
+import spg.agroecologia.tesina.entities.Quinta;
+
+
+@Component
+public class QuintaDTOToQuinta implements IMapper<QuintaDTO, Quinta> {
+
+	@Override
+	public Quinta map(QuintaDTO in) {
+		Quinta quinta = new Quinta();
+		quinta.setNombreQuinta(in.getNombreQuinta());
+		quinta.setNombreProductor(in.getNombreProductor());
+		quinta.setDireccionCompleta(in.getDireccionCompleta());
+		quinta.setComentarios(in.getComentarios());
+		quinta.setSuperficieAgroecologiaCampo(in.getSuperficieAgroecologiaCampo());
+		quinta.setSuperficieAgroecologiaInvernaculo(in.getSuperficieAgroecologiaInvernaculo());
+		quinta.setSuperficieTotalCampo(in.getSuperficieTotalCampo());
+		quinta.setSuperficieTotalInvernaculo(in.getSuperficieTotalInvernaculo());
+		return quinta;
+	}
+
+}

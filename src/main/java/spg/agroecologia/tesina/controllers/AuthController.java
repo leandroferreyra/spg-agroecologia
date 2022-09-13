@@ -2,6 +2,7 @@ package spg.agroecologia.tesina.controllers;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,10 +21,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.JwtDTO;
-import spg.agroecologia.tesina.dtos.LoginDTO;
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
-import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
+import spg.agroecologia.tesina.dtos.requests.JwtDTO;
+import spg.agroecologia.tesina.dtos.requests.LoginDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
@@ -56,9 +57,12 @@ public class AuthController {
 	@Autowired
 	private LoginValidation loginValidation;
 	
+	private static final String ESTADO_DESHABILITADO = "0";
+	private static final String ESTADO_HABILITADO = "1";
+	
 	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El usuario y el correo no deben estar utilizados.")
 	@PostMapping("/registro")
-	public ResponseEntity<UsuarioResponse> saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
+	public ResponseEntity<ResponseDTO> saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
 		log.info("Request received for POST [/register/]");
 		this.usuarioValidation.validateUser(usuario);
 		Boolean existeEmailUsuario = this.usuarioService.existeEmailUsuario(usuario.getEmail());
@@ -66,7 +70,7 @@ public class AuthController {
 			throw new ConflictEmailExc("El email ya se encuentra registrado.");
 		}
 		Usuario u= this.usuarioService.saveUsuario(usuario);
-		return new ResponseEntity<UsuarioResponse>(new UsuarioResponse(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
+		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
 	}
 	
 	@ApiOperation(value = "Login con email y password")
@@ -79,6 +83,10 @@ public class AuthController {
 		String jwt = jwtProvider.generateToken(auth);
 		UserDetails userDetails = (UserDetails) auth.getPrincipal();
 		JwtDTO jwtDTO = new JwtDTO(jwt, userDetails.getUsername(), userDetails.getAuthorities());
+		Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(login.getEmail());
+		if (usuario.get().getEstado().equals(ESTADO_DESHABILITADO)) {
+			throw new BadRequestExc("El email se encuentra deshabilitado.");
+		}
 		return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
 	}
 	

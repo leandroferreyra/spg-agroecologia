@@ -3,7 +3,7 @@ package spg.agroecologia.tesina.mappers;
 
 import org.springframework.stereotype.Component;
 
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 
 

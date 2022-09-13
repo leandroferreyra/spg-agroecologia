@@ -3,7 +3,7 @@ package spg.agroecologia.tesina.services;
 import java.util.List;
 import java.util.Optional;
 
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 
 

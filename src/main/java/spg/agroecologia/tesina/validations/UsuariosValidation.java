@@ -4,22 +4,13 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 
 @Slf4j
 @Component
 public class UsuariosValidation {
-	
-//	private static final log log = logFactory.getlog(UsuariosValidation.class);
-	
-//	public void validateParam(String param, Object paramType) throws BadRequestExc {
-//		if (StringUtils.isBlank((CharSequence) paramType)) {
-//			log.error("El parámetro "+param+" es obligatorio.");
-//			throw new BadRequestExc("El parámetro "+param+" es obligatorio.");
-//		}
-//	}
 	
 	public void validateUser(UsuarioDTO u) throws BadRequestExc {
 		if (StringUtils.isBlank(u.getEmail())) {
@@ -38,8 +29,8 @@ public class UsuariosValidation {
 	
 	public void validateID(Long id) throws BadRequestExc {
 		if (id == null) {
-			log.error("El parámetro 'Mail' es obligatorio.");
-			throw new BadRequestExc("El parámetro 'Mail' es obligatorio.");
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 	}
 
