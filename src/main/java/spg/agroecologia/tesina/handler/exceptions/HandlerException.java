@@ -8,6 +8,7 @@ import org.springframework.web.context.request.WebRequest;
 
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.models.ErrorDTO;
 
 
@@ -22,6 +23,11 @@ public class HandlerException {
 	@ExceptionHandler(ConflictEmailExc.class)
 	public ResponseEntity<ErrorDTO> handleConflictEmailException(ConflictEmailExc exc, WebRequest web) {
 		return new ResponseEntity<ErrorDTO>(new ErrorDTO(409, exc.getMessage(), web.getDescription(false)), HttpStatus.CONFLICT);
+	}
+	
+	@ExceptionHandler(ResourceNotFoundExc.class)
+	public ResponseEntity<ErrorDTO> handleResourceNotFoundException(ResourceNotFoundExc exc, WebRequest web) {
+		return new ResponseEntity<ErrorDTO>(new ErrorDTO(409, exc.getMessage(), web.getDescription(false)), HttpStatus.NOT_FOUND);
 	}
 
 }

@@ -17,5 +17,7 @@ public interface QuintaService {
 	public Quinta saveQuinta(QuintaDTO t);
 	
 	public void deleteQuintaByID(Long id);
+	
+	public boolean existsQuintaByID(Long id);
 
 }

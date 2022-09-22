@@ -71,10 +71,6 @@ public class QuintaController {
 	public ResponseEntity<ResponseDTO> saveQuinta(@RequestBody QuintaDTO quinta) throws BadRequestExc, ConflictEmailExc {
 		log.info("Request received for POST [/quintas/]");
 		this.quintaValidation.validateQuinta(quinta);
-//		Boolean existeEmailUsuario = this.usuarioService.existeEmailUsuario(usuario.getEmail());
-//		if (existeEmailUsuario) {
-//			throw new ConflictEmailExc("El email ya se encuentra registrado.");
-//		}
 		Quinta quintaGuardada= this.quintaService.saveQuinta(quinta);
 		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quinta guardada", HttpStatus.OK, new ArrayList<>(Arrays.asList(quintaGuardada))), HttpStatus.OK);
 	}

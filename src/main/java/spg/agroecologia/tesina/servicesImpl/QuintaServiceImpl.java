@@ -43,4 +43,9 @@ public class QuintaServiceImpl implements QuintaService{
 		this.quintaRepository.deleteById(id);
 	}
 
+	@Override
+	public boolean existsQuintaByID(Long id) {
+		return this.quintaRepository.existsById(id);
+	}
+
 }
