@@ -41,7 +41,7 @@ public class SwaggerConfig {
 	}
 	
 	private Predicate<String> paths() {
-		return or(regex("/usuarios/.*"), regex("/auth/.*"), regex("/quintas/.*"), regex("/visitas/.*"));
+		return or(regex("/usuarios/.*"), regex("/auth/.*"), regex("/quintas/.*"), regex("/visitas/.*"), regex("/estrategias/.*"));
 	}
 	
 	private ApiInfo apiInfo() {

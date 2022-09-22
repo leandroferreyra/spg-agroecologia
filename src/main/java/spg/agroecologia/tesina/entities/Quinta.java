@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.entities;
 
+import java.time.OffsetDateTime;
 import java.util.Set;
 
 import javax.persistence.Entity;
@@ -33,8 +34,6 @@ public class Quinta {
 	private int superficieAgroecologiaInvernaculo;
 	private int superficieAgroecologiaCampo;
 	private String comentarios;
+	private OffsetDateTime fechaCreacion;
 	
-//	@OneToMany(mappedBy="quinta", fetch = FetchType.EAGER)
-//	@OnDelete(action = OnDeleteAction.CASCADE)
-//	private Set<Visita> visitas;
 }

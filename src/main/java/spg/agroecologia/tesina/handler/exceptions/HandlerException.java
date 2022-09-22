@@ -27,7 +27,7 @@ public class HandlerException {
 	
 	@ExceptionHandler(ResourceNotFoundExc.class)
 	public ResponseEntity<ErrorDTO> handleResourceNotFoundException(ResourceNotFoundExc exc, WebRequest web) {
-		return new ResponseEntity<ErrorDTO>(new ErrorDTO(409, exc.getMessage(), web.getDescription(false)), HttpStatus.NOT_FOUND);
+		return new ResponseEntity<ErrorDTO>(new ErrorDTO(404, exc.getMessage(), web.getDescription(false)), HttpStatus.NOT_FOUND);
 	}
 
 }

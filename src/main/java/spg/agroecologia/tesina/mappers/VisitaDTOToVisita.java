@@ -1,6 +1,8 @@
 package spg.agroecologia.tesina.mappers;
 
 
+import java.time.OffsetDateTime;
+
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 
@@ -23,6 +25,7 @@ public class VisitaDTOToVisita implements Converter<VisitaDTO, Visita> {
 		visita.setRotacionBiodiversidad(source.getRotacionBiodiversidad());
 		visita.setRotacionFortalecimiento(source.getRotacionFortalecimiento());
 		visita.setVerdurasVariadas(source.getVerdurasVariadas());
+		visita.setFechaCreacion(OffsetDateTime.now());
 		return visita;
 	}
 
