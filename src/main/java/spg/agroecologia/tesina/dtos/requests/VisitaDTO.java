@@ -13,6 +13,8 @@ public class VisitaDTO {
 	
 	private Long quintaID;
 	
+	private String usuarioOperacion;
+	
 	// Mejorar la biodiversidad
 
 	private Boolean rotacionBiodiversidad;

@@ -1,17 +1,21 @@
 package spg.agroecologia.tesina.controllers;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -46,7 +50,7 @@ public class VisitaController {
 
 	@Autowired
 	private VisitaDTOToVisita mapperVisita;
-	
+
 	@Autowired
 	private VisitaValidation visitaValidation;
 
@@ -65,6 +69,7 @@ public class VisitaController {
 				HttpStatus.NOT_FOUND);
 	}
 
+	@ApiOperation(value = "Retorna el listado de visitas según la quinta")
 	@GetMapping("/quinta/{quintaId}")
 	public ResponseEntity<ResponseDTO> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
 		log.info("Request received for GET [/visitas/quinta/:quintaId]");
@@ -93,7 +98,7 @@ public class VisitaController {
 				new ResponseDTO(true, "Visita guardada", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaGuardada))),
 				HttpStatus.CREATED);
 	}
-	
+
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Elimina una visita según su ID")
 	@DeleteMapping("/deleteByID/{id}")
@@ -103,9 +108,34 @@ public class VisitaController {
 		Optional<Visita> v = this.visitaService.getVisita(id);
 		if (v.isPresent()) {
 			this.visitaService.deleteVisitaByID(id);
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita eliminada", HttpStatus.OK, new ArrayList<>(Arrays.asList(v.get()))),HttpStatus.OK);
+			return new ResponseEntity<ResponseDTO>(
+					new ResponseDTO(true, "Visita eliminada", HttpStatus.OK, new ArrayList<>(Arrays.asList(v.get()))),
+					HttpStatus.OK);
 		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+		return new ResponseEntity<ResponseDTO>(
+				new ResponseDTO(true, "Visita no existe con id " + id, HttpStatus.NOT_FOUND, new ArrayList<>()),
+				HttpStatus.NOT_FOUND);
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
+	@PatchMapping("/updateVisita/{id}")
+	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc {
+		log.info("Request received for UPDATE(PATCH) [/visitas/updateVisita/:id]");
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		Optional<Visita> v = this.visitaService.getVisita(id);
+		if (v.isPresent()) {
+			fields.forEach((key, value) -> {
+				Field field = ReflectionUtils.findField(Visita.class, (String) key);
+				field.setAccessible(true);
+				ReflectionUtils.setField(field, v.get(), value);
+			});
+			Visita visitaActualizada = this.visitaService.updateVisita(v.get());
+			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaActualizada))),HttpStatus.OK);
+		}
+		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Visita no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+	}
 }

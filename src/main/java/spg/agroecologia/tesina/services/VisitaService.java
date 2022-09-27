@@ -8,7 +8,7 @@ import spg.agroecologia.tesina.entities.Visita;
 
 public interface VisitaService {
 	
-	public List<Visita> getAllVisitas();
+//	public List<Visita> getAllVisitas();
 	
 	public Optional<Visita> getVisita(Long id);
 	
@@ -17,5 +17,7 @@ public interface VisitaService {
 	public void deleteVisitaByID(Long id);
 
 	public List<Visita> getByQuintaID(Long quintaId);
+	
+	public Visita updateVisita(Visita visita);
 	
 }

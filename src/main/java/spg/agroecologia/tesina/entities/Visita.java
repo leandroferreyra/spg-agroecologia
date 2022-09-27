@@ -42,6 +42,9 @@ public class Visita {
 	private Quinta quinta;
 	
 	private OffsetDateTime fechaCreacion;
+	private OffsetDateTime fechaActualizacion;
+	private String usuarioOperacion;
+	
 	
 	// Mejorar la biodiversidad
 

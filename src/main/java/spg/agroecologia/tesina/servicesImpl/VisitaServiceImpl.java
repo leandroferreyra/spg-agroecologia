@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,10 +19,10 @@ public class VisitaServiceImpl implements VisitaService{
 	@Autowired
 	private VisitaRepository repository;
 
-	@Override
-	public List<Visita> getAllVisitas() {
-		return (List<Visita>) this.repository.findAll();
-	}
+//	@Override
+//	public List<Visita> getAllVisitas() {
+//		return (List<Visita>) this.repository.findAll();
+//	}
 
 	@Override
 	public Optional<Visita> getVisita(Long id) {
@@ -41,6 +42,12 @@ public class VisitaServiceImpl implements VisitaService{
 	@Override
 	public List<Visita> getByQuintaID(Long quintaId) {
 		return this.repository.findByQuintaId(quintaId);
+	}
+
+	@Override
+	public Visita updateVisita(Visita visita) {
+		visita.setFechaActualizacion(OffsetDateTime.now());
+		return this.repository.save(visita);
 	}
 
 }

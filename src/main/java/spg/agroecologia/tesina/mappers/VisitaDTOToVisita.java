@@ -84,6 +84,9 @@ public class VisitaDTOToVisita implements Converter<VisitaDTO, Visita> {
 		visita.setSugerenciaObservacionDirecta(source.getSugerenciaObservacionDirecta());
 	
 		visita.setFechaCreacion(OffsetDateTime.now());
+		visita.setFechaActualizacion(OffsetDateTime.now());
+		
+		visita.setUsuarioOperacion(source.getUsuarioOperacion());
 		
 		return visita;
 	}
