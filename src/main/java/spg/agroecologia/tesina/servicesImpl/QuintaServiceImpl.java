@@ -1,9 +1,13 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,16 +33,19 @@ public class QuintaServiceImpl implements QuintaService{
 	}
 
 	@Override
+	@Cacheable(cacheNames = "quintas", key="#id")
 	public Optional<Quinta> getQuinta(Long id) {
 		return this.quintaRepository.findById(id);
 	}
 
 	@Override
-	public Quinta saveQuinta(QuintaDTO t) {
-		return this.quintaRepository.save(this.quintaMapper.map(t));
+	@CachePut(cacheNames = "quintas")
+	public Quinta saveQuinta(QuintaDTO quinta) {
+		return this.quintaRepository.save(this.quintaMapper.map(quinta));
 	}
 
 	@Override
+	@CacheEvict(cacheNames = "quintas", key = "#id")
 	public void deleteQuintaByID(Long id) {
 		this.quintaRepository.deleteById(id);
 	}
@@ -46,6 +53,13 @@ public class QuintaServiceImpl implements QuintaService{
 	@Override
 	public boolean existsQuintaByID(Long id) {
 		return this.quintaRepository.existsById(id);
+	}
+
+	@Override
+	@CachePut(cacheNames = "quintas", key = "#quinta.id")
+	public Quinta updateQuintaByID(Quinta quinta) {
+		quinta.setFechaActualizacion(OffsetDateTime.now());
+		return this.quintaRepository.save(quinta);
 	}
 
 }

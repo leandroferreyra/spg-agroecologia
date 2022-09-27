@@ -1,6 +1,7 @@
 package spg.agroecologia.tesina.dtos.requests;
 
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -21,6 +22,8 @@ public class UsuarioDTO {
 	private String email;
 	
 	private String password;
+	
+	private String organizacion;
 	
     @ApiModelProperty(value = "estado", hidden = true)
 	private String estado;

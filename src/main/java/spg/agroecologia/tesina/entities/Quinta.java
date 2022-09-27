@@ -35,5 +35,7 @@ public class Quinta {
 	private int superficieAgroecologiaCampo;
 	private String comentarios;
 	private OffsetDateTime fechaCreacion;
+	private OffsetDateTime fechaActualizacion;
+	private String usuarioOperacion;
 	
 }

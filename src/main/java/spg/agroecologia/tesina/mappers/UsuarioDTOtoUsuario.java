@@ -1,6 +1,8 @@
 package spg.agroecologia.tesina.mappers;
 
 
+import java.time.OffsetDateTime;
+
 import org.springframework.stereotype.Component;
 
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
@@ -19,6 +21,8 @@ public class UsuarioDTOtoUsuario implements IMapper<UsuarioDTO, Usuario>{
 		usuario.setNombre(in.getNombre());
 		usuario.setPassword(in.getPassword());
 		usuario.setEstado(ESTADO_DESAHABILITADO);
+		usuario.setOrganizacion(in.getOrganizacion());
+		usuario.setFechaCreacion(OffsetDateTime.now());
 		return usuario;
 	}
 

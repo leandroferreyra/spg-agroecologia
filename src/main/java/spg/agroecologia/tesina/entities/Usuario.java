@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.entities;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -29,6 +30,7 @@ public class Usuario {
 	
 	private String nombre;
 	private String email;
+	private String organizacion;
 	private String password;
 	private String estado;
 	
@@ -36,5 +38,8 @@ public class Usuario {
 	@JoinTable(name="usuario_rol", joinColumns = @JoinColumn(name="usuario_id"), 
 								   inverseJoinColumns = @JoinColumn(name="rol_id"))
 	private Set<Rol> roles = new HashSet<>();
+	
+	private OffsetDateTime fechaCreacion;
+
 	
 }

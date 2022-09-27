@@ -1,17 +1,21 @@
 package spg.agroecologia.tesina.controllers;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -92,5 +96,27 @@ public class QuintaController {
 		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Quinta no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
 	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
+	@PatchMapping("/updateQuinta/{id}")
+	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc {
+		log.info("Request received for UPDATE(PATCH) [/quintas/updateQuinta/:id]");
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		Optional<Quinta> q = this.quintaService.getQuinta(id);
+		if (q.isPresent()) {
+			fields.forEach((key, value) -> {
+				Field field = ReflectionUtils.findField(Quinta.class, (String) key);
+				field.setAccessible(true);
+				ReflectionUtils.setField(field, q.get(), value);
+			});
+			Quinta quintaActualizada = this.quintaService.updateQuintaByID(q.get());
+			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quinta actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(quintaActualizada))),HttpStatus.OK);
+		}
+		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Quinta no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+	}
+
 
 }

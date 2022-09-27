@@ -21,5 +21,6 @@ public class QuintaDTO {
 	private Integer superficieAgroecologiaInvernaculo;
 	private Integer superficieAgroecologiaCampo;
 	private String comentarios;
+	private String usuarioOperacion;
 
 }

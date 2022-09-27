@@ -23,6 +23,8 @@ public class QuintaDTOToQuinta implements IMapper<QuintaDTO, Quinta> {
 		quinta.setSuperficieTotalCampo(in.getSuperficieTotalCampo());
 		quinta.setSuperficieTotalInvernaculo(in.getSuperficieTotalInvernaculo());
 		quinta.setFechaCreacion(OffsetDateTime.now());
+		quinta.setFechaActualizacion(OffsetDateTime.now());
+		quinta.setUsuarioOperacion(in.getUsuarioOperacion());
 		return quinta;
 	}
 
