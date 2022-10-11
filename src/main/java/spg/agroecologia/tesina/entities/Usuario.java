@@ -40,6 +40,8 @@ public class Usuario {
 	private Set<Rol> roles = new HashSet<>();
 	
 	private OffsetDateTime fechaCreacion;
+	private OffsetDateTime fechaActualizacion;
+
 
 	
 }

@@ -23,10 +23,6 @@ public class Estrategia {
 	
 	private String nombre; 
 	private String situacionEsperable; 
-//	private Boolean situacionActual;
-//	private String comentarios; 
-//	private String sugerencia;
-//	private String aspiracionFamiliar;
 	
 
 }

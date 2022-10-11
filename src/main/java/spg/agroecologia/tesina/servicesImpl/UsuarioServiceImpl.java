@@ -1,9 +1,11 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -11,11 +13,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.enums.RolNombre;
+import spg.agroecologia.tesina.exceptions.BadRequestExc;
+import spg.agroecologia.tesina.mappers.UsuarioConverter;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
+import spg.agroecologia.tesina.services.EmailSenderService;
 import spg.agroecologia.tesina.services.RolService;
 import spg.agroecologia.tesina.services.UsuarioService;
 
@@ -26,6 +32,13 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	private static final String ESTADO_DESHABILITADO = "0";
 	private static final String ESTADO_HABILITADO = "1";
+	
+	private static final String SUBJECT = "Activá tu cuenta!";
+	
+	
+	//TODO -> cambiar url del endpoint por url del front.
+	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> http://localhost:8080/tesina/usuarios/activarUsuario/";
+	
 	
 	
 	@Autowired
@@ -39,10 +52,20 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	@Autowired
 	RolService rolService;
+	
+	@Autowired
+	private UsuarioConverter usuarioConverter;
+	
+	@Autowired
+	private EmailSenderService emailSenderService;
 
 	@Override
-	public List<Usuario> getAllUsuarios() {
-		return (List<Usuario>) this.repository.findAll();
+	public List<UsuarioResponse> getUsuarios() {
+		List<Usuario> usuarios = (List<Usuario>) this.repository.findAll();
+		List<UsuarioResponse> response = usuarios.stream()
+				.map(this.usuarioConverter::convert)
+				.collect(Collectors.toList());
+		return response;
 	}
 
 	@Override
@@ -51,15 +74,40 @@ public class UsuarioServiceImpl implements UsuarioService {
 	}
 
 	@Override
-	public Usuario saveUsuario(UsuarioDTO t) {
-		t.setPassword(passwordEncoder.encode(t.getPassword()));
+	public Usuario saveUsuario(Usuario usuario) {
+		usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
 		Set<Rol> roles = new HashSet<>();
 		roles.add(rolService.getRolByNombre(RolNombre.ROLE_USER).get());
-		if (t.getRoles().contains("admin")) {
+		boolean isAdmin = usuario.getRoles().stream().anyMatch(rol -> rol.getNombre().equals(RolNombre.ROLE_ADMIN));
+		if (isAdmin) {
 			roles.add(rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get());
 		}
-		Usuario usuario = this.usuarioMapper.map(t);
 		usuario.setRoles(roles);
+		Usuario usuarioGuardado = this.repository.save(usuario);
+		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
+		return usuarioGuardado;
+	}
+	
+	@Override
+	public Usuario updateUsuario(Usuario usuario) {
+		usuario.setFechaActualizacion(OffsetDateTime.now());
+		return this.repository.save(usuario);
+	}
+	
+	@Override
+	public Usuario cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc {
+		Rol rol = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
+		if (rolAdmin) {
+			if (usuario.getRoles().contains(rol)) {
+				throw new BadRequestExc("El usuario ya posee rol administrador.");
+			} 
+			usuario.getRoles().add(rol);
+		} else {
+			if (!usuario.getRoles().contains(rol)) {
+				throw new BadRequestExc("El usuario no posee rol administrador.");
+			}
+			usuario.getRoles().remove(rol);
+		}
 		return this.repository.save(usuario);
 	}
 
@@ -68,19 +116,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 		this.repository.deleteById(id);
 	}
 
-	@Override
-	public Usuario updateStatusUsuarioByID(Usuario t) {
-		t.setEstado(t.getEstado().equals(ESTADO_DESHABILITADO) ? ESTADO_HABILITADO : ESTADO_DESHABILITADO);
-		return this.repository.save(t);
-	}
 
 	@Override
 	public Boolean existeEmailUsuario(String email) {
-//		Usuario u = this.repository.findByEmail(email);
-//		if (u != null) {
-//			return true;
-//		}
-//		return false;
 		return this.repository.existsByEmail(email);
 	}
 
@@ -88,6 +126,18 @@ public class UsuarioServiceImpl implements UsuarioService {
 	public Optional<Usuario> getUsuarioByEmail(String email) {
 		return this.repository.findByEmail(email);
 	}
+
+	@Override
+	
+	public Usuario activarUsuario(Usuario usuario) {
+		usuario.setEstado(ESTADO_HABILITADO);
+		this.repository.activarUsuario(usuario.getId(), OffsetDateTime.now());
+		return usuario;
+	}
+
+
+
+
 
 
 

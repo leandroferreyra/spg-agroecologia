@@ -1,8 +1,10 @@
 package spg.agroecologia.tesina.repositories;
 
-import java.util.List;
+import java.time.OffsetDateTime;
 import java.util.Optional;
 
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,6 +17,10 @@ public interface UsuarioRepository extends CrudRepository<Usuario, Long>{
 	
 	boolean existsByEmail(String email);
 	
-//	public Usuario findByEmailAndPassword(String email, String password);
+	@Modifying
+	@Query(value = "UPDATE usuarios SET estado = 1, fecha_actualizacion = ?2 where id= ?1", nativeQuery = true)
+	void activarUsuario(Long id, OffsetDateTime date);
+	
+	
 
 }

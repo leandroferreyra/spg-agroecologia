@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.models;
+package spg.agroecologia.tesina.dtos.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

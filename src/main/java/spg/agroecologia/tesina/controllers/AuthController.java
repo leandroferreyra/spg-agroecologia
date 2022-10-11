@@ -28,7 +28,9 @@ import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.security.jwt.JwtProvider;
+import spg.agroecologia.tesina.services.EmailSenderService;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.validations.LoginValidation;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
@@ -57,6 +59,10 @@ public class AuthController {
 	@Autowired
 	private LoginValidation loginValidation;
 	
+	@Autowired
+	UsuarioDTOtoUsuario usuarioMapper;
+	
+	
 	private static final String ESTADO_DESHABILITADO = "0";
 	private static final String ESTADO_HABILITADO = "1";
 	
@@ -69,7 +75,7 @@ public class AuthController {
 		if (existeEmailUsuario) {
 			throw new ConflictEmailExc("El email ya se encuentra registrado.");
 		}
-		Usuario u= this.usuarioService.saveUsuario(usuario);
+		Usuario u= this.usuarioService.saveUsuario(this.usuarioMapper.map(usuario));
 		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
 	}
 	
