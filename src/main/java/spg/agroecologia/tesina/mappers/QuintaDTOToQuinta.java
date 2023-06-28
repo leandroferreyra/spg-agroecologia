@@ -16,7 +16,7 @@ public class QuintaDTOToQuinta implements IMapper<QuintaDTO, Quinta> {
 		Quinta quinta = new Quinta();
 		quinta.setNombreQuinta(in.getNombreQuinta());
 		quinta.setNombreProductor(in.getNombreProductor());
-		quinta.setDireccionCompleta(in.getDireccionCompleta());
+		quinta.setDireccion(in.getDireccion());
 		quinta.setComentarios(in.getComentarios());
 		quinta.setSuperficieAgroecologiaCampo(in.getSuperficieAgroecologiaCampo());
 		quinta.setSuperficieAgroecologiaInvernaculo(in.getSuperficieAgroecologiaInvernaculo());

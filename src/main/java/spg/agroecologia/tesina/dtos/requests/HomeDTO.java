@@ -15,6 +15,7 @@ import lombok.ToString;
 @Builder
 public class HomeDTO {
 	
-	private String info;
+	private String titulo;
+	private String contenido;
 
 }

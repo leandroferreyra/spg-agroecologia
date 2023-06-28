@@ -1,14 +1,23 @@
 package spg.agroecologia.tesina.services;
 
 
+import java.util.List;
+
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
+import spg.agroecologia.tesina.dtos.responses.HomeResponse;
 import spg.agroecologia.tesina.entities.Home;
+import spg.agroecologia.tesina.exceptions.BadRequestExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 
 public interface HomeService {
 	
-	public Home getHome();
+	HomeResponse getHomeByID(Long id) throws ResourceNotFoundExc, BadRequestExc;
 	
-	public Home saveHome(HomeDTO home);
+	public List<HomeResponse> getHome();
+	
+	public HomeResponse saveHome(HomeDTO home) throws BadRequestExc;
+	
+	void deleteByID(Long id);
 	
 
 }

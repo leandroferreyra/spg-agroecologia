@@ -74,18 +74,18 @@ public class UsuarioController {
 		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false,"No se encontró usuario con ID: "+id, HttpStatus.NOT_FOUND, new ArrayList<>()), HttpStatus.NOT_FOUND);
 	}
 	
-	@ApiOperation(value = "Activa el usuario pasado como parámetro")
-	@GetMapping("/activarUsuario/{id}")
-	public ResponseEntity<ResponseDTO> activarUsuarioById(@PathVariable Long id) throws BadRequestExc {
-		log.info("Request received for GET [/activarUsuario/:id]");
-		Optional<Usuario> u= this.usuarioService.getUsuario(id);
-		if (u.isPresent()) {
-			Usuario usuario = u.get();
-			Usuario usuarioActualizado = this.usuarioService.activarUsuario(usuario);
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true,"Usuario activado", HttpStatus.OK, new ArrayList<>(Arrays.asList(usuarioActualizado))), HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false,"No se encontró usuario con ID: "+id, HttpStatus.NOT_FOUND, new ArrayList<>()), HttpStatus.NOT_FOUND);
-	}
+//	@ApiOperation(value = "Activa el usuario pasado como parámetro")
+//	@GetMapping("/activarUsuario/{id}")
+//	public ResponseEntity<ResponseDTO> activarUsuarioById(@PathVariable Long id) throws BadRequestExc {
+//		log.info("Request received for GET [/activarUsuario/:id]");
+//		Optional<Usuario> u= this.usuarioService.getUsuario(id);
+//		if (u.isPresent()) {
+//			Usuario usuario = u.get();
+//			Usuario usuarioActualizado = this.usuarioService.activarUsuario(usuario);
+//			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true,"Usuario activado", HttpStatus.OK, new ArrayList<>(Arrays.asList(usuarioActualizado))), HttpStatus.OK);
+//		}
+//		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false,"No se encontró usuario con ID: "+id, HttpStatus.NOT_FOUND, new ArrayList<>()), HttpStatus.NOT_FOUND);
+//	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza el estado de un usuario según su ID")

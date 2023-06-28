@@ -16,9 +16,9 @@ public class CreateRoles implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-//		Rol rolAdmin = new Rol(RolNombre.ROLE_ADMIN);
-//		Rol rolUsuario = new Rol(RolNombre.ROLE_USER);
-//		rolService.save(rolAdmin);
-//		rolService.save(rolUsuario);
+		Rol rolAdmin = new Rol(RolNombre.ROLE_ADMIN);
+		Rol rolUsuario = new Rol(RolNombre.ROLE_USER);
+		rolService.save(rolAdmin);
+		rolService.save(rolUsuario);
 	}
 }

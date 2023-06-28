@@ -21,25 +21,33 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name="usuarios")
-//@JsonIgnoreProperties(ignoreUnknown = true)
 public class Usuario {
 
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	private Long id;
-	
+
+	@Column(name = "nombre", nullable = false)
 	private String nombre;
+	
+	@Column(name="email", nullable = false)
 	private String email;
+	
+	@Column(name="organizacion", nullable = true)
 	private String organizacion;
+	
+	@Column(name="password", nullable = false)
 	private String password;
-	private String estado;
 	
 	@ManyToMany(fetch = FetchType.EAGER)
 	@JoinTable(name="usuario_rol", joinColumns = @JoinColumn(name="usuario_id"), 
 								   inverseJoinColumns = @JoinColumn(name="rol_id"))
 	private Set<Rol> roles = new HashSet<>();
-	
+
+	@Column(name="fecha_creacion", nullable = false)
 	private OffsetDateTime fechaCreacion;
+	
+	@Column(name="fecha_actualizacion", nullable = false)
 	private OffsetDateTime fechaActualizacion;
 
 

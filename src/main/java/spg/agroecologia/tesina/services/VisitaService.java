@@ -3,6 +3,8 @@ package spg.agroecologia.tesina.services;
 import java.util.List;
 import java.util.Optional;
 
+import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
+import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
 
 
@@ -12,7 +14,7 @@ public interface VisitaService {
 	
 	public Optional<Visita> getVisita(Long id);
 	
-	public Visita saveVisita(Visita t);
+	public Visita save(VisitaDTO t, Quinta quinta);
 	
 	public void deleteVisitaByID(Long id);
 

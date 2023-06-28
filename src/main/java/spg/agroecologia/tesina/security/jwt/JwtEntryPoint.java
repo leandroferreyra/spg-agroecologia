@@ -20,7 +20,7 @@ public class JwtEntryPoint implements AuthenticationEntryPoint{
 	@Override
 	public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException exp) throws IOException, ServletException {
 		log.error("Falló en el método commence");
-		response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "No autorizado");
+		response.sendError(HttpServletResponse.SC_UNAUTHORIZED, exp.getMessage());
 		
 	}
 

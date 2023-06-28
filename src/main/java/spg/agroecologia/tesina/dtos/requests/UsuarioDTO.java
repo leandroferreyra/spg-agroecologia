@@ -27,8 +27,8 @@ public class UsuarioDTO {
 	
 	private String organizacion;
 	
-    @ApiModelProperty(value = "estado", hidden = true)
-	private String estado;
+//    @ApiModelProperty(value = "estado", hidden = true)
+//	private String estado;
 	
 	private Set<String> roles = new HashSet<>();
 	

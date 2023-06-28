@@ -15,7 +15,7 @@ import spg.agroecologia.tesina.services.RolService;
 @Component
 public class UsuarioDTOtoUsuario implements IMapper<UsuarioDTO, Usuario>{
 
-	private final static String ESTADO_DESAHABILITADO = "0";
+//	private final static String ESTADO_DESAHABILITADO = "0";
 	
 	@Autowired
 	RolService rolService;
@@ -26,7 +26,7 @@ public class UsuarioDTOtoUsuario implements IMapper<UsuarioDTO, Usuario>{
 		usuario.setEmail(in.getEmail());
 		usuario.setNombre(in.getNombre());
 		usuario.setPassword(in.getPassword());
-		usuario.setEstado(ESTADO_DESAHABILITADO);
+//		usuario.setEstado(ESTADO_DESAHABILITADO);
 		usuario.setOrganizacion(in.getOrganizacion());
 		usuario.setFechaCreacion(OffsetDateTime.now());
 		usuario.getRoles().add(rolService.getRolByNombre(RolNombre.ROLE_USER).get());

@@ -27,34 +27,40 @@ public class QuintaServiceImpl implements QuintaService{
 	@Autowired
 	private QuintaDTOToQuinta quintaMapper;
 
+	@Transactional(readOnly = true)
 	@Override
 	public List<Quinta> getAllQuintas() {
 		return (List<Quinta>) this.quintaRepository.findAll();
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	@Cacheable(cacheNames = "quintas", key="#id")
 	public Optional<Quinta> getQuinta(Long id) {
 		return this.quintaRepository.findById(id);
 	}
 
+	@Transactional
 	@Override
 	@CachePut(cacheNames = "quintas")
 	public Quinta saveQuinta(QuintaDTO quinta) {
 		return this.quintaRepository.save(this.quintaMapper.map(quinta));
 	}
 
+	@Transactional
 	@Override
 	@CacheEvict(cacheNames = "quintas", key = "#id")
 	public void deleteQuintaByID(Long id) {
 		this.quintaRepository.deleteById(id);
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public boolean existsQuintaByID(Long id) {
 		return this.quintaRepository.existsById(id);
 	}
 
+	@Transactional
 	@Override
 	@CachePut(cacheNames = "quintas", key = "#quinta.id")
 	public Quinta updateQuintaByID(Quinta quinta) {

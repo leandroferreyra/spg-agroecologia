@@ -24,11 +24,13 @@ public class RolServiceImpl implements RolService{
 		return (List<Rol>) this.rolRepository.findAll();
 	}
 
+	@Transactional(readOnly=true)	
 	@Override
 	public Optional<Rol> getRolByNombre(RolNombre rolNombre) {
 		return this.rolRepository.findByNombre(rolNombre);
 	}
 
+	@Transactional
 	@Override
 	public void save(Rol rol) {
 		rolRepository.save(rol);

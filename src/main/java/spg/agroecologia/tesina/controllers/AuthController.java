@@ -90,9 +90,9 @@ public class AuthController {
 		UserDetails userDetails = (UserDetails) auth.getPrincipal();
 		JwtDTO jwtDTO = new JwtDTO(jwt, userDetails.getUsername(), userDetails.getAuthorities());
 		Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(login.getEmail());
-		if (usuario.get().getEstado().equals(ESTADO_DESHABILITADO)) {
-			throw new BadRequestExc("El email se encuentra deshabilitado.");
-		}
+//		if (usuario.get().getEstado().equals(ESTADO_DESHABILITADO)) {
+//			throw new BadRequestExc("El email se encuentra deshabilitado.");
+//		}
 		return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
 	}
 	

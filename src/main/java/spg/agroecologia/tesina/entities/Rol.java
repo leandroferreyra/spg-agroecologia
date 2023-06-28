@@ -21,7 +21,7 @@ import spg.agroecologia.tesina.enums.RolNombre;
 public class Rol {
 	
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Long id;
 	
 	@Enumerated(EnumType.STRING)

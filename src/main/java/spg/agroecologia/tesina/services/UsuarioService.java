@@ -24,7 +24,7 @@ public interface UsuarioService {
 	
 	public Usuario cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc;
 	
-	public Usuario activarUsuario(Usuario usuario);
+//	public Usuario activarUsuario(Usuario usuario);
 	
 	public void deleteUsuarioByID(Long id);
 	

@@ -1,13 +1,14 @@
 package spg.agroecologia.tesina.entities;
 
-import java.util.Set;
-
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Table;
 
+import lombok.Builder;
 import lombok.Data;
 
 @Data
@@ -19,6 +20,11 @@ public class Home {
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	private Long id;
 	
-	private String info;
+	@Column(name="titulo", nullable = false)
+	private String titulo;
+	
+	@Lob
+	@Column(name="contenido", length=512, nullable = false)
+	private String contenido;
 
 }

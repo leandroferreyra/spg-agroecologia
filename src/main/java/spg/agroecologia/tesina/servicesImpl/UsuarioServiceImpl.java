@@ -84,7 +84,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 		}
 		usuario.setRoles(roles);
 		Usuario usuarioGuardado = this.repository.save(usuario);
-		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
+//		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
 		return usuarioGuardado;
 	}
 	
@@ -127,13 +127,12 @@ public class UsuarioServiceImpl implements UsuarioService {
 		return this.repository.findByEmail(email);
 	}
 
-	@Override
-	
-	public Usuario activarUsuario(Usuario usuario) {
-		usuario.setEstado(ESTADO_HABILITADO);
-		this.repository.activarUsuario(usuario.getId(), OffsetDateTime.now());
-		return usuario;
-	}
+//	@Override
+//	public Usuario activarUsuario(Usuario usuario) {
+//		usuario.setEstado(ESTADO_HABILITADO);
+//		this.repository.activarUsuario(usuario.getId(), OffsetDateTime.now());
+//		return usuario;
+//	}
 
 
 

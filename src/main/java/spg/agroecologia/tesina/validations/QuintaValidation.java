@@ -22,7 +22,7 @@ public class QuintaValidation {
 			log.error("El parámetro 'NombreProductor' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'NombreProductor' es obligatorio.");
 		}
-		if (StringUtils.isBlank(quinta.getDireccionCompleta())) {
+		if (StringUtils.isBlank(quinta.getDireccion())) {
 			log.error("El parámetro 'Direccion' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'Direccion' es obligatorio.");
 		}
@@ -41,6 +41,16 @@ public class QuintaValidation {
 		if (quinta.getSuperficieTotalInvernaculo() == null) {
 			log.error("El parámetro 'SuperficieTotalInvernaculo' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'SuperficieTotalInvernaculo' es obligatorio.");
+		}
+		if (quinta.getSuperficieAgroecologiaCampo() > quinta.getSuperficieTotalCampo() || 
+			quinta.getSuperficieAgroecologiaCampo() > quinta.getSuperficieTotalInvernaculo()) {
+			log.error("El parámetro 'SuperficieAgroecologiaCampo' no puede ser mayor al total de campo o invernáculo.");
+			throw new BadRequestExc("El parámetro 'SuperficieAgroecologiaCampo' no puede ser mayor al total de campo o invernáculo.");
+		}
+		if (quinta.getSuperficieAgroecologiaInvernaculo() > quinta.getSuperficieTotalCampo() || 
+				quinta.getSuperficieAgroecologiaInvernaculo() > quinta.getSuperficieTotalInvernaculo()) {
+				log.error("El parámetro 'SuperficieAgroecologiaInvernaculo' no puede ser mayor al total de campo o invernáculo.");
+				throw new BadRequestExc("El parámetro 'SuperficieAgroecologiaInvernaculo' no puede ser mayor al total de campo o invernáculo.");
 		}
 	}
 	
