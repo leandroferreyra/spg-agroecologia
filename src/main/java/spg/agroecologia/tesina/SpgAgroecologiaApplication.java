@@ -86,12 +86,15 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		
 		Parametro param1 = new Parametro();
 		param1.setNombre(ParametroEnum.ROTACIONES_BIODIVERSIDAD.getNombre());
+		param1.setHabilitado(true);
 		
 		Parametro param2 = new Parametro();
 		param2.setNombre(ParametroEnum.COMBINACIONES.getNombre());
+		param2.setHabilitado(true);
 		
 		Parametro param3 = new Parametro();
 		param3.setNombre(ParametroEnum.BARRERAS_CAMPO.getNombre());
+		param3.setHabilitado(true);
 		
 		parametroRepository.saveAll(Arrays.asList(param1,param2,param3));
 		

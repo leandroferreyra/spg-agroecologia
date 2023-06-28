@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.entities.Quinta;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaDTOToQuinta;
 import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.services.QuintaService;
@@ -36,21 +37,29 @@ public class QuintaServiceImpl implements QuintaService{
 	@Transactional(readOnly = true)
 	@Override
 	@Cacheable(cacheNames = "quintas", key="#id")
-	public Optional<Quinta> getQuinta(Long id) {
-		return this.quintaRepository.findById(id);
+	public Quinta getQuinta(Long id) throws ResourceNotFoundExc {
+		Optional<Quinta> quintaOpt = this.quintaRepository.findById(id);
+		if (!quintaOpt.isPresent()) {
+			throw new ResourceNotFoundExc("No se encuentra la quinta con id " + id);
+		}
+		return quintaOpt.get();
 	}
 
 	@Transactional
 	@Override
 	@CachePut(cacheNames = "quintas")
-	public Quinta saveQuinta(QuintaDTO quinta) {
-		return this.quintaRepository.save(this.quintaMapper.map(quinta));
+	public void saveQuinta(QuintaDTO quinta) {
+		this.quintaRepository.save(this.quintaMapper.map(quinta));
 	}
 
 	@Transactional
 	@Override
 	@CacheEvict(cacheNames = "quintas", key = "#id")
-	public void deleteQuintaByID(Long id) {
+	public void deleteQuintaByID(Long id) throws ResourceNotFoundExc {
+		Optional<Quinta> quintaOpt = this.quintaRepository.findById(id);
+		if (!quintaOpt.isPresent()) {
+			throw new ResourceNotFoundExc("No se encuentra la quinta con id " + id);
+		}
 		this.quintaRepository.deleteById(id);
 	}
 
@@ -63,9 +72,9 @@ public class QuintaServiceImpl implements QuintaService{
 	@Transactional
 	@Override
 	@CachePut(cacheNames = "quintas", key = "#quinta.id")
-	public Quinta updateQuintaByID(Quinta quinta) {
+	public void updateQuintaByID(Quinta quinta) {
 		quinta.setFechaActualizacion(OffsetDateTime.now());
-		return this.quintaRepository.save(quinta);
+		this.quintaRepository.save(quinta);
 	}
 
 }

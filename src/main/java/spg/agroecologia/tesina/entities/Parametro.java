@@ -25,5 +25,8 @@ public class Parametro {
 //	@Enumerated(EnumType.STRING)
 	private String nombre;
 	
+	@Column(name="habilitado", nullable = false)
+	private Boolean habilitado;
+	
 
 }

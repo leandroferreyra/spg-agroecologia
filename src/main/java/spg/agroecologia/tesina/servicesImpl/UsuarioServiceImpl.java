@@ -18,6 +18,8 @@ import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
+import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.UsuarioConverter;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
@@ -58,7 +60,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	@Autowired
 	private EmailSenderService emailSenderService;
-
+	
 	@Override
 	public List<UsuarioResponse> getUsuarios() {
 		List<Usuario> usuarios = (List<Usuario>) this.repository.findAll();
@@ -69,12 +71,21 @@ public class UsuarioServiceImpl implements UsuarioService {
 	}
 
 	@Override
-	public Optional<Usuario> getUsuario(Long id ) {
-		return this.repository.findById(id);
+	public Usuario getUsuario(Long id ) throws ResourceNotFoundExc {
+		Optional<Usuario> optUsuario = this.repository.findById(id);
+		if (!optUsuario.isPresent()) {
+			throw new ResourceNotFoundExc("No se encontró usuario con id " + id);
+		}
+		return optUsuario.get();
 	}
 
 	@Override
-	public Usuario saveUsuario(Usuario usuario) {
+	public void saveUsuario(Usuario usuario) throws ConflictEmailExc {
+		Boolean existeEmailUsuario = this.existeEmailUsuario(usuario.getEmail());
+		if (existeEmailUsuario) {
+			throw new ConflictEmailExc("El email ya se encuentra registrado.");
+		}
+		
 		usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
 		Set<Rol> roles = new HashSet<>();
 		roles.add(rolService.getRolByNombre(RolNombre.ROLE_USER).get());
@@ -85,17 +96,16 @@ public class UsuarioServiceImpl implements UsuarioService {
 		usuario.setRoles(roles);
 		Usuario usuarioGuardado = this.repository.save(usuario);
 //		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
-		return usuarioGuardado;
 	}
 	
 	@Override
-	public Usuario updateUsuario(Usuario usuario) {
+	public void updateUsuario(Usuario usuario) {
 		usuario.setFechaActualizacion(OffsetDateTime.now());
-		return this.repository.save(usuario);
+		this.repository.save(usuario);
 	}
 	
 	@Override
-	public Usuario cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc {
+	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc {
 		Rol rol = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
 		if (rolAdmin) {
 			if (usuario.getRoles().contains(rol)) {
@@ -108,11 +118,15 @@ public class UsuarioServiceImpl implements UsuarioService {
 			}
 			usuario.getRoles().remove(rol);
 		}
-		return this.repository.save(usuario);
+		this.repository.save(usuario);
 	}
 
 	@Override
-	public void deleteUsuarioByID(Long id) {
+	public void deleteUsuarioByID(Long id) throws ResourceNotFoundExc {
+		Optional<Usuario> u = this.repository.findById(id);
+		if (!u.isPresent()) {
+			throw new ResourceNotFoundExc("No existe el usuario que se quiere eliminar");
+		}
 		this.repository.deleteById(id);
 	}
 

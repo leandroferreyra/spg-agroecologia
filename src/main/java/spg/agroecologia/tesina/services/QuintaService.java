@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.entities.Quinta;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 
 
 public interface QuintaService {
@@ -12,13 +13,13 @@ public interface QuintaService {
 		
 	public List<Quinta> getAllQuintas();
 	
-	public Optional<Quinta> getQuinta(Long id);
+	public Quinta getQuinta(Long id) throws ResourceNotFoundExc;
 	
-	public Quinta saveQuinta(QuintaDTO t);
+	public void saveQuinta(QuintaDTO t);
 	
-	public Quinta updateQuintaByID(Quinta quinta);
+	public void updateQuintaByID(Quinta quinta);
 	
-	public void deleteQuintaByID(Long id);
+	public void deleteQuintaByID(Long id) throws ResourceNotFoundExc;
 	
 	public boolean existsQuintaByID(Long id);
 

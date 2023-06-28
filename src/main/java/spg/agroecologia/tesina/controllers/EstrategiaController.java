@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
@@ -25,6 +26,7 @@ import spg.agroecologia.tesina.entities.Estrategia;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.EstrategiaService;
 import spg.agroecologia.tesina.validations.EstrategiaValidation;
 
@@ -43,33 +45,26 @@ public class EstrategiaController {
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Guarda una estrategia en la bbdd. Debe ser administrador")
 	@PostMapping("/")
-	public ResponseEntity<ResponseDTO> saveEstrategia(@RequestBody EstrategiaDTO estrategia) throws BadRequestExc {
+	@ResponseStatus(value = HttpStatus.CREATED)
+	public void saveEstrategia(@RequestBody EstrategiaDTO estrategia) throws BadRequestExc {
 		log.info("Request received for POST [/estrategias/]");
 		this.estrategiaValidation.validateEstrategia(estrategia);
-		Estrategia estrategiaGuardada= this.estrategiaService.guardarEstrategia(estrategia);
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Estrategia guardada", HttpStatus.OK, new ArrayList<>(Arrays.asList(estrategiaGuardada))), HttpStatus.OK);
+		this.estrategiaService.guardarEstrategia(estrategia);
 	}
 	
 	@ApiOperation(value = "Retorna todas las estrategias")
 	@GetMapping("/")
-	public ResponseEntity<ResponseDTO> getQuintas() {
+	public ResponseEntity<List<Estrategia>> getQuintas() {
 		log.info("Request received for GET [/estrategias/]");
 		List<Estrategia> estrategias= this.estrategiaService.getAllEstrategias();
-		if (estrategias.isEmpty()) {
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Estrategias devueltas", HttpStatus.OK, estrategias), HttpStatus.NO_CONTENT);	
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Estrategias devueltas", HttpStatus.OK, estrategias), HttpStatus.OK);
+		return new ResponseEntity<List<Estrategia>>(estrategias, HttpStatus.OK);
 	}
 	
 	@ApiOperation(value = "Retorna estrategia por nombre")
 	@GetMapping("/findByNombre/{nombre}")
-	public ResponseEntity<ResponseDTO> getEstrategiaPorNombre(@PathVariable String nombre) {
+	public ResponseEntity<Estrategia> getEstrategiaPorNombre(@PathVariable String nombre) throws ResourceNotFoundExc, BadRequestExc {
 		log.info("Request received for GET [/estrategias/findByNombre/:nombre]");
- 		Estrategia estrategia= this.estrategiaService.getByNombre(nombre);
-		if (estrategia == null) {
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(false,"No se encontró estrategia con nombre: "+nombre, HttpStatus.OK, new ArrayList<>()), HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Estrategia devuelta", HttpStatus.OK, new ArrayList<>(Arrays.asList(estrategia))), HttpStatus.OK);
+ 		return new ResponseEntity<Estrategia>(this.estrategiaService.getByNombre(nombre), HttpStatus.OK);
 	}
 	
 	

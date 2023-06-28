@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -35,6 +36,7 @@ import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.ImageService;
 import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.validations.QuintaValidation;
@@ -57,74 +59,59 @@ public class QuintaController {
 	
 	@ApiOperation(value = "Retorna todas las quintas")
 	@GetMapping("/")
-	public ResponseEntity<ResponseDTO> getQuintas() {
+	public ResponseEntity<List<Quinta>> getQuintas() {
 		log.info("Request received for GET [/quintas/]");
-		List<Quinta> quintas= this.quintaService.getAllQuintas();
-		if (quintas.isEmpty()) {
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quintas devueltas", HttpStatus.OK, quintas), HttpStatus.NO_CONTENT);	
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quintas devueltas", HttpStatus.OK, quintas), HttpStatus.OK);
+		return new ResponseEntity<>(this.quintaService.getAllQuintas() , HttpStatus.OK);
 	}
 	
 	@ApiOperation(value = "Retorna una quinta según su ID")
 	@GetMapping("/{id}")
-	public ResponseEntity<ResponseDTO> getQuintaById(@PathVariable Long id) throws BadRequestExc {
+	public ResponseEntity<Quinta> getQuintaById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for GET [/quintas/:id]");
-		Optional<Quinta> q= this.quintaService.getQuinta(id);
-		if (q.isPresent()) {
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true,"Quinta encontrada", HttpStatus.OK, new ArrayList<>(Arrays.asList(q.get()))), HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false,"No se encontró quinta con ID: "+id, HttpStatus.NOT_FOUND, new ArrayList<>()), HttpStatus.NOT_FOUND);
+		return new ResponseEntity<>(this.quintaService.getQuinta(id), HttpStatus.OK);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Guarda una quinta en la bbdd. Debe ser administrador")
 	@PostMapping("/")
-	public ResponseEntity<ResponseDTO> saveQuinta(@RequestBody QuintaDTO quinta) throws BadRequestExc, ConflictEmailExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void saveQuinta(@RequestBody QuintaDTO quinta) throws BadRequestExc, ConflictEmailExc {
 		log.info("Request received for POST [/quintas/]");
 		this.quintaValidation.validateQuinta(quinta);
-		Quinta quintaGuardada= this.quintaService.saveQuinta(quinta);
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quinta guardada", HttpStatus.OK, new ArrayList<>(Arrays.asList(quintaGuardada))), HttpStatus.OK);
+		this.quintaService.saveQuinta(quinta);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Elimina una quinta según su ID. Debe ser administrador")
 	@DeleteMapping("/deleteByID/{id}")
-	public ResponseEntity<ResponseDTO> deleteByID(@PathVariable Long id) throws BadRequestExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void deleteByID(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for DELETE [/quintas/deleteByID/:id]");
 		if (id == null) {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-		Optional<Quinta> q = this.quintaService.getQuinta(id);
-		if (q.isPresent()) {
-			this.quintaService.deleteQuintaByID(id);
-			this.imageService.deleteImageByQuinta(id);
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quinta eliminada", HttpStatus.OK, new ArrayList<>(Arrays.asList(q.get()))),HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Quinta no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+		this.quintaService.deleteQuintaByID(id);
+		this.imageService.deleteImageByQuinta(id);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
 	@PatchMapping("/updateQuinta/{id}")
-	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for UPDATE(PATCH) [/quintas/updateQuinta/:id]");
 		if (id == null) {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-		Optional<Quinta> q = this.quintaService.getQuinta(id);
-		if (q.isPresent()) {
-			fields.forEach((key, value) -> {
-				Field field = ReflectionUtils.findField(Quinta.class, (String) key);
-				field.setAccessible(true);
-				ReflectionUtils.setField(field, q.get(), value);
-			});
-			Quinta quintaActualizada = this.quintaService.updateQuintaByID(q.get());
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Quinta actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(quintaActualizada))),HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Quinta no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+		Quinta q = this.quintaService.getQuinta(id);
+		fields.forEach((key, value) -> {
+			Field field = ReflectionUtils.findField(Quinta.class, (String) key);
+			field.setAccessible(true);
+			ReflectionUtils.setField(field, q, value);
+		});
+		this.quintaService.updateQuintaByID(q);
 	}
 
 

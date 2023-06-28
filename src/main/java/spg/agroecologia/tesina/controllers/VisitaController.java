@@ -1,12 +1,10 @@
 package spg.agroecologia.tesina.controllers;
 
 import java.lang.reflect.Field;
-import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -53,42 +51,20 @@ public class VisitaController {
 	private VisitaService visitaService;
 
 	@Autowired
-	private QuintaService quintaService;
-
-	@Autowired
-	private VisitaDTOToVisita mapperVisita;
-
-	@Autowired
 	private VisitaValidation visitaValidation;
 	
-	@Autowired
-	private ParametroService parametroService;
-
 	@GetMapping("/{id}")
-	public ResponseEntity<ResponseDTO> getVisitaById(@PathVariable Long id) {
+	public ResponseEntity<Visita> getVisitaById(@PathVariable Long id) throws ResourceNotFoundExc {
 		log.info("Request received for GET [/visitas/:id]");
-		Optional<Visita> visita = this.visitaService.getVisita(id);
-		if (visita.isPresent()) {
-			Visita v = visita.get();
-			return new ResponseEntity<ResponseDTO>(
-					new ResponseDTO(true, "Visita encontrada", HttpStatus.OK, new ArrayList<>(Arrays.asList(v))),
-					HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(
-				new ResponseDTO(true, "No se encontró visita con ID: " + id, HttpStatus.NOT_FOUND, new ArrayList<>()),
-				HttpStatus.NOT_FOUND);
+		return new ResponseEntity<Visita>(this.visitaService.getVisita(id), HttpStatus.OK);
 	}
 
 	@ApiOperation(value = "Retorna el listado de visitas según la quinta")
 	@GetMapping("/quinta/{quintaId}")
-	public ResponseEntity<ResponseDTO> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
+	public ResponseEntity<List<Visita>> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
 		log.info("Request received for GET [/visitas/quinta/:quintaId]");
-		if (!quintaService.existsQuintaByID(quintaId)) {
-			throw new ResourceNotFoundExc("No existe quinta con ID: " + quintaId);
-		}
 		List<Visita> visitas = visitaService.getByQuintaID(quintaId);
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visitas encontradas: " + visitas.size(),
-				HttpStatus.OK, new ArrayList<>(visitas)), HttpStatus.OK);
+		return new ResponseEntity<List<Visita>>(visitas, HttpStatus.OK);
 	}
 
 //	@PreAuthorize("hasRole('ADMIN')")
@@ -115,56 +91,35 @@ public class VisitaController {
 	@ResponseStatus(value = HttpStatus.CREATED)
 	public void crearVisita(@RequestBody VisitaDTO visitaDTO) throws ResourceNotFoundExc {
 		log.info("Request received for POST [/visitas/quinta]");
-		Optional<Quinta> q = this.quintaService.getQuinta(visitaDTO.getQuintaId());
-		if (!q.isPresent()) {
-			throw new ResourceNotFoundExc("No existe quinta con ID: " + (visitaDTO.getQuintaId()));
-		}
-		Quinta quinta = q.get();
-		visitaService.save(visitaDTO, quinta);
-//		return new ResponseEntity<ResponseDTO>(
-//				new ResponseDTO(true, "Visita guardada", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaGuardada))),
-//				HttpStatus.CREATED);
+		visitaService.save(visitaDTO);
 	}
-	
-	
 
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Elimina una visita según su ID")
 	@DeleteMapping("/deleteByID/{id}")
-	public ResponseEntity<ResponseDTO> deleteByID(@PathVariable Long id) throws BadRequestExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void deleteByID(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for DELETE [/visitas/deleteByID/:id]");
 		this.visitaValidation.validateID(id);
-		Optional<Visita> v = this.visitaService.getVisita(id);
-		if (v.isPresent()) {
-			this.visitaService.deleteVisitaByID(id);
-			return new ResponseEntity<ResponseDTO>(
-					new ResponseDTO(true, "Visita eliminada", HttpStatus.OK, new ArrayList<>(Arrays.asList(v.get()))),
-					HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(
-				new ResponseDTO(true, "Visita no existe con id " + id, HttpStatus.NOT_FOUND, new ArrayList<>()),
-				HttpStatus.NOT_FOUND);
+		this.visitaService.deleteVisitaByID(id);
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
 	@PatchMapping("/updateVisita/{id}")
-	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc {
+	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for UPDATE(PATCH) [/visitas/updateVisita/:id]");
 		if (id == null) {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-		Optional<Visita> v = this.visitaService.getVisita(id);
-		if (v.isPresent()) {
+		Visita v = this.visitaService.getVisita(id);
 			fields.forEach((key, value) -> {
 				Field field = ReflectionUtils.findField(Visita.class, (String) key);
 				field.setAccessible(true);
-				ReflectionUtils.setField(field, v.get(), value);
+				ReflectionUtils.setField(field, v, value);
 			});
-			Visita visitaActualizada = this.visitaService.updateVisita(v.get());
-			return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaActualizada))),HttpStatus.OK);
-		}
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(false, "Visita no existe con id "+id, HttpStatus.NOT_FOUND, new ArrayList<>()),HttpStatus.NOT_FOUND);
+		Visita visitaActualizada = this.visitaService.updateVisita(v);
+		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaActualizada))),HttpStatus.OK);
 	}
 }

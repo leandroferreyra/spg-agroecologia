@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
@@ -68,15 +69,11 @@ public class AuthController {
 	
 	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El usuario y el correo no deben estar utilizados.")
 	@PostMapping("/registro")
-	public ResponseEntity<ResponseDTO> saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
 		log.info("Request received for POST [/register/]");
 		this.usuarioValidation.validateUser(usuario);
-		Boolean existeEmailUsuario = this.usuarioService.existeEmailUsuario(usuario.getEmail());
-		if (existeEmailUsuario) {
-			throw new ConflictEmailExc("El email ya se encuentra registrado.");
-		}
-		Usuario u= this.usuarioService.saveUsuario(this.usuarioMapper.map(usuario));
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Usuario guardado", HttpStatus.OK, new ArrayList<>(Arrays.asList(u))), HttpStatus.OK);
+		this.usuarioService.saveUsuario(this.usuarioMapper.map(usuario));
 	}
 	
 	@ApiOperation(value = "Login con email y password")
