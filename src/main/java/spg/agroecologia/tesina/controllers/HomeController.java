@@ -23,7 +23,6 @@ import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
-import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Home;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Usuario;

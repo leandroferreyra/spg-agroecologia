@@ -8,14 +8,11 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
-import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
@@ -107,9 +104,9 @@ public class VisitaServiceImpl implements VisitaService{
 
 	@Transactional
 	@Override
-	public Visita updateVisita(Visita visita) {
+	public void updateVisita(Visita visita) {
 		visita.setFechaActualizacion(OffsetDateTime.now());
-		return this.repository.save(visita);
+		this.repository.save(visita);
 	}
 
 }

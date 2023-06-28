@@ -21,7 +21,6 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.EstrategiaDTO;
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
-import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Estrategia;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;

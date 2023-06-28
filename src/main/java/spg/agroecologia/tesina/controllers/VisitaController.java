@@ -27,7 +27,6 @@ import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.ParametroEnum;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
-import spg.agroecologia.tesina.dtos.responses.ResponseDTO;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Usuario;
@@ -107,7 +106,8 @@ public class VisitaController {
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
 	@PatchMapping("/updateVisita/{id}")
-	public ResponseEntity<ResponseDTO> updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
+	@ResponseStatus(value = HttpStatus.OK)
+	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for UPDATE(PATCH) [/visitas/updateVisita/:id]");
 		if (id == null) {
 			log.error("El parámetro 'ID' es obligatorio.");
@@ -119,7 +119,6 @@ public class VisitaController {
 				field.setAccessible(true);
 				ReflectionUtils.setField(field, v, value);
 			});
-		Visita visitaActualizada = this.visitaService.updateVisita(v);
-		return new ResponseEntity<ResponseDTO>(new ResponseDTO(true, "Visita actualizada correctamente", HttpStatus.OK, new ArrayList<>(Arrays.asList(visitaActualizada))),HttpStatus.OK);
+		this.visitaService.updateVisita(v);
 	}
 }

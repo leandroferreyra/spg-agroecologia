@@ -21,6 +21,6 @@ public interface VisitaService {
 
 	public List<Visita> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
 	
-	public Visita updateVisita(Visita visita);
+	public void updateVisita(Visita visita);
 	
 }
