@@ -9,5 +9,7 @@ import spg.agroecologia.tesina.entities.Parametro;
 public interface ParametroRepository extends CrudRepository<Parametro, Long> {
 	
 	public Parametro findByNombre(String nombre);
+	
+	public void deleteById(Integer id);
 
 }

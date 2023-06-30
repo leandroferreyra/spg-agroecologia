@@ -17,6 +17,7 @@ public class ParametroDTOToParametro implements IMapper<ParametroDTO, Parametro>
 	public Parametro map(ParametroDTO in) {
 		Parametro parametro= new Parametro();
 		parametro.setNombre(in.getNombre());
+		parametro.setHabilitado(Boolean.TRUE);
 		return parametro;
 	}
 
