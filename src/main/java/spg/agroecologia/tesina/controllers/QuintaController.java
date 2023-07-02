@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -31,6 +32,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
+import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
@@ -58,7 +60,7 @@ public class QuintaController {
 	
 	@ApiOperation(value = "Retorna todas las quintas")
 	@GetMapping("/")
-	public ResponseEntity<List<Quinta>> getQuintas() {
+	public ResponseEntity<List<QuintaResponse>> getQuintas() {
 		log.info("Request received for GET [/quintas/]");
 		return new ResponseEntity<>(this.quintaService.getAllQuintas() , HttpStatus.OK);
 	}
@@ -74,10 +76,10 @@ public class QuintaController {
 	@ApiOperation(value = "Guarda una quinta en la bbdd. Debe ser administrador")
 	@PostMapping("/")
 	@ResponseStatus(value = HttpStatus.OK)
-	public void saveQuinta(@RequestBody QuintaDTO quinta) throws BadRequestExc, ConflictEmailExc {
+	public QuintaResponse saveQuinta(@RequestBody QuintaDTO quinta) throws BadRequestExc {
 		log.info("Request received for POST [/quintas/]");
 		this.quintaValidation.validateQuinta(quinta);
-		this.quintaService.saveQuinta(quinta);
+		return this.quintaService.saveQuinta(quinta);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
@@ -111,6 +113,21 @@ public class QuintaController {
 			ReflectionUtils.setField(field, q, value);
 		});
 		this.quintaService.updateQuintaByID(q);
+	}
+
+	
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
+	@PutMapping("/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void updateQuinta(@PathVariable Long id, @RequestBody QuintaDTO quintaDTO) throws BadRequestExc, ResourceNotFoundExc {
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		this.quintaValidation.validateQuinta(quintaDTO);
+		Quinta q = this.quintaService.getQuinta(id);
+		this.quintaService.updateQuinta(q, quintaDTO);
 	}
 
 

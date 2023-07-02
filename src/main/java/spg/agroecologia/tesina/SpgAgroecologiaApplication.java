@@ -26,10 +26,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import spg.agroecologia.tesina.dtos.requests.ParametroEnum;
 import spg.agroecologia.tesina.entities.Parametro;
+import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.repositories.ParametroRepository;
+import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.repositories.RolRepository;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
 
@@ -58,6 +60,9 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 
 	@Autowired
 	private ParametroRepository parametroRepository;
+	
+	@Autowired
+	private QuintaRepository quintaRepository;
 	
 	@Override
 	public void run(String... args) throws Exception {
@@ -98,6 +103,20 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		
 		parametroRepository.saveAll(Arrays.asList(param1,param2,param3));
 		
+		
+		Quinta quinta = new Quinta();
+		quinta.setNombreQuinta("Quinta 1");
+		quinta.setNombreProductor("Productor");
+		quinta.setDireccion("Direccion quinta");
+		quinta.setSuperficieTotalCampo(10);
+		quinta.setSuperficieTotalInvernaculo(10);
+		quinta.setSuperficieAgroecologiaCampo(5);
+		quinta.setSuperficieAgroecologiaInvernaculo(5);
+		quinta.setComentarios("Comentarios acá");
+		quinta.setFechaCreacion(OffsetDateTime.now());
+		quinta.setFechaActualizacion(OffsetDateTime.now());
+		quinta.setUsuarioOperacion("Leandro Ferreyra");
+		quintaRepository.save(quinta);
 	}
 	
 	
