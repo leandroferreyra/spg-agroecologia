@@ -38,11 +38,6 @@ public class Visita {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-//	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-//	@JoinColumn(name = "quinta_id", nullable = false)
-//	@JsonIgnore
-//	private Quinta quinta;
-
 	@ManyToOne
 	@JoinColumn(name = "quinta_id")
 	private Quinta quinta;
@@ -53,13 +48,11 @@ public class Visita {
 	@Column(name="fecha_actualizacion", nullable = false)
 	private OffsetDateTime fechaActualizacion;
 	
+	@Column(name="fecha_visita", nullable = false)
+	private OffsetDateTime fechaVisita;
+	
 	@Column(name="usuario_operacion", nullable = false)
 	private String usuarioOperacion;
-
-//	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-//	@JoinColumn(name = "visita_id")
-//	@MapKeyColumn(name = "parametro_nombre")
-//	private Map<String, Parametro> parametros;
 
 	@ManyToMany
 	@JoinTable(name = "visitas_usuarios", joinColumns = @JoinColumn(name = "visita_id"), inverseJoinColumns = @JoinColumn(name = "usuario_id"))

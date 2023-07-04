@@ -11,18 +11,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.EstrategiaDTO;
 import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
-import spg.agroecologia.tesina.entities.Estrategia;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.mappers.EstrategiaDTOToEstrategia;
 import spg.agroecologia.tesina.mappers.ParametroDTOToParametro;
-import spg.agroecologia.tesina.repositories.EstrategiaRepository;
+import spg.agroecologia.tesina.mappers.ParametroToParametroResponse;
 import spg.agroecologia.tesina.repositories.ParametroRepository;
-import spg.agroecologia.tesina.services.EstrategiaService;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.validations.ParametroValidation;
 
@@ -40,6 +36,9 @@ public class ParametroServiceImpl implements ParametroService {
 	@Autowired
 	private ParametroValidation parametroValidation;
 	
+	@Autowired
+	private ParametroToParametroResponse mapParametroToParametroResponse;
+	
 	@Transactional
 	@Override
 	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc {
@@ -47,11 +46,7 @@ public class ParametroServiceImpl implements ParametroService {
 			throw new BadRequestExc("Debe completar el nombre");
 		}
 		Parametro param = this.repository.save(this.mapper.map(parametroDTO));
-		return ParametroResponse.builder()
-				.id(param.getId())
-				.nombre(param.getNombre())
-				.habilitado(param.getHabilitado())
-				.build();
+		return mapParametroToParametroResponse.map(param);
 	}
 
 	@Transactional(readOnly=true)	
@@ -59,13 +54,8 @@ public class ParametroServiceImpl implements ParametroService {
 	public List<ParametroResponse> getAllParametros() {
 		List<Parametro> parametros =  (List<Parametro>) this.repository.findAll();
 	    return parametros.stream()
-               			.map(parametro -> ParametroResponse.builder()
-		                   .id(parametro.getId())
-		                   .nombre(parametro.getNombre())
-		                   .habilitado(parametro.getHabilitado())
-		                   .build())
+               			.map(parametro -> mapParametroToParametroResponse.map(parametro))
                			.collect(Collectors.toList());
-		
 	}
 
 	@Transactional(readOnly=true)	
@@ -104,6 +94,16 @@ public class ParametroServiceImpl implements ParametroService {
 		p.get().setNombre(parametroDTO.getNombre());
 		this.repository.save(p.get());
 		
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public List<ParametroResponse> getParametrosHabilitados() {
+		List<Parametro> parametros =  (List<Parametro>) this.repository.findAll();
+	    return parametros.stream()
+	    				.filter(parametro -> parametro.getHabilitado())
+               			.map(parametro -> mapParametroToParametroResponse.map(parametro))
+               			.collect(Collectors.toList());
 	}
 
 }

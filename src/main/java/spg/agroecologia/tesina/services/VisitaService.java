@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
+import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -11,15 +12,14 @@ import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 
 public interface VisitaService {
 	
-//	public List<Visita> getAllVisitas();
 	
-	public Visita getVisita(Long id) throws ResourceNotFoundExc;
+	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc;
 	
 	public void save(VisitaDTO visitaDTO) throws ResourceNotFoundExc;
 	
 	public void deleteVisitaByID(Long id) throws ResourceNotFoundExc;
 
-	public List<Visita> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
+	public List<VisitaResponse> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
 	
 	public void updateVisita(Visita visita);
 	

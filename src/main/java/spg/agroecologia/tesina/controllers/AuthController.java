@@ -28,6 +28,7 @@ import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
+import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.security.jwt.JwtProvider;
 import spg.agroecologia.tesina.services.EmailSenderService;
@@ -66,10 +67,10 @@ public class AuthController {
 	private static final String ESTADO_DESHABILITADO = "0";
 	private static final String ESTADO_HABILITADO = "1";
 	
-	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El usuario y el correo no deben estar utilizados.")
+	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El correo no debe estar utilizado.")
 	@PostMapping("/registro")
 	@ResponseStatus(value = HttpStatus.OK)
-	public void saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc {
+	public void saveUsuario(@RequestBody UsuarioDTO usuario) throws BadRequestExc, ConflictEmailExc, ResourceNotFoundExc {
 		log.info("Request received for POST [/register/]");
 		this.usuarioValidation.validateUser(usuario);
 		this.usuarioService.saveUsuario(this.usuarioMapper.map(usuario));

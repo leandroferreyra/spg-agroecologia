@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class VisitaParametroDTO {
     
-	private Long parametroId;
+	private Integer parametroId;
     private boolean cumple;
     private String sugerencias;
     private String comentarios;

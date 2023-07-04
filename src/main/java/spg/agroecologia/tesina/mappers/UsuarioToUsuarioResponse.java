@@ -8,7 +8,7 @@ import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 
 @Component
-public class UsuarioConverter implements Converter<Usuario, UsuarioResponse>{
+public class UsuarioToUsuarioResponse implements Converter<Usuario, UsuarioResponse>{
 
 	@Override
 	public UsuarioResponse convert(Usuario source) {

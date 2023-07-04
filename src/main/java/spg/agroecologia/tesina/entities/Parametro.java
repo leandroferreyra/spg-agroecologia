@@ -22,7 +22,6 @@ public class Parametro {
 	private Long id;
 	
 	@Column(name="nombre", nullable = false)
-//	@Enumerated(EnumType.STRING)
 	private String nombre;
 	
 	@Column(name="habilitado", nullable = false)

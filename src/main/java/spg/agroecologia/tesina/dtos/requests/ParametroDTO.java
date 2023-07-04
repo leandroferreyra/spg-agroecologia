@@ -15,12 +15,4 @@ public class ParametroDTO {
 	
 	private String nombre;
 	
-//	private boolean cumple;
-//	
-//	private String comentarios;
-//	
-//	private String aspiracionesFamiliares;
-//	
-//	private String sugerencias;
-
 }

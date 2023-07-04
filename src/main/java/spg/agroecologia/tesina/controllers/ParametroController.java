@@ -60,16 +60,11 @@ public class ParametroController {
 		return new ResponseEntity<List<ParametroResponse>>(this.parametroService.getAllParametros(), HttpStatus.OK);
 	}
 	
+	@GetMapping("/habilitados")
+	public ResponseEntity<List<ParametroResponse>> getParametrosHabilitados() throws ResourceNotFoundExc {
+		return new ResponseEntity<List<ParametroResponse>>(this.parametroService.getParametrosHabilitados(), HttpStatus.OK);
+	}
 	
-
-//	@ApiOperation(value = "Retorna el listado de visitas según la quinta")
-//	@GetMapping("/quinta/{quintaId}")
-//	public ResponseEntity<List<Visita>> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
-//		log.info("Request received for GET [/visitas/quinta/:quintaId]");
-//		List<Visita> visitas = visitaService.getByQuintaID(quintaId);
-//		return new ResponseEntity<List<Visita>>(visitas, HttpStatus.OK);
-//	}
-
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Agrega un nuevo parámetro para las visitas")
 	@PostMapping("/")
@@ -78,15 +73,6 @@ public class ParametroController {
 		return this.parametroService.guardarParametro(parametroDTO);
 	}
 	
-//	@PreAuthorize("hasRole('ADMIN')")
-//	@ApiOperation(value = "Agrega una visita a la quinta que se envía como parámetro dentro de visitaDTO")
-//	@PostMapping("/quinta")
-//	@ResponseStatus(value = HttpStatus.CREATED)
-//	public void crearVisita(@RequestBody VisitaDTO visitaDTO) throws ResourceNotFoundExc {
-//		log.info("Request received for POST [/visitas/quinta]");
-//		visitaService.save(visitaDTO);
-//	}
-	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Modifica el nombre de un parámetro según su ID")
 	@PutMapping("/updateNombre/{id}")
@@ -94,7 +80,6 @@ public class ParametroController {
 	public void updateStatus(@PathVariable Long id, @RequestBody ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
 		this.parametroService.updateNombre(id, parametroDTO);
 	}
-
 
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Habilita / Deshabilita un parámetro según su ID")

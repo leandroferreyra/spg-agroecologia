@@ -1,7 +1,10 @@
 package spg.agroecologia.tesina;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -26,14 +29,19 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import spg.agroecologia.tesina.dtos.requests.ParametroEnum;
 import spg.agroecologia.tesina.entities.Parametro;
+import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
+import spg.agroecologia.tesina.entities.Visita;
+import spg.agroecologia.tesina.entities.VisitaParametro;
 import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.repositories.ParametroRepository;
+import spg.agroecologia.tesina.repositories.PosicionRepository;
 import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.repositories.RolRepository;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
+import spg.agroecologia.tesina.repositories.VisitaRepository;
 
 
 @SpringBootApplication
@@ -63,6 +71,12 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 	
 	@Autowired
 	private QuintaRepository quintaRepository;
+	
+	@Autowired
+	private PosicionRepository posicionRepository;
+	
+	@Autowired
+	private VisitaRepository visitaRepository;
 	
 	@Override
 	public void run(String... args) throws Exception {
@@ -117,6 +131,70 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		quinta.setFechaActualizacion(OffsetDateTime.now());
 		quinta.setUsuarioOperacion("Leandro Ferreyra");
 		quintaRepository.save(quinta);
+		
+		VisitaParametro visitaParametro1 = new VisitaParametro();
+		visitaParametro1.setParametro(param1);
+		visitaParametro1.setNombre(param1.getNombre());
+		visitaParametro1.setCumple(Boolean.TRUE);
+		visitaParametro1.setAspiracionesFamiliares("Aspiraciones");
+		visitaParametro1.setComentarios("Comentarios");
+		visitaParametro1.setSugerencias("Sugerencias");
+		
+		VisitaParametro visitaParametro2 = new VisitaParametro();
+		visitaParametro2.setParametro(param2);
+		visitaParametro2.setNombre(param2.getNombre());
+		visitaParametro2.setCumple(Boolean.TRUE);
+		visitaParametro2.setAspiracionesFamiliares("Aspiraciones");
+		visitaParametro2.setComentarios("Comentarios");
+		visitaParametro2.setSugerencias("Sugerencias");
+		
+		
+		List<VisitaParametro> list = new ArrayList<>();
+		list.add(visitaParametro1);
+		list.add(visitaParametro2);
+		
+		Visita visita = new Visita();
+		visita.setFechaCreacion(OffsetDateTime.now());
+		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setFechaVisita(OffsetDateTime.now().minusDays(2L));
+		visita.setParametros(list);
+		visita.setQuinta(quinta);
+		visita.setUsuarioOperacion("Leandro Ferreyra");
+		visita.setUsuarios(Collections.emptyList());
+		visitaParametro1.setVisita(visita);
+		visitaParametro2.setVisita(visita);
+		
+		Visita visita2 = new Visita();
+		visita2.setFechaCreacion(OffsetDateTime.now());
+		visita2.setFechaActualizacion(OffsetDateTime.now());
+		visita2.setFechaVisita(OffsetDateTime.now().minusDays(2L));
+		visita2.setParametros(list);
+		visita2.setQuinta(quinta);
+		visita2.setUsuarioOperacion("Leandro Ferreyra");
+		visita2.setUsuarios(Collections.emptyList());
+		visitaParametro1.setVisita(visita2);
+		visitaParametro2.setVisita(visita2);
+		visitaRepository.saveAll(Arrays.asList(visita,visita2));
+		
+		Posicion p1 = new Posicion();
+		p1.setNombre("Consumidor");
+		p1.setHabilitado(Boolean.TRUE);
+		
+		Posicion p2 = new Posicion();
+		p2.setNombre("Equipo técnico");
+		p2.setHabilitado(Boolean.TRUE);
+
+		Posicion p3 = new Posicion();
+		p3.setNombre("Productor");
+		p3.setHabilitado(Boolean.TRUE);
+		
+		Posicion p4 = new Posicion();
+		p4.setNombre("Representante de organización");
+		p4.setHabilitado(Boolean.TRUE);
+		
+		this.posicionRepository.saveAll(Arrays.asList(p1,p2,p3,p4));
+		
+		
 	}
 	
 	

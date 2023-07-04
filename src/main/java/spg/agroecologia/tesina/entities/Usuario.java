@@ -13,6 +13,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 
@@ -49,6 +50,10 @@ public class Usuario {
 	
 	@Column(name="fecha_actualizacion", nullable = false)
 	private OffsetDateTime fechaActualizacion;
+	
+    @ManyToOne
+    @JoinColumn(name = "posicion_id", referencedColumnName = "id")
+    private Posicion posicion;
 
 
 	

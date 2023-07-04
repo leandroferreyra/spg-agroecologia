@@ -27,6 +27,8 @@ public class UsuarioDTO {
 	
 	private String organizacion;
 	
+	private Integer posicion;
+	
 //    @ApiModelProperty(value = "estado", hidden = true)
 //	private String estado;
 	

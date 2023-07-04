@@ -32,7 +32,6 @@ public class VisitaParametro {
     private Parametro parametro;
 	
 	@Column(name="nombre", nullable = false)
-//	@Enumerated(EnumType.STRING)
 	private String nombre;
 	
 	@Column(name="cumple", nullable = false)

@@ -20,7 +20,7 @@ import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.mappers.UsuarioConverter;
+import spg.agroecologia.tesina.mappers.UsuarioToUsuarioResponse;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
 import spg.agroecologia.tesina.services.EmailSenderService;
@@ -56,7 +56,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 	RolService rolService;
 	
 	@Autowired
-	private UsuarioConverter usuarioConverter;
+	private UsuarioToUsuarioResponse usuarioConverter;
 	
 	@Autowired
 	private EmailSenderService emailSenderService;
@@ -94,7 +94,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 			roles.add(rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get());
 		}
 		usuario.setRoles(roles);
-		Usuario usuarioGuardado = this.repository.save(usuario);
+		this.repository.save(usuario);
 //		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
 	}
 	

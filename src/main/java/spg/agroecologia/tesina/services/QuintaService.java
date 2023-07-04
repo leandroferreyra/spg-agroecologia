@@ -14,13 +14,13 @@ public interface QuintaService {
 		
 	public List<QuintaResponse> getAllQuintas();
 	
-	public Quinta getQuinta(Long id) throws ResourceNotFoundExc;
+	public QuintaResponse getQuinta(Long id) throws ResourceNotFoundExc;
 	
 	public QuintaResponse saveQuinta(QuintaDTO t);
 	
-	public void updateQuintaByID(Quinta quinta); // PATCH
+//	public void updateQuintaByID(Quinta quinta); // PATCH
 
-	public void updateQuinta(Quinta quinta, QuintaDTO quintaDTO); // PUT
+	public void updateQuinta(QuintaResponse quinta, QuintaDTO quintaDTO); // PUT
 
 	public void deleteQuintaByID(Long id) throws ResourceNotFoundExc;
 	

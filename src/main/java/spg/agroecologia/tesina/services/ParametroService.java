@@ -15,6 +15,8 @@ public interface ParametroService {
 	
 	public List<ParametroResponse> getAllParametros();
 	
+	public List<ParametroResponse> getParametrosHabilitados();
+	
 	public Parametro getByNombre(String nombre);
 	
 	public Parametro getById(Long id);

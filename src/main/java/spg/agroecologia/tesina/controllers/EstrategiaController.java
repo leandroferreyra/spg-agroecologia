@@ -27,6 +27,7 @@ import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.EstrategiaService;
+import spg.agroecologia.tesina.services.PosicionService;
 import spg.agroecologia.tesina.validations.EstrategiaValidation;
 
 @Slf4j

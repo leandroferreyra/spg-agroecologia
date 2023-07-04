@@ -38,6 +38,7 @@ import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
+import spg.agroecologia.tesina.mappers.QuintaDTOToQuinta;
 import spg.agroecologia.tesina.services.ImageService;
 import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.validations.QuintaValidation;
@@ -67,7 +68,7 @@ public class QuintaController {
 	
 	@ApiOperation(value = "Retorna una quinta según su ID")
 	@GetMapping("/{id}")
-	public ResponseEntity<Quinta> getQuintaById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
+	public ResponseEntity<QuintaResponse> getQuintaById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for GET [/quintas/:id]");
 		return new ResponseEntity<>(this.quintaService.getQuinta(id), HttpStatus.OK);
 	}
@@ -96,24 +97,29 @@ public class QuintaController {
 		this.imageService.deleteImageByQuinta(id);
 	}
 	
-	@PreAuthorize("hasRole('ADMIN')")
-	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
-	@PatchMapping("/updateQuinta/{id}")
-	@ResponseStatus(value = HttpStatus.OK)
-	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
-		log.info("Request received for UPDATE(PATCH) [/quintas/updateQuinta/:id]");
-		if (id == null) {
-			log.error("El parámetro 'ID' es obligatorio.");
-			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
-		}
-		Quinta q = this.quintaService.getQuinta(id);
-		fields.forEach((key, value) -> {
-			Field field = ReflectionUtils.findField(Quinta.class, (String) key);
-			field.setAccessible(true);
-			ReflectionUtils.setField(field, q, value);
-		});
-		this.quintaService.updateQuintaByID(q);
-	}
+//	@PreAuthorize("hasRole('ADMIN')")
+//	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
+//	@PatchMapping("/updateQuinta/{id}")
+//	@ResponseStatus(value = HttpStatus.OK)
+//	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
+//		log.info("Request received for UPDATE(PATCH) [/quintas/updateQuinta/:id]");
+//		if (id == null) {
+//			log.error("El parámetro 'ID' es obligatorio.");
+//			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+//		}
+//		QuintaResponse q = this.quintaService.getQuinta(id);
+//		fields.forEach((key, value) -> {
+//			Field field = ReflectionUtils.findField(Quinta.class, (String) key);
+//			field.setAccessible(true);
+//			ReflectionUtils.setField(field, q, value);
+//		});
+//		Quinta quinta = new Quinta();
+//		quinta.setId(q.getId());
+//		quinta.setComentarios(q.getComentarios());
+//		quinta.setDireccion(q.getDireccion());
+//		quinta.setFechaActualizacion();
+//		this.quintaService.updateQuintaByID(quinta);
+//	}
 
 	
 	@PreAuthorize("hasRole('ADMIN')")
@@ -126,7 +132,7 @@ public class QuintaController {
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 		this.quintaValidation.validateQuinta(quintaDTO);
-		Quinta q = this.quintaService.getQuinta(id);
+		QuintaResponse q = this.quintaService.getQuinta(id);
 		this.quintaService.updateQuinta(q, quintaDTO);
 	}
 
