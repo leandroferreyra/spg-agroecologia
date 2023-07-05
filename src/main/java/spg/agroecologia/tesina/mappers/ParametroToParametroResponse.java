@@ -4,6 +4,7 @@ package spg.agroecologia.tesina.mappers;
 import org.springframework.stereotype.Component;
 
 import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
+import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
 import spg.agroecologia.tesina.entities.Parametro;
 
 
@@ -15,6 +16,12 @@ public class ParametroToParametroResponse implements IMapper<Parametro, Parametr
 		return ParametroResponse.builder()
 				.id(in.getId())
 				.nombre(in.getNombre())
+				.situacionEsperable(in.getSituacionEsperable())
+				.principioAgroecologico(PrincipioAgroecologicoResponse.builder()
+																.id(in.getPrincipioAgroecologico().getId())
+																.habilitado(in.getPrincipioAgroecologico().getHabilitado())
+																.nombre(in.getPrincipioAgroecologico().getNombre())
+																.build())
 				.habilitado(in.getHabilitado())
 				.build();
 	}

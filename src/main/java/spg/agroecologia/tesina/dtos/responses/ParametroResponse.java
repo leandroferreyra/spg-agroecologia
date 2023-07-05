@@ -13,6 +13,8 @@ public class ParametroResponse {
 
 	public Long id;
 	public String nombre;
+	public String situacionEsperable;
+	public PrincipioAgroecologicoResponse principioAgroecologico;
 	public Boolean habilitado;
 	
 }

@@ -56,8 +56,8 @@ public class VisitaController {
 	@ApiOperation(value = "Agrega una visita a la quinta que se envía como parámetro dentro de visitaDTO")
 	@PostMapping("/")
 	@ResponseStatus(value = HttpStatus.CREATED)
-	public void crearVisita(@RequestBody VisitaDTO visitaDTO) throws ResourceNotFoundExc {
-		visitaService.save(visitaDTO);
+	public VisitaResponse crearVisita(@RequestBody VisitaDTO visitaDTO) throws ResourceNotFoundExc {
+		return visitaService.save(visitaDTO);
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")

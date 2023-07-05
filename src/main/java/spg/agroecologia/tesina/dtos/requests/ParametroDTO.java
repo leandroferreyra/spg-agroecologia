@@ -14,5 +14,7 @@ import lombok.ToString;
 public class ParametroDTO {
 	
 	private String nombre;
+	private String situacionEsperable;
+	private Integer principioAgroecologico;
 	
 }

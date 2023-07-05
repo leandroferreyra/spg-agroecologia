@@ -74,11 +74,11 @@ public class ParametroController {
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
-	@ApiOperation(value = "Modifica el nombre de un parámetro según su ID")
-	@PutMapping("/updateNombre/{id}")
+	@ApiOperation(value = "Modifica datos de un parámetro según su ID")
+	@PutMapping("/{id}")
 	@ResponseStatus(value = HttpStatus.OK)
 	public void updateStatus(@PathVariable Long id, @RequestBody ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
-		this.parametroService.updateNombre(id, parametroDTO);
+		this.parametroService.update(id, parametroDTO);
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")

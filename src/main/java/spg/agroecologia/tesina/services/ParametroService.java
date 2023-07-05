@@ -11,7 +11,7 @@ import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 
 public interface ParametroService {
 	
-	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc;
+	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc;
 	
 	public List<ParametroResponse> getAllParametros();
 	
@@ -23,6 +23,6 @@ public interface ParametroService {
 	
 	public void updateStatus(Long id) throws BadRequestExc, ResourceNotFoundExc;
 	
-	public void updateNombre(Long id, ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc;
+	public void update(Long id, ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc;
 
 }

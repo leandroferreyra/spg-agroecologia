@@ -15,7 +15,7 @@ public interface VisitaService {
 	
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc;
 	
-	public void save(VisitaDTO visitaDTO) throws ResourceNotFoundExc;
+	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc;
 	
 	public void deleteVisitaByID(Long id) throws ResourceNotFoundExc;
 

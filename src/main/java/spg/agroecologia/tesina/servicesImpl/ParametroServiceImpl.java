@@ -41,7 +41,7 @@ public class ParametroServiceImpl implements ParametroService {
 	
 	@Transactional
 	@Override
-	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc {
+	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
 		if (StringUtils.isAllBlank(parametroDTO.getNombre())) {
 			throw new BadRequestExc("Debe completar el nombre");
 		}
@@ -85,13 +85,16 @@ public class ParametroServiceImpl implements ParametroService {
 
 	@Transactional
 	@Override
-	public void updateNombre(Long id, ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
+	public void update(Long id, ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
 		this.parametroValidation.validateID(id);
 		Optional<Parametro> p = this.repository.findById(id);
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra el parámetro con id: " + id);
 		}	
 		p.get().setNombre(parametroDTO.getNombre());
+		p.get().setSituacionEsperable(parametroDTO.getSituacionEsperable());
+		// buscar el principip por el id y agregarlo.
+//		p.get().setPrincipioAgroecologico(parametroDTO.getPrincipioAgroecologico());
 		this.repository.save(p.get());
 		
 	}

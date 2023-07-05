@@ -7,6 +7,8 @@ import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import lombok.Data;
@@ -24,8 +26,18 @@ public class Parametro {
 	@Column(name="nombre", nullable = false)
 	private String nombre;
 	
+	@Column(name="situacion_esperable", nullable = false) 
+	private String situacionEsperable;
+	
+//	@Column(name="principio_agroecologico", nullable = false) 
+//	private String principioAgroecologico;
+	
 	@Column(name="habilitado", nullable = false)
 	private Boolean habilitado;
+	
+    @ManyToOne
+    @JoinColumn(name = "principio_agroecologico_id")
+    private PrincipioAgroecologico principioAgroecologico;
 	
 
 }

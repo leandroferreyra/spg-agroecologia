@@ -60,7 +60,7 @@ public class VisitaServiceImpl implements VisitaService{
 
 	@Transactional
 	@Override
-	public void save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
+	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
 		
 		Visita visita = new Visita();
@@ -82,28 +82,9 @@ public class VisitaServiceImpl implements VisitaService{
 			visitaParametro.setCumple(visitaParametroDTO.isCumple());
 			visita.getParametros().add(visitaParametro);
 		});
-		
-		
-//    	for (Map.Entry<String, VisitaParametroDTO> entry : visitaDTO.getParametros().entrySet()) {
-//            String parametroNombre = entry.getKey();
-//            VisitaParametroDTO parametroValorDTO = entry.getValue();
-//
-//            Parametro parametro = parametroService.getByNombre(parametroNombre);
-//            if (parametro == null) {
-//            }
-//            VisitaParametro visitaParametro = new VisitaParametro();
-//            visitaParametro.setNombre(parametroNombre);
-//            visitaParametro.setVisita(visita);
-//            visitaParametro.setParametro(parametro);
-//            visitaParametro.setComentarios(parametroValorDTO.getComentarios());
-//            visitaParametro.setAspiracionesFamiliares(parametroValorDTO.getAspiracionesFamiliares());
-//            visitaParametro.setSugerencias(parametroValorDTO.getSugerencias());
-//            visitaParametro.setCumple(parametroValorDTO.isCumple());
-//
-//            visita.getParametros().add(visitaParametro);
-//        }
 
-		this.repository.save(visita);
+		Visita visitaGuardada = this.repository.save(visita);
+		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
 	@Transactional

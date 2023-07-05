@@ -30,6 +30,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import spg.agroecologia.tesina.dtos.requests.ParametroEnum;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Posicion;
+import spg.agroecologia.tesina.entities.PrincipioAgroecologico;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
@@ -38,6 +39,7 @@ import spg.agroecologia.tesina.entities.VisitaParametro;
 import spg.agroecologia.tesina.enums.RolNombre;
 import spg.agroecologia.tesina.repositories.ParametroRepository;
 import spg.agroecologia.tesina.repositories.PosicionRepository;
+import spg.agroecologia.tesina.repositories.PrincipioAgroecologicoRepository;
 import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.repositories.RolRepository;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
@@ -78,6 +80,9 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 	@Autowired
 	private VisitaRepository visitaRepository;
 	
+	@Autowired
+	private PrincipioAgroecologicoRepository principioRepository;
+	
 	@Override
 	public void run(String... args) throws Exception {
 		// Se crean los roles 
@@ -101,21 +106,47 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		set.add(rolAdmin);
 		admin.setRoles(set);
 		usuarioRepository.save(admin);
+
+		PrincipioAgroecologico principio1 = new PrincipioAgroecologico();
+		principio1.setNombre("Mejorar la biodiversidad");
+		principio1.setHabilitado(Boolean.TRUE);
 		
+		PrincipioAgroecologico principio2 = new PrincipioAgroecologico();
+		principio2.setNombre("Fortalecimiento del suelo");
+		principio2.setHabilitado(Boolean.TRUE);
+		
+		principioRepository.saveAll(Arrays.asList(principio1, principio2));
+		
+		// guardar repo
 		
 		Parametro param1 = new Parametro();
 		param1.setNombre(ParametroEnum.ROTACIONES_BIODIVERSIDAD.getNombre());
+		param1.setSituacionEsperable("Situacion esperable");
+		param1.setPrincipioAgroecologico(principio1);
 		param1.setHabilitado(true);
 		
 		Parametro param2 = new Parametro();
 		param2.setNombre(ParametroEnum.COMBINACIONES.getNombre());
+		param2.setSituacionEsperable("Situacion esperable");
+		param2.setPrincipioAgroecologico(principio2);
 		param2.setHabilitado(true);
 		
-		Parametro param3 = new Parametro();
-		param3.setNombre(ParametroEnum.BARRERAS_CAMPO.getNombre());
-		param3.setHabilitado(true);
+//		Parametro param3 = new Parametro();
+//		param3.setNombre(ParametroEnum.BARRERAS_CAMPO.getNombre());
+//		param3.setSituacionEsperable("Situacion esperable");
+//		param3.setHabilitado(true);
+//		
+//		Parametro param4 = new Parametro();
+//		param4.setNombre(ParametroEnum.ABONO_VERDE.getNombre());
+//		param4.setSituacionEsperable("Situacion esperable");
+//		param4.setHabilitado(true);
+//		
+//		Parametro param5 = new Parametro();
+//		param5.setNombre(ParametroEnum.BARRERAS_INVERNACULO.getNombre());
+//		param5.setSituacionEsperable("Situacion esperable");
+//		param5.setHabilitado(true);
 		
-		parametroRepository.saveAll(Arrays.asList(param1,param2,param3));
+		parametroRepository.saveAll(Arrays.asList(param1, param2));
 		
 		
 		Quinta quinta = new Quinta();
@@ -140,18 +171,18 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		visitaParametro1.setComentarios("Comentarios");
 		visitaParametro1.setSugerencias("Sugerencias");
 		
-		VisitaParametro visitaParametro2 = new VisitaParametro();
-		visitaParametro2.setParametro(param2);
-		visitaParametro2.setNombre(param2.getNombre());
-		visitaParametro2.setCumple(Boolean.TRUE);
-		visitaParametro2.setAspiracionesFamiliares("Aspiraciones");
-		visitaParametro2.setComentarios("Comentarios");
-		visitaParametro2.setSugerencias("Sugerencias");
+//		VisitaParametro visitaParametro2 = new VisitaParametro();
+//		visitaParametro2.setParametro(param2);
+//		visitaParametro2.setNombre(param2.getNombre());
+//		visitaParametro2.setCumple(Boolean.TRUE);
+//		visitaParametro2.setAspiracionesFamiliares("Aspiraciones");
+//		visitaParametro2.setComentarios("Comentarios");
+//		visitaParametro2.setSugerencias("Sugerencias");
 		
 		
 		List<VisitaParametro> list = new ArrayList<>();
 		list.add(visitaParametro1);
-		list.add(visitaParametro2);
+//		list.add(visitaParametro2);
 		
 		Visita visita = new Visita();
 		visita.setFechaCreacion(OffsetDateTime.now());
@@ -162,7 +193,7 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		visita.setUsuarioOperacion("Leandro Ferreyra");
 		visita.setUsuarios(Collections.emptyList());
 		visitaParametro1.setVisita(visita);
-		visitaParametro2.setVisita(visita);
+//		visitaParametro2.setVisita(visita);
 		
 		Visita visita2 = new Visita();
 		visita2.setFechaCreacion(OffsetDateTime.now());
@@ -173,7 +204,7 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		visita2.setUsuarioOperacion("Leandro Ferreyra");
 		visita2.setUsuarios(Collections.emptyList());
 		visitaParametro1.setVisita(visita2);
-		visitaParametro2.setVisita(visita2);
+//		visitaParametro2.setVisita(visita2);
 		visitaRepository.saveAll(Arrays.asList(visita,visita2));
 		
 		Posicion p1 = new Posicion();
