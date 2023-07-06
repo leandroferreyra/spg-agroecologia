@@ -41,7 +41,7 @@ public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 		response.setFechaCreacion(in.getFechaCreacion());
 		response.setFechaVisita(in.getFechaVisita());
 		response.setUsuarioOperacion(in.getUsuarioOperacion());
-		response.setUsuariosResponse(Collections.emptyList()); //TODO cambiar esto
+		response.setIntegrantes(in.getIntegrantes());
 		response.setQuintaResponse(this.mapQuintaToQuintaResponse.map(in.getQuinta()));
 		
 		return response;

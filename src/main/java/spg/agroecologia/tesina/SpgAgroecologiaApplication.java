@@ -191,7 +191,7 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		visita.setParametros(list);
 		visita.setQuinta(quinta);
 		visita.setUsuarioOperacion("Leandro Ferreyra");
-		visita.setUsuarios(Collections.emptyList());
+		visita.setIntegrantes("Integrantes de la visita");
 		visitaParametro1.setVisita(visita);
 //		visitaParametro2.setVisita(visita);
 		
@@ -202,10 +202,10 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		visita2.setParametros(list);
 		visita2.setQuinta(quinta);
 		visita2.setUsuarioOperacion("Leandro Ferreyra");
-		visita2.setUsuarios(Collections.emptyList());
+		visita2.setIntegrantes("Integrantes de la visita");
 		visitaParametro1.setVisita(visita2);
 //		visitaParametro2.setVisita(visita2);
-		visitaRepository.saveAll(Arrays.asList(visita,visita2));
+//		visitaRepository.saveAll(Arrays.asList(visita,visita2));
 		
 		Posicion p1 = new Posicion();
 		p1.setNombre("Consumidor");

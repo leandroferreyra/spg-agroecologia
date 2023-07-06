@@ -23,6 +23,7 @@ public class QuintaResponseToQuinta implements IMapper<QuintaResponse, Quinta> {
 		quinta.setSuperficieTotalCampo(in.getSuperficieTotalCampo());
 		quinta.setSuperficieTotalInvernaculo(in.getSuperficieTotalInvernaculo());
 		quinta.setUsuarioOperacion(in.getUsuarioOperacion());
+		quinta.setFechaCreacion(in.getFechaCreacion());
 		return quinta;
 	}
 

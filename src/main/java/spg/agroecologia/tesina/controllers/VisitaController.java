@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -18,7 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
+import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -69,22 +72,17 @@ public class VisitaController {
 		this.visitaService.deleteVisitaByID(id);
 	}
 
-//	@PreAuthorize("hasRole('ADMIN')")
-//	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
-//	@PatchMapping("/updateVisita/{id}")
-//	@ResponseStatus(value = HttpStatus.OK)
-//	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
-//		log.info("Request received for UPDATE(PATCH) [/visitas/updateVisita/:id]");
-//		if (id == null) {
-//			log.error("El parámetro 'ID' es obligatorio.");
-//			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
-//		}
-//		Visita v = this.visitaService.getVisita(id);
-//			fields.forEach((key, value) -> {
-//				Field field = ReflectionUtils.findField(Visita.class, (String) key);
-//				field.setAccessible(true);
-//				ReflectionUtils.setField(field, v, value);
-//			});
-//		this.visitaService.updateVisita(v);
-//	}
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
+	@PutMapping("/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void updateVisita(@PathVariable Long id, @RequestBody VisitaDTO visitaDTO) throws BadRequestExc, ResourceNotFoundExc {
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+//		this.quintaValidation.validateQuinta(quintaDTO);
+		VisitaResponse visitaResponse = this.visitaService.getVisita(id);
+		this.visitaService.updateVisita(visitaResponse, visitaDTO);
+	}
 }

@@ -23,6 +23,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		.superficieAgroecologiaInvernaculo(quinta.getSuperficieAgroecologiaInvernaculo())
 		.comentarios(quinta.getComentarios())
 		.usuarioOperacion(quinta.getUsuarioOperacion())
+		.fechaCreacion(quinta.getFechaCreacion())
 		.build();
 	}
 

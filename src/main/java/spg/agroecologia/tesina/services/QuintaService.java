@@ -20,7 +20,7 @@ public interface QuintaService {
 	
 //	public void updateQuintaByID(Quinta quinta); // PATCH
 
-	public void updateQuinta(QuintaResponse quinta, QuintaDTO quintaDTO); // PUT
+	public void updateQuinta(QuintaResponse quinta, QuintaDTO quintaDTO) throws ResourceNotFoundExc; // PUT
 
 	public void deleteQuintaByID(Long id) throws ResourceNotFoundExc;
 	

@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
+import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Quinta;
@@ -30,31 +31,31 @@ import spg.agroecologia.tesina.services.VisitaService;
 
 @Service
 @Transactional
-public class VisitaServiceImpl implements VisitaService{
-	
+public class VisitaServiceImpl implements VisitaService {
+
 	@Autowired
 	private VisitaRepository repository;
-	
+
 	@Autowired
 	private ParametroService parametroService;
-	
+
 	@Autowired
 	private QuintaService quintaService;
-	
+
 	@Autowired
 	private QuintaResponseToQuinta responseToQuinta;
-	
+
 	@Autowired
 	private VisitaToVisitaResponse mapVisitaToVisitaResponse;
 
-	@Transactional(readOnly=true)	
+	@Transactional(readOnly = true)
 	@Override
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc {
 		Optional<Visita> opt = this.repository.findById(id);
 		if (!opt.isPresent()) {
 			throw new ResourceNotFoundExc("No se encontró la visita con id " + id);
 		}
-		
+
 		return mapVisitaToVisitaResponse.map(opt.get());
 	}
 
@@ -62,14 +63,15 @@ public class VisitaServiceImpl implements VisitaService{
 	@Override
 	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
-		
+
 		Visita visita = new Visita();
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
 		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
 		visita.setFechaCreacion(OffsetDateTime.now());
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
-		
+		visita.setIntegrantes(visitaDTO.getIntegrantes());
+
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
 			VisitaParametro visitaParametro = new VisitaParametro();
@@ -97,20 +99,41 @@ public class VisitaServiceImpl implements VisitaService{
 		this.repository.deleteById(id);
 	}
 
-	@Transactional(readOnly=true)	
+	@Transactional(readOnly = true)
 	@Override
 	public List<VisitaResponse> getByQuintaID(Long quintaId) throws ResourceNotFoundExc {
 		if (!quintaService.existsQuintaByID(quintaId)) {
 			throw new ResourceNotFoundExc("No existe quinta con ID: " + quintaId);
 		}
-		List<Visita> visitas =  this.repository.findByQuintaId(quintaId);
+		List<Visita> visitas = this.repository.findByQuintaId(quintaId);
 		return visitas.stream().map(visita -> this.mapVisitaToVisitaResponse.map(visita)).collect(Collectors.toList());
 	}
 
 	@Transactional
 	@Override
-	public void updateVisita(Visita visita) {
+	public void updateVisita(VisitaResponse visitaResponse, VisitaDTO visitaDTO) {
+		Visita visita = new Visita();
+		visita.setId(visitaResponse.getId());
+		visita.setFechaVisita(visitaDTO.getFechaVisita());
+		visita.setQuinta(this.responseToQuinta.map(visitaResponse.getQuintaResponse()));
 		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
+		visita.setIntegrantes(visitaDTO.getIntegrantes());
+		visita.setFechaCreacion(visitaResponse.getFechaCreacion());
+		
+		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
+			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
+			VisitaParametro visitaParametro = new VisitaParametro();
+			visitaParametro.setNombre(parametro.getNombre());
+			visitaParametro.setVisita(visita);
+			visitaParametro.setParametro(parametro);
+			visitaParametro.setComentarios(visitaParametroDTO.getComentarios());
+			visitaParametro.setAspiracionesFamiliares(visitaParametroDTO.getAspiracionesFamiliares());
+			visitaParametro.setSugerencias(visitaParametroDTO.getSugerencias());
+			visitaParametro.setCumple(visitaParametroDTO.isCumple());
+			visita.getParametros().add(visitaParametro);
+		});		
+	
 		this.repository.save(visita);
 	}
 

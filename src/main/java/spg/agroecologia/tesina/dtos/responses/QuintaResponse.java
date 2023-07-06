@@ -1,5 +1,7 @@
 package spg.agroecologia.tesina.dtos.responses;
 
+import java.time.OffsetDateTime;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Builder;
@@ -21,5 +23,6 @@ public class QuintaResponse {
 	private Integer superficieAgroecologiaCampo;
 	private String comentarios;
 	private String usuarioOperacion;
+	private OffsetDateTime fechaCreacion;
 	
 }

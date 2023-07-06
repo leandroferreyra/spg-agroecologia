@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
+import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaDTOToQuinta;
@@ -22,6 +23,7 @@ import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.QuintaToQuintaResponse;
 import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.services.QuintaService;
+import spg.agroecologia.tesina.services.VisitaService;
 
 @Service
 @Transactional
@@ -39,6 +41,9 @@ public class QuintaServiceImpl implements QuintaService{
 	@Autowired
 	private QuintaToQuintaResponse mapQuintaToResponse;
 
+	@Autowired
+	private VisitaService visitaService;
+	
 	@Transactional(readOnly = true)
 	@Override
 	public List<QuintaResponse> getAllQuintas() {
@@ -93,8 +98,15 @@ public class QuintaServiceImpl implements QuintaService{
 
 	@Transactional
 	@Override
-	@CachePut(cacheNames = "quintas", key = "#quinta.id")
-	public void updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO) {
+	public void updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO) throws ResourceNotFoundExc {
+		quintaResponse.setNombreQuinta(quintaDTO.getNombreQuinta());
+		quintaResponse.setNombreProductor(quintaDTO.getNombreProductor());
+		quintaResponse.setDireccion(quintaDTO.getDireccion());
+		quintaResponse.setComentarios(quintaDTO.getComentarios());
+		quintaResponse.setSuperficieTotalCampo(quintaDTO.getSuperficieTotalCampo());
+		quintaResponse.setSuperficieTotalInvernaculo(quintaDTO.getSuperficieTotalInvernaculo());
+		quintaResponse.setSuperficieAgroecologiaCampo(quintaDTO.getSuperficieAgroecologiaCampo());
+		quintaResponse.setSuperficieAgroecologiaInvernaculo(quintaDTO.getSuperficieAgroecologiaInvernaculo());
 		Quinta quinta = this.responseToEntity.map(quintaResponse);
 		quinta.setFechaActualizacion(OffsetDateTime.now());
 		this.quintaRepository.save(quinta);

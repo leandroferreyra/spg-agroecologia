@@ -68,8 +68,7 @@ public class Quinta {
 	@Column(name="usuario_operacion", nullable = false)
 	private String usuarioOperacion;
 	
-//	@JsonIgnore // Esto está para que no falle la serialización de la visita cuando se elimina la quinta.
-    @OneToMany(mappedBy = "quinta", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "quinta", cascade = CascadeType.REMOVE)
     private List<Visita> visitas;
     
 	

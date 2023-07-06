@@ -3,7 +3,9 @@ package spg.agroecologia.tesina.services;
 import java.util.List;
 import java.util.Optional;
 
+import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
+import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
@@ -21,6 +23,6 @@ public interface VisitaService {
 
 	public List<VisitaResponse> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
 	
-	public void updateVisita(Visita visita);
+	public void updateVisita(VisitaResponse visitaResponse, VisitaDTO visitaDTO);
 	
 }

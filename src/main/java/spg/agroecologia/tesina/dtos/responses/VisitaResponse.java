@@ -20,7 +20,7 @@ public class VisitaResponse {
 	private OffsetDateTime fechaVisita;
 	private QuintaResponse quintaResponse;
 	private String usuarioOperacion;
-	private List<UsuarioResponse> usuariosResponse;
+	private String integrantes;
 	private List<VisitaParametroResponse> visitaParametrosResponse;
 	
 }
