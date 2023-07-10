@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
+import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Visita;
@@ -23,12 +24,12 @@ import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.VisitaToVisitaResponse;
 import spg.agroecologia.tesina.repositories.VisitaRepository;
+import spg.agroecologia.tesina.services.ImagenVisitaService;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.services.VisitaService;
 
 @Service
-@Transactional
 public class VisitaServiceImpl implements VisitaService {
 
 	@Autowired
@@ -46,6 +47,9 @@ public class VisitaServiceImpl implements VisitaService {
 	@Autowired
 	private VisitaToVisitaResponse mapVisitaToVisitaResponse;
 
+	@Autowired
+	private ImagenVisitaService imagenVisitaService;
+	
 	@Transactional(readOnly = true)
 	@Override
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc {
@@ -138,6 +142,20 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setIntegrantes(visitaDTO.getIntegrantes());
 		visita.setFechaCreacion(visitaResponse.getFechaCreacion());
 		
+		// Acá carga en la visita las imagenes que ya tenia previamente
+		List<ImagenVisita> imagenesVisita = new ArrayList<>();
+		if (visitaResponse.getImagenes() != null) {
+			visitaResponse.getImagenes().stream().forEach(imagen -> {
+				try {
+					ImagenVisita im = imagenVisitaService.getImagenById(imagen.getId());
+					imagenesVisita.add(im);
+				} catch (ResourceNotFoundExc e) {
+					e.printStackTrace();
+				}
+			});
+		}		
+		visita.setImagenes(imagenesVisita);
+		
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
 			VisitaParametro visitaParametro = new VisitaParametro();
@@ -151,6 +169,7 @@ public class VisitaServiceImpl implements VisitaService {
 			visita.getParametros().add(visitaParametro);
 		});		
 		
+		// Si vienen imagenes nuevas, las reemplaza en la visita
 		List<ImagenVisita> imagenes = new ArrayList<>();
 		if (files != null) {
 			files.stream().forEach(file -> {
@@ -166,8 +185,8 @@ public class VisitaServiceImpl implements VisitaService {
 				}
 				imagenes.add(imagen);
 			});
+			visita.setImagenes(imagenes);
 		}
-		visita.setImagenes(imagenes);
 	
 		Visita visitaGuardada = this.repository.save(visita);
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);

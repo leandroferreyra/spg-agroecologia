@@ -13,7 +13,6 @@ import spg.agroecologia.tesina.repositories.RolRepository;
 import spg.agroecologia.tesina.services.RolService;
 
 @Service
-@Transactional
 public class RolServiceImpl implements RolService{
 	
 	@Autowired

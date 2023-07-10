@@ -21,7 +21,6 @@ import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
 @Slf4j
 @Service
-@Transactional
 public class PrincipioAgroecologicoServiceImpl implements PrincipioAgroecologicoService {
 	
 	@Autowired

@@ -34,7 +34,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		.fechaCreacion(quinta.getFechaCreacion())
 		.imagenes(quinta.getImagenes() != null ? quinta.getImagenes().stream().map(imagen -> {
 			try {
-				return ImagenResponse.builder().tipo(imagen.getType()).contenido(convertirBytesABlob(imagen.getContenido())).build();
+				return ImagenResponse.builder().id(imagen.getId()).tipo(imagen.getType()).contenido(convertirBytesABlob(imagen.getContenido())).build();
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}

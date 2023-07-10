@@ -23,7 +23,6 @@ import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.validations.ParametroValidation;
 
 @Service
-@Transactional
 public class ParametroServiceImpl implements ParametroService {
 
 	@Autowired

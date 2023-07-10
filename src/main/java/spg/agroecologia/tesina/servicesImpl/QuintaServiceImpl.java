@@ -26,7 +26,6 @@ import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.services.QuintaService;
 
 @Service
-@Transactional
 public class QuintaServiceImpl implements QuintaService {
 
 	@Autowired
@@ -131,8 +130,8 @@ public class QuintaServiceImpl implements QuintaService {
 				}
 				imagenes.add(imagen);
 			});
+			quinta.setImagenes(imagenes);
 		}
-		quinta.setImagenes(imagenes);
 		Quinta quintaGuardada = this.quintaRepository.save(quinta);
 		return this.mapQuintaToResponse.map(quintaGuardada);
 	}

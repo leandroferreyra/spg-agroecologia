@@ -21,7 +21,6 @@ import spg.agroecologia.tesina.services.HomeService;
 
 @Slf4j
 @Service
-@Transactional
 public class HomeServiceImpl implements HomeService {
 	
 	@Autowired

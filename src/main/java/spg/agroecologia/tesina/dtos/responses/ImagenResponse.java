@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class ImagenResponse {
 	
+	private Long id;
 	private Blob contenido;
 	private String tipo;
 
