@@ -64,7 +64,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 		http.cors().and().csrf().disable()
 			.authorizeRequests()
 			.antMatchers("/auth/**","/posiciones/**", "/v2/api-docs", "/configuration/ui", "/swagger-resources", "/configuration/security", "/swagger-ui.html", "/webjars/**",
-						 "/swagger-resources/configuration/ui","/swagger-ui.html","/usuarios/activarUsuario/**").permitAll()
+						 "/swagger-resources/configuration/ui","/swagger-ui.html","/usuarios/activacion/**").permitAll()
 			.anyRequest().authenticated()
 			.and()
 			.exceptionHandling().authenticationEntryPoint(jwtEntryPoint)

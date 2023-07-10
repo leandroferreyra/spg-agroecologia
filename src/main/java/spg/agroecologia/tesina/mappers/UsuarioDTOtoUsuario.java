@@ -33,7 +33,7 @@ public class UsuarioDTOtoUsuario implements IMapper<UsuarioDTO, Usuario>{
 		usuario.setEmail(in.getEmail());
 		usuario.setNombre(in.getNombre());
 		usuario.setPassword(in.getPassword());
-//		usuario.setEstado(ESTADO_DESAHABILITADO);
+		usuario.setEstado(Boolean.FALSE);
 		usuario.setOrganizacion(in.getOrganizacion());
 		usuario.setFechaCreacion(OffsetDateTime.now());
 		PosicionResponse response = posicionService.getPosicion(in.getPosicion());

@@ -26,7 +26,7 @@ public interface UsuarioService {
 	
 	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc;
 	
-//	public Usuario activarUsuario(Usuario usuario);
+	public void activarUsuario(Integer usuarioId) throws BadRequestExc;
 	
 	public void deleteUsuarioByID(Long id) throws ResourceNotFoundExc;
 	

@@ -18,7 +18,7 @@ public interface UsuarioRepository extends CrudRepository<Usuario, Long>{
 	boolean existsByEmail(String email);
 	
 	@Modifying
-	@Query(value = "UPDATE usuarios SET estado = 1, fecha_actualizacion = ?2 where id= ?1", nativeQuery = true)
+	@Query(value = "UPDATE Usuario SET estado = 1, fecha_actualizacion = ?2 where id= ?1")
 	void activarUsuario(Long id, OffsetDateTime date);
 	
 	

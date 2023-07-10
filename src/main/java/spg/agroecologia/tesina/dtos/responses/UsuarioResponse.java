@@ -23,7 +23,7 @@ public class UsuarioResponse {
 	private String nombre;
 	private String email;
 	private String organizacion;
-//	private String estado;
+	private Boolean estado;
 	
 	private Set<Rol> roles = new HashSet<>();
 	

@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Rol;
@@ -27,27 +28,20 @@ import spg.agroecologia.tesina.services.EmailSenderService;
 import spg.agroecologia.tesina.services.RolService;
 import spg.agroecologia.tesina.services.UsuarioService;
 
+@Slf4j
 @Service
-@Transactional
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
-	private static final String ESTADO_DESHABILITADO = "0";
-	private static final String ESTADO_HABILITADO = "1";
-	
 	private static final String SUBJECT = "Activá tu cuenta!";
 	
-	
 	//TODO -> cambiar url del endpoint por url del front.
-	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> http://localhost:8080/tesina/usuarios/activarUsuario/";
+	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> http://localhost:4200/activacion/";
 	
 	
 	
 	@Autowired
 	private UsuarioRepository repository;
-	
-	@Autowired
-	private UsuarioDTOtoUsuario usuarioMapper;
 	
 	@Autowired
 	private PasswordEncoder passwordEncoder;
@@ -60,7 +54,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	@Autowired
 	private EmailSenderService emailSenderService;
-	
+
+
+	@Transactional(readOnly = true)
 	@Override
 	public List<UsuarioResponse> getUsuarios() {
 		List<Usuario> usuarios = (List<Usuario>) this.repository.findAll();
@@ -70,6 +66,8 @@ public class UsuarioServiceImpl implements UsuarioService {
 		return response;
 	}
 
+
+	@Transactional(readOnly = true)
 	@Override
 	public Usuario getUsuario(Long id ) throws ResourceNotFoundExc {
 		Optional<Usuario> optUsuario = this.repository.findById(id);
@@ -79,6 +77,8 @@ public class UsuarioServiceImpl implements UsuarioService {
 		return optUsuario.get();
 	}
 
+
+	@Transactional
 	@Override
 	public void saveUsuario(Usuario usuario) throws ConflictEmailExc {
 		Boolean existeEmailUsuario = this.existeEmailUsuario(usuario.getEmail());
@@ -94,16 +94,20 @@ public class UsuarioServiceImpl implements UsuarioService {
 			roles.add(rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get());
 		}
 		usuario.setRoles(roles);
-		this.repository.save(usuario);
-//		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
+		Usuario usuarioGuardado = this.repository.save(usuario);
+		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
 	}
-	
+
+
+	@Transactional
 	@Override
 	public void updateUsuario(Usuario usuario) {
 		usuario.setFechaActualizacion(OffsetDateTime.now());
 		this.repository.save(usuario);
 	}
 	
+
+	@Transactional
 	@Override
 	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc {
 		Rol rol = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
@@ -121,6 +125,8 @@ public class UsuarioServiceImpl implements UsuarioService {
 		this.repository.save(usuario);
 	}
 
+
+	@Transactional
 	@Override
 	public void deleteUsuarioByID(Long id) throws ResourceNotFoundExc {
 		Optional<Usuario> u = this.repository.findById(id);
@@ -131,22 +137,27 @@ public class UsuarioServiceImpl implements UsuarioService {
 	}
 
 
+	@Transactional(readOnly = true)
 	@Override
 	public Boolean existeEmailUsuario(String email) {
 		return this.repository.existsByEmail(email);
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public Optional<Usuario> getUsuarioByEmail(String email) {
 		return this.repository.findByEmail(email);
 	}
 
-//	@Override
-//	public Usuario activarUsuario(Usuario usuario) {
-//		usuario.setEstado(ESTADO_HABILITADO);
-//		this.repository.activarUsuario(usuario.getId(), OffsetDateTime.now());
-//		return usuario;
-//	}
+	@Transactional
+	@Override
+	public void activarUsuario(Integer usuarioId) throws BadRequestExc {
+		if (usuarioId== null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		this.repository.activarUsuario(usuarioId.longValue(), OffsetDateTime.now());
+	}
 
 
 

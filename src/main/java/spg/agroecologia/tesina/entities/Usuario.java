@@ -40,6 +40,9 @@ public class Usuario {
 	@Column(name="password", nullable = false)
 	private String password;
 	
+	@Column(name="estado", nullable = false)
+	private Boolean estado;
+	
 	@ManyToMany(fetch = FetchType.EAGER)
 	@JoinTable(name="usuario_rol", joinColumns = @JoinColumn(name="usuario_id"), 
 								   inverseJoinColumns = @JoinColumn(name="rol_id"))

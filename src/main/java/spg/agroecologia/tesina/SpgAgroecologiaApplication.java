@@ -92,8 +92,6 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		rolUser.setNombre(RolNombre.ROLE_USER);
 		rolRepository.saveAll(Arrays.asList(rolAdmin,rolUser));
 		
-		// Se crea el primer usuario admin.
-		// TODO -> Borrar esta creación de usuario.
 		Usuario admin = new Usuario();
 		admin.setNombre("Leandro");
 		admin.setOrganizacion("Manos a la obra");
@@ -101,6 +99,7 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		admin.setFechaActualizacion(OffsetDateTime.now());
 		admin.setFechaCreacion(OffsetDateTime.now());
 		admin.setPassword(passwordEncoder.encode("admin"));
+		admin.setEstado(Boolean.TRUE);
 		Set<Rol> set = new HashSet<Rol>();
 		set.add(rolUser);
 		set.add(rolAdmin);
