@@ -1,8 +1,16 @@
 package spg.agroecologia.tesina.mappers;
 
 
+import java.sql.Blob;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.sql.rowset.serial.SerialBlob;
+
 import org.springframework.stereotype.Component;
 
+import spg.agroecologia.tesina.dtos.responses.ImagenResponse;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.entities.Quinta;
 
@@ -12,6 +20,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 
 	@Override
 	public QuintaResponse map(Quinta quinta) {
+		
 		return QuintaResponse.builder()
 		.id(quinta.getId())
 		.nombreQuinta(quinta.getNombreQuinta())
@@ -24,7 +33,19 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		.comentarios(quinta.getComentarios())
 		.usuarioOperacion(quinta.getUsuarioOperacion())
 		.fechaCreacion(quinta.getFechaCreacion())
+		.imagenes(quinta.getImagenes() != null ? quinta.getImagenes().stream().map(imagen -> {
+			try {
+				return ImagenResponse.builder().tipo(imagen.getType()).contenido(convertirBytesABlob(imagen.getContenido())).build();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return null;
+		}).collect(Collectors.toList()) : null)
 		.build();
+	}
+	
+	private Blob convertirBytesABlob(byte[] bytes) throws SQLException {
+	    return new SerialBlob(bytes);
 	}
 
 }

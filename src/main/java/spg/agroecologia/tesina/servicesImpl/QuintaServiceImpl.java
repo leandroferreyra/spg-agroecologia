@@ -1,6 +1,9 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -12,10 +15,12 @@ import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
+import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaDTOToQuinta;
@@ -27,34 +32,33 @@ import spg.agroecologia.tesina.services.VisitaService;
 
 @Service
 @Transactional
-public class QuintaServiceImpl implements QuintaService{
-	
+public class QuintaServiceImpl implements QuintaService {
+
 	@Autowired
 	private QuintaRepository quintaRepository;
-	
+
 	@Autowired
 	private QuintaDTOToQuinta quintaMapper;
-	
-	@Autowired 
+
+	@Autowired
 	private QuintaResponseToQuinta responseToEntity;
-	
+
 	@Autowired
 	private QuintaToQuintaResponse mapQuintaToResponse;
 
 	@Autowired
 	private VisitaService visitaService;
-	
+
 	@Transactional(readOnly = true)
 	@Override
 	public List<QuintaResponse> getAllQuintas() {
 		List<Quinta> quintas = (List<Quinta>) this.quintaRepository.findAll();
-		return quintas.stream().map(quinta -> this.mapQuintaToResponse.map(quinta))
-				.collect(Collectors.toList());
+		return quintas.stream().map(quinta -> this.mapQuintaToResponse.map(quinta)).collect(Collectors.toList());
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	@CachePut(cacheNames = "quintas", key="#id")
+	@CachePut(cacheNames = "quintas", key = "#id")
 	public QuintaResponse getQuinta(Long id) throws ResourceNotFoundExc {
 		Optional<Quinta> quintaOpt = this.quintaRepository.findById(id);
 		if (!quintaOpt.isPresent()) {
@@ -66,9 +70,27 @@ public class QuintaServiceImpl implements QuintaService{
 	@Transactional
 	@Override
 	@CachePut(cacheNames = "quintas")
-	public QuintaResponse saveQuinta(QuintaDTO quintaDTO) {
-		Quinta quinta = this.quintaRepository.save(this.quintaMapper.map(quintaDTO));
-		return this.mapQuintaToResponse.map(quinta);
+	public QuintaResponse saveQuinta(QuintaDTO quintaDTO, List<MultipartFile> files) throws IOException {
+		Quinta quinta = this.quintaMapper.map(quintaDTO);
+		List<ImagenQuinta> imagenes = new ArrayList<>();
+		if (files != null) {
+			files.stream().forEach(file -> {
+				ImagenQuinta imagen = new ImagenQuinta();
+				try {
+					imagen.setNombre(file.getName());
+					imagen.setType(file.getContentType());
+					imagen.setQuinta(quinta);
+					imagen.setSize(file.getSize());
+					imagen.setContenido(file.getBytes());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				imagenes.add(imagen);
+			});
+		}
+		quinta.setImagenes(imagenes);
+		Quinta quintaGuardada = this.quintaRepository.save(quinta);
+		return this.mapQuintaToResponse.map(quintaGuardada);
 	}
 
 	@Transactional
@@ -98,7 +120,7 @@ public class QuintaServiceImpl implements QuintaService{
 
 	@Transactional
 	@Override
-	public void updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO) throws ResourceNotFoundExc {
+	public QuintaResponse updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
 		quintaResponse.setNombreQuinta(quintaDTO.getNombreQuinta());
 		quintaResponse.setNombreProductor(quintaDTO.getNombreProductor());
 		quintaResponse.setDireccion(quintaDTO.getDireccion());
@@ -109,7 +131,26 @@ public class QuintaServiceImpl implements QuintaService{
 		quintaResponse.setSuperficieAgroecologiaInvernaculo(quintaDTO.getSuperficieAgroecologiaInvernaculo());
 		Quinta quinta = this.responseToEntity.map(quintaResponse);
 		quinta.setFechaActualizacion(OffsetDateTime.now());
-		this.quintaRepository.save(quinta);
+		
+		List<ImagenQuinta> imagenes = new ArrayList<>();
+		if (files != null) {
+			files.stream().forEach(file -> {
+				ImagenQuinta imagen = new ImagenQuinta();
+				try {
+					imagen.setNombre(file.getName());
+					imagen.setType(file.getContentType());
+					imagen.setQuinta(quinta);
+					imagen.setSize(file.getSize());
+					imagen.setContenido(file.getBytes());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				imagenes.add(imagen);
+			});
+		}
+		quinta.setImagenes(imagenes);
+		Quinta quintaGuardada = this.quintaRepository.save(quinta);
+		return this.mapQuintaToResponse.map(quintaGuardada);
 	}
 
 }

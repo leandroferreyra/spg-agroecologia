@@ -54,14 +54,6 @@ public class Visita {
 
 	@Column(name = "usuario_operacion", nullable = false)
 	private String usuarioOperacion;
-
-//	@ManyToMany
-//	@JoinTable(name = "visitas_usuarios", joinColumns = @JoinColumn(name = "visita_id"), inverseJoinColumns = @JoinColumn(name = "usuario_id"))
-//	private List<Usuario> usuarios;
-
-//	@ElementCollection
-//	@Column(name = "usuario")
-//	private List<String> usuariosVisita;
 	
 	@Column(name = "integrantes", nullable = false)
 	private String integrantes;

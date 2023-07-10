@@ -71,5 +71,8 @@ public class Quinta {
     @OneToMany(mappedBy = "quinta", cascade = CascadeType.REMOVE)
     private List<Visita> visitas;
     
+    @OneToMany(mappedBy = "quinta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ImagenQuinta> imagenes;
+    
 	
 }
