@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.servicesImpl;
 
+import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,12 +12,15 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
+import spg.agroecologia.tesina.entities.ImagenQuinta;
+import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
@@ -61,7 +65,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
+	public VisitaResponse save(VisitaDTO visitaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
 
 		Visita visita = new Visita();
@@ -85,6 +89,25 @@ public class VisitaServiceImpl implements VisitaService {
 			visita.getParametros().add(visitaParametro);
 		});
 
+		// Manejo de imágenes
+		List<ImagenVisita> imagenes = new ArrayList<>();
+		if (files != null) {
+			files.stream().forEach(file -> {
+				ImagenVisita imagen = new ImagenVisita();
+				try {
+					imagen.setNombre(file.getName());
+					imagen.setType(file.getContentType());
+					imagen.setVisita(visita);
+					imagen.setSize(file.getSize());
+					imagen.setContenido(file.getBytes());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				imagenes.add(imagen);
+			});
+		}
+		visita.setImagenes(imagenes);
+		
 		Visita visitaGuardada = this.repository.save(visita);
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
@@ -111,7 +134,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public void updateVisita(VisitaResponse visitaResponse, VisitaDTO visitaDTO) {
+	public VisitaResponse updateVisita(VisitaResponse visitaResponse, VisitaDTO visitaDTO, List<MultipartFile> files) {
 		Visita visita = new Visita();
 		visita.setId(visitaResponse.getId());
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
@@ -133,8 +156,27 @@ public class VisitaServiceImpl implements VisitaService {
 			visitaParametro.setCumple(visitaParametroDTO.isCumple());
 			visita.getParametros().add(visitaParametro);
 		});		
+		
+		List<ImagenVisita> imagenes = new ArrayList<>();
+		if (files != null) {
+			files.stream().forEach(file -> {
+				ImagenVisita imagen = new ImagenVisita();
+				try {
+					imagen.setNombre(file.getName());
+					imagen.setType(file.getContentType());
+					imagen.setVisita(visita);
+					imagen.setSize(file.getSize());
+					imagen.setContenido(file.getBytes());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				imagenes.add(imagen);
+			});
+		}
+		visita.setImagenes(imagenes);
 	
-		this.repository.save(visita);
+		Visita visitaGuardada = this.repository.save(visita);
+		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
 }

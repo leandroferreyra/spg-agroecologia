@@ -1,12 +1,17 @@
 package spg.agroecologia.tesina.mappers;
 
+import java.sql.Blob;
+import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.sql.rowset.serial.SerialBlob;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import spg.agroecologia.tesina.dtos.responses.ImagenResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Visita;
@@ -44,7 +49,23 @@ public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 		response.setIntegrantes(in.getIntegrantes());
 		response.setQuintaResponse(this.mapQuintaToQuintaResponse.map(in.getQuinta()));
 		
+		if (in.getImagenes() == null) {
+			response.setImagenes(null);
+		} else {
+			response.setImagenes(in.getImagenes().stream().map(imagen -> {
+				try {
+					return ImagenResponse.builder().tipo(imagen.getType()).contenido(convertirBytesABlob(imagen.getContenido())).build();
+				} catch (SQLException e) {
+					e.printStackTrace();
+				}
+				return null;
+			}).collect(Collectors.toList()));
+		}
 		return response;
+	}
+	
+	private Blob convertirBytesABlob(byte[] bytes) throws SQLException {
+	    return new SerialBlob(bytes);
 	}
 
 }

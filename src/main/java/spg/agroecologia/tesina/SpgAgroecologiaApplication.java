@@ -121,13 +121,20 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		
 		Parametro param1 = new Parametro();
 		param1.setNombre(ParametroEnum.ROTACIONES_BIODIVERSIDAD.getNombre());
-		param1.setSituacionEsperable("Situacion esperable");
+		param1.setSituacionEsperable("No plantar la misma variedad. Rotar \n"
+				+ "entre verduras de hoja/raíz/fruto, entre \n"
+				+ "familias o variedades y con diferente \n"
+				+ "suceptibilidad a plagas. Rotar cada vez \n"
+				+ "que se planta");
 		param1.setPrincipioAgroecologico(principio1);
 		param1.setHabilitado(true);
 		
 		Parametro param2 = new Parametro();
 		param2.setNombre(ParametroEnum.COMBINACIONES.getNombre());
-		param2.setSituacionEsperable("Situacion esperable");
+		param2.setSituacionEsperable("Se planifica la combinación en cada \n"
+				+ "surco según los cultivos disponibles. \n"
+				+ "Se define en el momento de siembra \n"
+				+ "o transplante.");
 		param2.setPrincipioAgroecologico(principio2);
 		param2.setHabilitado(true);
 		

@@ -60,5 +60,8 @@ public class Visita {
 
 	@OneToMany(mappedBy = "visita", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<VisitaParametro> parametros = new ArrayList<>();
+	
+    @OneToMany(mappedBy = "visita", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ImagenVisita> imagenes;
 
 }
