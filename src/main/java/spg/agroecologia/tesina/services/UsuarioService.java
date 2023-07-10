@@ -3,13 +3,11 @@ package spg.agroecologia.tesina.services;
 import java.util.List;
 import java.util.Optional;
 
-import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.repositories.UsuarioRepository;
 
 
 public interface UsuarioService {

@@ -1,7 +1,5 @@
 package spg.agroecologia.tesina.controllers;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +29,6 @@ import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.security.jwt.JwtProvider;
-import spg.agroecologia.tesina.services.EmailSenderService;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.validations.LoginValidation;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
@@ -63,9 +60,6 @@ public class AuthController {
 	@Autowired
 	UsuarioDTOtoUsuario usuarioMapper;
 	
-	
-	private static final String ESTADO_DESHABILITADO = "0";
-	private static final String ESTADO_HABILITADO = "1";
 	
 	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El correo no debe estar utilizado.")
 	@PostMapping("/registro")

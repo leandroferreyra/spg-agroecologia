@@ -17,19 +17,12 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
-import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
-import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
-import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
-import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.services.PosicionService;
 import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
-@Slf4j
 @RestController
 @RequestMapping("/principios")
 @CrossOrigin
@@ -48,11 +41,6 @@ public class PrincipioAgroecologicoController {
 		return new ResponseEntity<List<PrincipioAgroecologicoResponse>>(this.service.getPrincipiosAgroecologicosHabilitados(), HttpStatus.OK);
 	}
 	
-//	@GetMapping("/{id}")
-//	public ResponseEntity<PosicionResponse> getParametro(@PathVariable Integer id) throws ResourceNotFoundExc {
-//		return new ResponseEntity<PosicionResponse>(this.posicionService.getPosicion(id), HttpStatus.OK);
-//	}
-		
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/")
 	@ResponseStatus(value = HttpStatus.CREATED)

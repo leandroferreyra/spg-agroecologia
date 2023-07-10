@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.entities.Usuario;
@@ -22,7 +21,6 @@ import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.UsuarioToUsuarioResponse;
-import spg.agroecologia.tesina.mappers.UsuarioDTOtoUsuario;
 import spg.agroecologia.tesina.repositories.UsuarioRepository;
 import spg.agroecologia.tesina.services.EmailSenderService;
 import spg.agroecologia.tesina.services.RolService;
@@ -35,10 +33,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	private static final String SUBJECT = "Activá tu cuenta!";
 	
-	//TODO -> cambiar url del endpoint por url del front.
 	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> http://localhost:4200/activacion/";
-	
-	
 	
 	@Autowired
 	private UsuarioRepository repository;

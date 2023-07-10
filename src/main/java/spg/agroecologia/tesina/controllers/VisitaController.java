@@ -12,9 +12,6 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -24,15 +21,10 @@ import org.springframework.web.multipart.MultipartFile;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
-import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.mappers.VisitaDTOToVisita;
-import spg.agroecologia.tesina.services.ParametroService;
-import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.services.VisitaService;
 import spg.agroecologia.tesina.validations.VisitaValidation;
 
@@ -86,7 +78,6 @@ public class VisitaController {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-//		this.quintaValidation.validateQuinta(quintaDTO);
 		VisitaResponse visitaResponse = this.visitaService.getVisita(id);
 		return this.visitaService.updateVisita(visitaResponse, visitaDTO, files);
 	}

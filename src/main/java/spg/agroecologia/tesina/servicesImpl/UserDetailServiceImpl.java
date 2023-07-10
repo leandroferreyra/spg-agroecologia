@@ -1,6 +1,5 @@
 package spg.agroecologia.tesina.servicesImpl;
 
-import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +9,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import spg.agroecologia.tesina.entities.Usuario;
-import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.security.model.UsuarioPrincipal;
 import spg.agroecologia.tesina.services.UsuarioService;
 

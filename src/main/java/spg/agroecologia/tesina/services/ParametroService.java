@@ -3,7 +3,6 @@ package spg.agroecologia.tesina.services;
 import java.util.List;
 
 import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
-import spg.agroecologia.tesina.dtos.requests.ParametroEnum;
 import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;

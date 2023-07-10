@@ -6,30 +6,18 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
-import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
-import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
-import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
-import spg.agroecologia.tesina.entities.Parametro;
-import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.entities.PrincipioAgroecologico;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.mappers.ParametroDTOToParametro;
-import spg.agroecologia.tesina.mappers.ParametroToParametroResponse;
 import spg.agroecologia.tesina.mappers.PrincipioAgroecologicoDTOToPrincipioAgroecologico;
-import spg.agroecologia.tesina.repositories.ParametroRepository;
 import spg.agroecologia.tesina.repositories.PrincipioAgroecologicoRepository;
-import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
-import spg.agroecologia.tesina.validations.ParametroValidation;
 
 @Slf4j
 @Service

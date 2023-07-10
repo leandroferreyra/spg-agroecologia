@@ -1,9 +1,6 @@
 package spg.agroecologia.tesina.controllers;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -21,13 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
-import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
-import spg.agroecologia.tesina.entities.Home;
-import spg.agroecologia.tesina.entities.Quinta;
-import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
-import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.HomeService;
 

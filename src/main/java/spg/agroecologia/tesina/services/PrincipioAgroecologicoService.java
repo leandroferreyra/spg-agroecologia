@@ -2,9 +2,7 @@ package spg.agroecologia.tesina.services;
 
 import java.util.List;
 
-import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
-import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;

@@ -3,8 +3,6 @@ package spg.agroecologia.tesina.servicesImpl;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -12,14 +10,12 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
-import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -28,7 +24,6 @@ import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.QuintaToQuintaResponse;
 import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.services.QuintaService;
-import spg.agroecologia.tesina.services.VisitaService;
 
 @Service
 @Transactional
@@ -45,9 +40,6 @@ public class QuintaServiceImpl implements QuintaService {
 
 	@Autowired
 	private QuintaToQuintaResponse mapQuintaToResponse;
-
-	@Autowired
-	private VisitaService visitaService;
 
 	@Transactional(readOnly = true)
 	@Override
@@ -109,14 +101,6 @@ public class QuintaServiceImpl implements QuintaService {
 	public boolean existsQuintaByID(Long id) {
 		return this.quintaRepository.existsById(id);
 	}
-
-//	@Transactional
-//	@Override
-//	@CachePut(cacheNames = "quintas", key = "#quinta.id")
-//	public void updateQuintaByID(Quinta quinta) {
-//		quinta.setFechaActualizacion(OffsetDateTime.now());
-//		this.quintaRepository.save(quinta);
-//	}
 
 	@Transactional
 	@Override

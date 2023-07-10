@@ -2,7 +2,6 @@ package spg.agroecologia.tesina.servicesImpl;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -11,11 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
 import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
-import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
-import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;

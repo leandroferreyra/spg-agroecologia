@@ -11,12 +11,8 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,7 +24,6 @@ import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.services.ImagenQuintaService;
 import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.validations.QuintaValidation;
 
@@ -41,9 +36,6 @@ public class QuintaController {
 	
 	@Autowired
 	private QuintaService quintaService;
-	
-	@Autowired
-	private ImagenQuintaService imageService;
 	
 	@Autowired
 	private QuintaValidation quintaValidation;
@@ -80,33 +72,7 @@ public class QuintaController {
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 		this.quintaService.deleteQuintaByID(id);
-//		this.imageService.deleteImageByQuinta(id);
 	}
-	
-//	@PreAuthorize("hasRole('ADMIN')")
-//	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")
-//	@PatchMapping("/updateQuinta/{id}")
-//	@ResponseStatus(value = HttpStatus.OK)
-//	public void updateQuintaByID(@PathVariable Long id, @RequestBody Map<Object, Object> fields) throws BadRequestExc, ResourceNotFoundExc {
-//		log.info("Request received for UPDATE(PATCH) [/quintas/updateQuinta/:id]");
-//		if (id == null) {
-//			log.error("El parámetro 'ID' es obligatorio.");
-//			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
-//		}
-//		QuintaResponse q = this.quintaService.getQuinta(id);
-//		fields.forEach((key, value) -> {
-//			Field field = ReflectionUtils.findField(Quinta.class, (String) key);
-//			field.setAccessible(true);
-//			ReflectionUtils.setField(field, q, value);
-//		});
-//		Quinta quinta = new Quinta();
-//		quinta.setId(q.getId());
-//		quinta.setComentarios(q.getComentarios());
-//		quinta.setDireccion(q.getDireccion());
-//		quinta.setFechaActualizacion();
-//		this.quintaService.updateQuintaByID(quinta);
-//	}
-
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza una quinta según su ID. Debe ser administrador")

@@ -18,10 +18,10 @@ import spg.agroecologia.tesina.entities.Usuario;
 @AllArgsConstructor
 public class UsuarioPrincipal implements UserDetails{
 
+	private static final long serialVersionUID = 1L;
 	private String nombre;
 	private String email;
 	private String password;
-//	private String estado;
 	private Collection<? extends GrantedAuthority> authorities;
 	
 	
@@ -61,7 +61,6 @@ public class UsuarioPrincipal implements UserDetails{
 	public static UsuarioPrincipal build(Usuario usuario) {
 		List<GrantedAuthority> authorities = usuario.getRoles().stream().map(rol -> new SimpleGrantedAuthority(rol.getNombre().name())).collect(Collectors.toList());
 		return new UsuarioPrincipal(usuario.getNombre(), usuario.getEmail(), usuario.getPassword(), authorities);
-//		return new UsuarioPrincipal(usuario.getNombre(), usuario.getEmail(), usuario.getPassword(), usuario.getEstado(), authorities);
 	}
 	
 	

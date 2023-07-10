@@ -1,8 +1,6 @@
 package spg.agroecologia.tesina.dtos.requests;
 
 
-import org.springframework.web.multipart.MultipartFile;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

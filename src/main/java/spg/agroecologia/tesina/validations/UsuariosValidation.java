@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
-import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 
 @Slf4j

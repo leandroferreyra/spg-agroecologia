@@ -22,7 +22,6 @@ import spg.agroecologia.tesina.repositories.ParametroRepository;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.validations.ParametroValidation;
 
-@Slf4j
 @Service
 @Transactional
 public class ParametroServiceImpl implements ParametroService {

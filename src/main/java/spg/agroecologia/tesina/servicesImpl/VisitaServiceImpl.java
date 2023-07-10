@@ -3,9 +3,7 @@ package spg.agroecologia.tesina.servicesImpl;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -15,14 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
-import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
-import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
-import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.entities.Parametro;
-import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Visita;
 import spg.agroecologia.tesina.entities.VisitaParametro;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;

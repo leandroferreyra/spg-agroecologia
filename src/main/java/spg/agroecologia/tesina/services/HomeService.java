@@ -5,7 +5,6 @@ import java.util.List;
 
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
-import spg.agroecologia.tesina.entities.Home;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 

@@ -1,11 +1,8 @@
 package spg.agroecologia.tesina.controllers;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,7 +14,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,12 +24,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
-import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
-import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
@@ -55,7 +48,6 @@ public class UsuarioController {
 	@ApiOperation(value = "Retorna todos los usuarios")
 	@GetMapping("/")
 	public ResponseEntity<List<UsuarioResponse>> getUsuarios() {
-		log.info("Request received for GET [/usuarios/]");
 		List<UsuarioResponse> usuarios= this.usuarioService.getUsuarios();
 		return new ResponseEntity<>(usuarios, HttpStatus.OK);
 	}
@@ -63,7 +55,6 @@ public class UsuarioController {
 	@ApiOperation(value = "Retorna un usuario según su ID")
 	@GetMapping("/{id}")
 	public ResponseEntity<Usuario> getUsuarioById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
-		log.info("Request received for GET [/usuarios/:id]");
 		return new ResponseEntity<>(this.usuarioService.getUsuario(id), HttpStatus.NOT_FOUND);
 	}
 	
