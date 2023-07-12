@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
+import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.entities.PrincipioAgroecologico;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -92,6 +93,10 @@ public class PrincipioAgroecologicoServiceImpl implements PrincipioAgroecologico
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra el principio con id: " + id);
 		}	
+		Optional<PrincipioAgroecologico> optPrincipio = this.repository.findByNombre(principioAgroecologicoDTO.getNombre());
+		if (optPrincipio.isPresent()) {
+			throw new BadRequestExc("Ya existe un principio con ese nombre");
+		}
 		p.get().setNombre(principioAgroecologicoDTO.getNombre());
 		this.repository.save(p.get());
 	}
@@ -101,6 +106,10 @@ public class PrincipioAgroecologicoServiceImpl implements PrincipioAgroecologico
 			throws BadRequestExc {
 		if (StringUtils.isAllBlank(principioAgroecologicoDTO.getNombre())) {
 			throw new BadRequestExc("Debe completar el nombre");
+		}
+		Optional<PrincipioAgroecologico> optPrincipio = this.repository.findByNombre(principioAgroecologicoDTO.getNombre());
+		if (optPrincipio.isPresent()) {
+			throw new BadRequestExc("Ya existe un principio con ese nombre");
 		}
 		PrincipioAgroecologico principio= this.repository.save(this.mapper.map(principioAgroecologicoDTO));
 		return PrincipioAgroecologicoResponse.builder()

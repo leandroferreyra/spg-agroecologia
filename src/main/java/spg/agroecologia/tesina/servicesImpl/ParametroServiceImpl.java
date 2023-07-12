@@ -14,11 +14,13 @@ import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
 import spg.agroecologia.tesina.entities.Parametro;
+import spg.agroecologia.tesina.entities.PrincipioAgroecologico;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.ParametroDTOToParametro;
 import spg.agroecologia.tesina.mappers.ParametroToParametroResponse;
 import spg.agroecologia.tesina.repositories.ParametroRepository;
+import spg.agroecologia.tesina.repositories.PrincipioAgroecologicoRepository;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.validations.ParametroValidation;
 
@@ -37,11 +39,22 @@ public class ParametroServiceImpl implements ParametroService {
 	@Autowired
 	private ParametroToParametroResponse mapParametroToParametroResponse;
 	
+	@Autowired
+	private PrincipioAgroecologicoRepository principioAgroecologicoRepository;
+	
 	@Transactional
 	@Override
 	public ParametroResponse guardarParametro(ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
 		if (StringUtils.isAllBlank(parametroDTO.getNombre())) {
 			throw new BadRequestExc("Debe completar el nombre");
+		}
+		Optional<PrincipioAgroecologico> principio = this.principioAgroecologicoRepository.findById(parametroDTO.getPrincipioAgroecologico().longValue());
+		if (!principio.isPresent()) {
+			throw new ResourceNotFoundExc("No se encontró principio agroecológico");
+		}
+		Optional<Parametro> optParametro = this.repository.findByNombreAndPrincipioAgroecologico(parametroDTO.getNombre(), principio.get());
+		if (optParametro.isPresent()) {
+			throw new BadRequestExc("Ese nombre de parámetro ya se encuentra para ese principio agroecológico.");
 		}
 		Parametro param = this.repository.save(this.mapper.map(parametroDTO));
 		return mapParametroToParametroResponse.map(param);
@@ -59,8 +72,17 @@ public class ParametroServiceImpl implements ParametroService {
 	@Transactional(readOnly=true)	
 	@Override
 	@Cacheable(cacheNames="parametros", key = "#nombre")
-	public Parametro getByNombre(String nombre) {
-		return this.repository.findByNombre(nombre);
+	public ParametroResponse getByNombre(String nombre) throws ResourceNotFoundExc {
+		Optional<Parametro> optParam = this.repository.findByNombre(nombre);
+		if (!optParam.isPresent()) {
+			throw new ResourceNotFoundExc("No se encuentra estrategía con nombre: " + nombre);
+		}
+		return ParametroResponse.builder()
+				.id(optParam.get().getId())
+				.nombre(optParam.get().getNombre())
+				.situacionEsperable(optParam.get().getSituacionEsperable())
+				.habilitado(optParam.get().getHabilitado())
+				.build();
 	}
 
 	@Transactional(readOnly = true)
@@ -89,10 +111,17 @@ public class ParametroServiceImpl implements ParametroService {
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra el parámetro con id: " + id);
 		}	
+		Optional<PrincipioAgroecologico> principio = this.principioAgroecologicoRepository.findById(parametroDTO.getPrincipioAgroecologico().longValue());
+		if (!principio.isPresent()) {
+			throw new ResourceNotFoundExc("No se encontró principio agroecológico");
+		}
+		Optional<Parametro> optParametro = this.repository.findByNombreAndPrincipioAgroecologico(parametroDTO.getNombre(), principio.get());
+		if (optParametro.isPresent()) {
+			throw new BadRequestExc("Ese nombre de parámetro ya se encuentra para ese principio agroecológico.");
+		}
 		p.get().setNombre(parametroDTO.getNombre());
 		p.get().setSituacionEsperable(parametroDTO.getSituacionEsperable());
-		// buscar el principip por el id y agregarlo.
-//		p.get().setPrincipioAgroecologico(parametroDTO.getPrincipioAgroecologico());
+		p.get().setPrincipioAgroecologico(principio.get());
 		this.repository.save(p.get());
 		
 	}

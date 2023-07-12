@@ -56,6 +56,10 @@ public class PosicionServiceImpl implements PosicionService {
 		if (StringUtils.isAllBlank(posicionDTO.getNombre())) {
 			throw new BadRequestExc("Debe completar el nombre");
 		}
+		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre());
+		if (optPosicion.isPresent()) {
+			throw new BadRequestExc("Ya existe una posición con ese nombre");
+		}
 		Posicion posicion = this.posicionRepository.save(this.mapper.map(posicionDTO));
 		return PosicionResponse.builder().id(posicion.getId()).nombre(posicion.getNombre()).habilitado(posicion.getHabilitado()).build();
 	}
@@ -86,6 +90,10 @@ public class PosicionServiceImpl implements PosicionService {
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra la posición con id: " + id);
 		}	
+		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre());
+		if (optPosicion.isPresent()) {
+			throw new BadRequestExc("Ya existe una posición con ese nombre");
+		}
 		p.get().setNombre(posicionDTO.getNombre());
 		this.posicionRepository.save(p.get());
 	}

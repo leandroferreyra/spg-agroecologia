@@ -16,7 +16,7 @@ public interface ParametroService {
 	
 	public List<ParametroResponse> getParametrosHabilitados();
 	
-	public Parametro getByNombre(String nombre);
+	public ParametroResponse getByNombre(String nombre) throws ResourceNotFoundExc;
 	
 	public Parametro getById(Long id);
 	

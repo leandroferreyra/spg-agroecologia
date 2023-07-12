@@ -26,9 +26,6 @@ public class Parametro {
 	@Column(name="situacion_esperable", nullable = false) 
 	private String situacionEsperable;
 	
-//	@Column(name="principio_agroecologico", nullable = false) 
-//	private String principioAgroecologico;
-	
 	@Column(name="habilitado", nullable = false)
 	private Boolean habilitado;
 	
