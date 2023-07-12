@@ -13,6 +13,7 @@ public class QuintaDTO {
 	private String nombreQuinta;
 	private String direccion;
 	private String nombreProductor;
+	private String selloGarantia;
 	private Integer superficieTotalInvernaculo;
 	private Integer superficieTotalCampo;
 	private Integer superficieAgroecologiaInvernaculo;

@@ -18,6 +18,7 @@ public class QuintaResponse {
 	private String nombreQuinta;
 	private String direccion;
 	private String nombreProductor;
+	private String selloGarantia;
 	private Integer superficieTotalInvernaculo;
 	private Integer superficieTotalCampo;
 	private Integer superficieAgroecologiaInvernaculo;
@@ -25,6 +26,7 @@ public class QuintaResponse {
 	private String comentarios;
 	private String usuarioOperacion;
 	private OffsetDateTime fechaCreacion;
+	private OffsetDateTime fechaUltimaVisita;
 	private List<ImagenResponse> imagenes;
 	
 }

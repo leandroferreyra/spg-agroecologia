@@ -48,5 +48,9 @@ public class Visita {
 	
     @OneToMany(mappedBy = "visita", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ImagenVisita> imagenes;
+    
+	@Column(name = "comentario_imagenes", nullable = true)
+	private String comentarioImagenes;
+
 
 }

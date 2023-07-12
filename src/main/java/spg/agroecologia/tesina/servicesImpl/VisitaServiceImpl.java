@@ -23,6 +23,7 @@ import spg.agroecologia.tesina.entities.VisitaParametro;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.VisitaToVisitaResponse;
+import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.repositories.VisitaRepository;
 import spg.agroecologia.tesina.services.ImagenVisitaService;
 import spg.agroecologia.tesina.services.ParametroService;
@@ -65,7 +66,7 @@ public class VisitaServiceImpl implements VisitaService {
 	@Override
 	public VisitaResponse save(VisitaDTO visitaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
-
+//		quintaResponse.setFechaUltimaVisita(visitaDTO.getFechaVisita());
 		Visita visita = new Visita();
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
 		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
@@ -73,6 +74,7 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
 		visita.setIntegrantes(visitaDTO.getIntegrantes());
+		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
@@ -107,6 +109,7 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setImagenes(imagenes);
 		
 		Visita visitaGuardada = this.repository.save(visita);
+		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
@@ -141,6 +144,7 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
 		visita.setIntegrantes(visitaDTO.getIntegrantes());
 		visita.setFechaCreacion(visitaResponse.getFechaCreacion());
+		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 		
 		// Acá carga en la visita las imagenes que ya tenia previamente
 		List<ImagenVisita> imagenesVisita = new ArrayList<>();
@@ -189,6 +193,7 @@ public class VisitaServiceImpl implements VisitaService {
 		}
 	
 		Visita visitaGuardada = this.repository.save(visita);
+		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 

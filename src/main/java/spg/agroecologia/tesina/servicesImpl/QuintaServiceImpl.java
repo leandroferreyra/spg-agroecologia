@@ -112,6 +112,7 @@ public class QuintaServiceImpl implements QuintaService {
 		quintaResponse.setSuperficieTotalInvernaculo(quintaDTO.getSuperficieTotalInvernaculo());
 		quintaResponse.setSuperficieAgroecologiaCampo(quintaDTO.getSuperficieAgroecologiaCampo());
 		quintaResponse.setSuperficieAgroecologiaInvernaculo(quintaDTO.getSuperficieAgroecologiaInvernaculo());
+		quintaResponse.setSelloGarantia(quintaDTO.getSelloGarantia());
 		Quinta quinta = this.responseToEntity.map(quintaResponse);
 		quinta.setFechaActualizacion(OffsetDateTime.now());
 		
@@ -134,6 +135,11 @@ public class QuintaServiceImpl implements QuintaService {
 		}
 		Quinta quintaGuardada = this.quintaRepository.save(quinta);
 		return this.mapQuintaToResponse.map(quintaGuardada);
+	}
+
+	@Override
+	public void modificarFechaUltimaVisita(Long idQuinta, OffsetDateTime fechaUltimaVisita) {
+		this.quintaRepository.modificarFechaUltimaVisita(idQuinta, OffsetDateTime.now(), fechaUltimaVisita);
 	}
 
 }

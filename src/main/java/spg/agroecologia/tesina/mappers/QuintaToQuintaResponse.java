@@ -25,6 +25,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		.nombreQuinta(quinta.getNombreQuinta())
 		.nombreProductor(quinta.getNombreProductor())
 		.direccion(quinta.getDireccion())
+		.selloGarantia(quinta.getSelloGarantia())
 		.superficieTotalCampo(quinta.getSuperficieTotalCampo())
 		.superficieTotalInvernaculo(quinta.getSuperficieTotalInvernaculo())
 		.superficieAgroecologiaCampo(quinta.getSuperficieAgroecologiaCampo())
@@ -32,6 +33,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		.comentarios(quinta.getComentarios())
 		.usuarioOperacion(quinta.getUsuarioOperacion())
 		.fechaCreacion(quinta.getFechaCreacion())
+		.fechaUltimaVisita(quinta.getFechaUltimaVisita())
 		.imagenes(quinta.getImagenes() != null ? quinta.getImagenes().stream().map(imagen -> {
 			try {
 				return ImagenResponse.builder().id(imagen.getId()).tipo(imagen.getType()).contenido(convertirBytesABlob(imagen.getContenido())).build();

@@ -23,5 +23,6 @@ public class VisitaResponse {
 	private String integrantes;
 	private List<VisitaParametroResponse> visitaParametrosResponse;
 	private List<ImagenResponse> imagenes;
-
+	private String comentarioImagenes;
+	
 }

@@ -29,12 +29,14 @@ public class QuintaResponseToQuinta implements IMapper<QuintaResponse, Quinta> {
 		quinta.setDireccion(in.getDireccion());
 		quinta.setNombreProductor(in.getNombreProductor());
 		quinta.setNombreQuinta(in.getNombreQuinta());
+		quinta.setSelloGarantia(in.getSelloGarantia());
 		quinta.setSuperficieAgroecologiaCampo(in.getSuperficieAgroecologiaCampo());
 		quinta.setSuperficieAgroecologiaInvernaculo(in.getSuperficieAgroecologiaInvernaculo());
 		quinta.setSuperficieTotalCampo(in.getSuperficieTotalCampo());
 		quinta.setSuperficieTotalInvernaculo(in.getSuperficieTotalInvernaculo());
 		quinta.setUsuarioOperacion(in.getUsuarioOperacion());
 		quinta.setFechaCreacion(in.getFechaCreacion());
+		quinta.setFechaUltimaVisita(in.getFechaUltimaVisita());
 		List<ImagenQuinta> imagenesQuinta = new ArrayList<>();
 		if (in.getImagenes() != null) {
 			in.getImagenes().stream().forEach(imagen -> {

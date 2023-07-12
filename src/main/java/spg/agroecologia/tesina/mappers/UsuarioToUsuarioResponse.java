@@ -4,6 +4,7 @@ package spg.agroecologia.tesina.mappers;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 
+import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 
@@ -18,6 +19,7 @@ public class UsuarioToUsuarioResponse implements Converter<Usuario, UsuarioRespo
 				.organizacion(source.getOrganizacion())
 				.email(source.getEmail())
 				.estado(source.getEstado())
+				.posicionResponse(PosicionResponse.builder().id(source.getPosicion().getId()).nombre(source.getPosicion().getNombre()).habilitado(source.getPosicion().getHabilitado()).build())
 				.roles(source.getRoles())
 				.build();
 	}

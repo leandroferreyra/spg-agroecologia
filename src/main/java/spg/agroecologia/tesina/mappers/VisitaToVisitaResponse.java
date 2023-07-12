@@ -47,6 +47,7 @@ public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 		response.setUsuarioOperacion(in.getUsuarioOperacion());
 		response.setIntegrantes(in.getIntegrantes());
 		response.setQuintaResponse(this.mapQuintaToQuintaResponse.map(in.getQuinta()));
+		response.setComentarioImagenes(in.getComentarioImagenes());
 		
 		if (in.getImagenes() == null) {
 			response.setImagenes(null);

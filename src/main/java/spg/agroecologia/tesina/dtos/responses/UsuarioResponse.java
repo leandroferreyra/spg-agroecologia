@@ -24,7 +24,7 @@ public class UsuarioResponse {
 	private String email;
 	private String organizacion;
 	private Boolean estado;
-	
+	private PosicionResponse posicionResponse;
 	private Set<Rol> roles = new HashSet<>();
 	
 

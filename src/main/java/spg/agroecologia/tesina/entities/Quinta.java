@@ -31,6 +31,9 @@ public class Quinta {
 	@Column(name="nombre_productor", nullable = false)
 	private String nombreProductor;
 	
+	@Column(name="sello_garantia", nullable = false)
+	private String selloGarantia;
+	
 	@Column(name="superficie_total_invernaculo", nullable = false)
 	private int superficieTotalInvernaculo;
 	
@@ -61,5 +64,7 @@ public class Quinta {
     @OneToMany(mappedBy = "quinta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ImagenQuinta> imagenes;
     
+    @Column(name="fecha_ultima_visita", nullable = true)
+	private OffsetDateTime fechaUltimaVisita;
 	
 }
