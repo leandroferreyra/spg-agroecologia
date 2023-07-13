@@ -33,7 +33,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 	
 	private static final String SUBJECT = "Activá tu cuenta!";
 	
-	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> http://localhost:4200/activacion/";
+	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> https://spg-agroecologia-e915b86badc1.herokuapp.com/activacion/";
 	
 	@Autowired
 	private UsuarioRepository repository;
