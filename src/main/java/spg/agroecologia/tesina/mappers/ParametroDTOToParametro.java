@@ -23,7 +23,7 @@ public class ParametroDTOToParametro implements IMapper<ParametroDTO, Parametro>
 	@Override
 	public Parametro map(ParametroDTO in) throws ResourceNotFoundExc {
 		Parametro parametro= new Parametro();
-		parametro.setNombre(in.getNombre());
+		parametro.setNombre(in.getNombre().trim());
 		parametro.setSituacionEsperable(in.getSituacionEsperable());
 		PrincipioAgroecologicoResponse response = service.getPrincipio(in.getPrincipioAgroecologico());
 		parametro.setPrincipioAgroecologico(responseToEntity.map(response));

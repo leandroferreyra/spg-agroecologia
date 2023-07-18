@@ -89,15 +89,18 @@ public class PrincipioAgroecologicoServiceImpl implements PrincipioAgroecologico
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}	
+		if (StringUtils.isAllBlank(principioAgroecologicoDTO.getNombre())) {
+			throw new BadRequestExc("El nombre no debe ser vacío.");
+		}
 		Optional<PrincipioAgroecologico> p = this.repository.findById(id);
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra el principio con id: " + id);
 		}	
-		Optional<PrincipioAgroecologico> optPrincipio = this.repository.findByNombre(principioAgroecologicoDTO.getNombre());
+		Optional<PrincipioAgroecologico> optPrincipio = this.repository.findByNombre(principioAgroecologicoDTO.getNombre().trim());
 		if (optPrincipio.isPresent()) {
 			throw new BadRequestExc("Ya existe un principio con ese nombre");
 		}
-		p.get().setNombre(principioAgroecologicoDTO.getNombre());
+		p.get().setNombre(principioAgroecologicoDTO.getNombre().trim());
 		this.repository.save(p.get());
 	}
 

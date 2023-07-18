@@ -56,7 +56,7 @@ public class PosicionServiceImpl implements PosicionService {
 		if (StringUtils.isAllBlank(posicionDTO.getNombre())) {
 			throw new BadRequestExc("Debe completar el nombre");
 		}
-		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre());
+		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre().trim());
 		if (optPosicion.isPresent()) {
 			throw new BadRequestExc("Ya existe una posición con ese nombre");
 		}
@@ -86,15 +86,18 @@ public class PosicionServiceImpl implements PosicionService {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}	
+		if (StringUtils.isAllBlank(posicionDTO.getNombre())) {
+			throw new BadRequestExc("El nombre no debe ser vacío.");
+		}
 		Optional<Posicion> p = this.posicionRepository.findById(id);
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra la posición con id: " + id);
 		}	
-		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre());
+		Optional<Posicion> optPosicion = this.posicionRepository.findByNombre(posicionDTO.getNombre().trim());
 		if (optPosicion.isPresent()) {
 			throw new BadRequestExc("Ya existe una posición con ese nombre");
 		}
-		p.get().setNombre(posicionDTO.getNombre());
+		p.get().setNombre(posicionDTO.getNombre().trim());
 		this.posicionRepository.save(p.get());
 	}
 	

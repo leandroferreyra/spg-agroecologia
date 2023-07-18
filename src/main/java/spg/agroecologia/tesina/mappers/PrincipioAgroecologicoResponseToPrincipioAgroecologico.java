@@ -14,7 +14,7 @@ public class PrincipioAgroecologicoResponseToPrincipioAgroecologico implements I
 	public PrincipioAgroecologico map(PrincipioAgroecologicoResponse in) {
 		PrincipioAgroecologico principio= new PrincipioAgroecologico();
 		principio.setId(in.getId());
-		principio.setNombre(in.getNombre());
+		principio.setNombre(in.getNombre().trim());
 		principio.setHabilitado(in.getHabilitado());
 		return principio;
 	}

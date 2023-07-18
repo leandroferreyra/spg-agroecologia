@@ -13,7 +13,7 @@ public class PosicionDTOToPosicion implements IMapper<PosicionDTO, Posicion> {
 	@Override
 	public Posicion map(PosicionDTO in) {
 		Posicion posicion= new Posicion();
-		posicion.setNombre(in.getNombre());
+		posicion.setNombre(in.getNombre().trim());
 		posicion.setHabilitado(Boolean.TRUE);
 		return posicion;
 	}

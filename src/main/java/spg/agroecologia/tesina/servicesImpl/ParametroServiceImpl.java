@@ -52,7 +52,7 @@ public class ParametroServiceImpl implements ParametroService {
 		if (!principio.isPresent()) {
 			throw new ResourceNotFoundExc("No se encontró principio agroecológico");
 		}
-		Optional<Parametro> optParametro = this.repository.findByNombreAndPrincipioAgroecologico(parametroDTO.getNombre(), principio.get());
+		Optional<Parametro> optParametro = this.repository.findByNombreAndPrincipioAgroecologico(parametroDTO.getNombre().trim(), principio.get());
 		if (optParametro.isPresent()) {
 			throw new BadRequestExc("Ese nombre de parámetro ya se encuentra para ese principio agroecológico.");
 		}
@@ -107,6 +107,9 @@ public class ParametroServiceImpl implements ParametroService {
 	@Override
 	public void update(Long id, ParametroDTO parametroDTO) throws BadRequestExc, ResourceNotFoundExc {
 		this.parametroValidation.validateID(id);
+		if (StringUtils.isAllBlank(parametroDTO.getNombre())) {
+			throw new BadRequestExc("El nombre no debe ser vacío.");
+		}
 		Optional<Parametro> p = this.repository.findById(id);
 		if (!p.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra el parámetro con id: " + id);
