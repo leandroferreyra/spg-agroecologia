@@ -26,7 +26,6 @@ import spg.agroecologia.tesina.services.HomeService;
 @Slf4j
 @RestController
 @RequestMapping("/home")
-@CrossOrigin
 public class HomeController {
 	
 	@Autowired

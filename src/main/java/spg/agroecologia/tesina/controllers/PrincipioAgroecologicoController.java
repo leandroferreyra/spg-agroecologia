@@ -25,7 +25,6 @@ import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
 @RestController
 @RequestMapping("/principios")
-@CrossOrigin
 public class PrincipioAgroecologicoController {
 	
 	@Autowired

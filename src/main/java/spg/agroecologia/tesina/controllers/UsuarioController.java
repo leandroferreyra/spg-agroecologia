@@ -35,7 +35,6 @@ import spg.agroecologia.tesina.validations.UsuariosValidation;
 @Slf4j
 @RestController
 @RequestMapping("/usuarios")
-@CrossOrigin
 public class UsuarioController {
 	
 

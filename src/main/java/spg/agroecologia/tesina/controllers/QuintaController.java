@@ -30,7 +30,6 @@ import spg.agroecologia.tesina.validations.QuintaValidation;
 @Slf4j
 @RestController
 @RequestMapping("/quintas")
-@CrossOrigin
 public class QuintaController {
 	
 	

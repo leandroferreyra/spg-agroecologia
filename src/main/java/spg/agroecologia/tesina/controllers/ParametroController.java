@@ -25,7 +25,6 @@ import spg.agroecologia.tesina.services.ParametroService;
 
 @RestController
 @RequestMapping("/parametros")
-@CrossOrigin
 public class ParametroController {
 
 	@Autowired

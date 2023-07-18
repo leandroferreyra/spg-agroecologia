@@ -25,7 +25,6 @@ import spg.agroecologia.tesina.services.PosicionService;
 
 @RestController
 @RequestMapping("/posiciones")
-@CrossOrigin
 public class PosicionController {
 	
 	@Autowired

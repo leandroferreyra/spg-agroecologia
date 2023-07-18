@@ -31,7 +31,6 @@ import spg.agroecologia.tesina.validations.VisitaValidation;
 @Slf4j
 @RestController
 @RequestMapping("/visitas")
-@CrossOrigin
 public class VisitaController {
 
 	@Autowired
