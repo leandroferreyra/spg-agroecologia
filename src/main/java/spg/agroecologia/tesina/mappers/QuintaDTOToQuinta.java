@@ -14,7 +14,7 @@ public class QuintaDTOToQuinta implements IMapper<QuintaDTO, Quinta> {
 	@Override
 	public Quinta map(QuintaDTO in) {
 		Quinta quinta = new Quinta();
-		quinta.setNombreQuinta(in.getNombreQuinta());
+		quinta.setOrganizacion(in.getOrganizacion());
 		quinta.setNombreProductor(in.getNombreProductor());
 		quinta.setDireccion(in.getDireccion());
 		quinta.setSelloGarantia(in.getSelloGarantia());

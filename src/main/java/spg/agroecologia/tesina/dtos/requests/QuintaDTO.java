@@ -10,14 +10,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class QuintaDTO {
 	
-	private String nombreQuinta;
+	private String organizacion;
 	private String direccion;
 	private String nombreProductor;
 	private String selloGarantia;
-	private Integer superficieTotalInvernaculo;
-	private Integer superficieTotalCampo;
-	private Integer superficieAgroecologiaInvernaculo;
-	private Integer superficieAgroecologiaCampo;
+	private Double superficieTotalInvernaculo;
+	private Double superficieTotalCampo;
+	private Double superficieAgroecologiaInvernaculo;
+	private Double superficieAgroecologiaCampo;
 	private String comentarios;
 	private String usuarioOperacion;
  

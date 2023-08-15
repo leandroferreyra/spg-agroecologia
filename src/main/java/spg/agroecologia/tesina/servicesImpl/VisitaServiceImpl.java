@@ -53,6 +53,13 @@ public class VisitaServiceImpl implements VisitaService {
 	
 	@Transactional(readOnly = true)
 	@Override
+	public List<VisitaResponse> getVisitas() {
+		List<Visita> visitas = (List<Visita>) this.repository.findAll();
+		return visitas.stream().map(visita -> this.mapVisitaToVisitaResponse.map(visita)).collect(Collectors.toList());
+	}
+	
+	@Transactional(readOnly = true)
+	@Override
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc {
 		Optional<Visita> opt = this.repository.findById(id);
 		if (!opt.isPresent()) {
@@ -196,5 +203,7 @@ public class VisitaServiceImpl implements VisitaService {
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
+
+
 
 }

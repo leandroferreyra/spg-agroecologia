@@ -11,6 +11,7 @@ import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 
 public interface VisitaService {
 	
+	public List<VisitaResponse> getVisitas();
 	
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc;
 	

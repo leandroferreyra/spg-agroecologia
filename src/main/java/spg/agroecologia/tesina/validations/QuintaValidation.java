@@ -13,9 +13,9 @@ public class QuintaValidation {
 	
 	
 	public void validateQuinta(QuintaDTO quinta) throws BadRequestExc {
-		if (StringUtils.isBlank(quinta.getNombreQuinta())) {
-			log.error("El parámetro 'NombreQuinta' es obligatorio.");
-			throw new BadRequestExc("El parámetro 'NombreQuinta' es obligatorio.");
+		if (StringUtils.isBlank(quinta.getOrganizacion())) {
+			log.error("El parámetro 'Organización' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'Organización' es obligatorio.");
 		}
 		if (StringUtils.isBlank(quinta.getNombreProductor())) {
 			log.error("El parámetro 'NombreProductor' es obligatorio.");

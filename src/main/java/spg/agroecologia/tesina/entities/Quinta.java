@@ -22,8 +22,8 @@ public class Quinta {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Long id;
 	
-	@Column(name="nombre_quinta", nullable = false)
-	private String nombreQuinta;
+	@Column(name="organizacion", nullable = false)
+	private String organizacion;
 	
 	@Column(name="direccion", nullable = false)
 	private String direccion;
@@ -35,16 +35,16 @@ public class Quinta {
 	private String selloGarantia;
 	
 	@Column(name="superficie_total_invernaculo", nullable = false)
-	private int superficieTotalInvernaculo;
+	private Double superficieTotalInvernaculo;
 	
 	@Column(name="superficie_total_campo", nullable = false)
-	private int superficieTotalCampo;
+	private Double superficieTotalCampo;
 	
 	@Column(name="superficie_agro_invernaculo", nullable = false)
-	private int superficieAgroecologiaInvernaculo;
+	private Double superficieAgroecologiaInvernaculo;
 	
 	@Column(name="superficie_agro_campo", nullable = false)
-	private int superficieAgroecologiaCampo;
+	private Double superficieAgroecologiaCampo;
 	
 	@Column(name="comentarios", nullable = true)
 	private String comentarios;

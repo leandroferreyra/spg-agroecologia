@@ -119,7 +119,7 @@ public class ParametroServiceImpl implements ParametroService {
 			throw new ResourceNotFoundExc("No se encontró principio agroecológico");
 		}
 		Optional<Parametro> optParametro = this.repository.findByNombreAndPrincipioAgroecologico(parametroDTO.getNombre(), principio.get());
-		if (optParametro.isPresent()) {
+		if (optParametro.isPresent() && !optParametro.get().getId().equals(id)) {
 			throw new BadRequestExc("Ese nombre de parámetro ya se encuentra para ese principio agroecológico.");
 		}
 		p.get().setNombre(parametroDTO.getNombre());

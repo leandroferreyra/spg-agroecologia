@@ -22,7 +22,7 @@ public class QuintaToQuintaResponse implements IMapper<Quinta, QuintaResponse> {
 		
 		return QuintaResponse.builder()
 		.id(quinta.getId())
-		.nombreQuinta(quinta.getNombreQuinta())
+		.organizacion(quinta.getOrganizacion())
 		.nombreProductor(quinta.getNombreProductor())
 		.direccion(quinta.getDireccion())
 		.selloGarantia(quinta.getSelloGarantia())

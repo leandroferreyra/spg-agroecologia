@@ -39,6 +39,13 @@ public class VisitaController {
 	@Autowired
 	private VisitaValidation visitaValidation;
 	
+	@ResponseStatus(value = HttpStatus.OK)
+	@GetMapping("/")
+	public List<VisitaResponse> getVisitas() throws ResourceNotFoundExc {
+		return this.visitaService.getVisitas();
+	}
+
+	
 	@GetMapping("/{id}")
 	public ResponseEntity<VisitaResponse> getVisitaById(@PathVariable Long id) throws ResourceNotFoundExc {
 		return new ResponseEntity<>(this.visitaService.getVisita(id), HttpStatus.OK);

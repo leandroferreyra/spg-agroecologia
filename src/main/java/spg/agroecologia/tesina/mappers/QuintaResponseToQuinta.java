@@ -28,7 +28,7 @@ public class QuintaResponseToQuinta implements IMapper<QuintaResponse, Quinta> {
 		quinta.setComentarios(in.getComentarios());
 		quinta.setDireccion(in.getDireccion());
 		quinta.setNombreProductor(in.getNombreProductor());
-		quinta.setNombreQuinta(in.getNombreQuinta());
+		quinta.setOrganizacion(in.getOrganizacion());
 		quinta.setSelloGarantia(in.getSelloGarantia());
 		quinta.setSuperficieAgroecologiaCampo(in.getSuperficieAgroecologiaCampo());
 		quinta.setSuperficieAgroecologiaInvernaculo(in.getSuperficieAgroecologiaInvernaculo());

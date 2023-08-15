@@ -104,7 +104,7 @@ public class QuintaServiceImpl implements QuintaService {
 	@Transactional
 	@Override
 	public QuintaResponse updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
-		quintaResponse.setNombreQuinta(quintaDTO.getNombreQuinta());
+		quintaResponse.setOrganizacion(quintaDTO.getOrganizacion());
 		quintaResponse.setNombreProductor(quintaDTO.getNombreProductor());
 		quintaResponse.setDireccion(quintaDTO.getDireccion());
 		quintaResponse.setComentarios(quintaDTO.getComentarios());
