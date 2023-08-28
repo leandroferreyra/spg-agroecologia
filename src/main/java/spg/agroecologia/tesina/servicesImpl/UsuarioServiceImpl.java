@@ -4,6 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -31,9 +32,12 @@ import spg.agroecologia.tesina.services.UsuarioService;
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
-	private static final String SUBJECT = "Activá tu cuenta!";
+	private static final String SUBJECT_ACTIVA_CUENTA = "Activá tu cuenta!";
+	private static final String SUBJECT_CAMBIO_CLAVE = "Recuperá tu clave";
 	
-	private static final String MENSAJE = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> https://spg-agroecologia.abrilit.ar/activacion/";
+	private static final String MENSAJE_ACTIVA_CUENTA = "Activá tu cuenta ahora haciendo click en el siguiente enlace -> https://spg-agroecologia.abrilit.ar/activacion/";
+	private static final String MENSAJE_CAMBIO_CLAVE = "Ingresá con esta nueva clave. No olvides modificarla por una propia. Clave nueva: ";
+
 	
 	@Autowired
 	private UsuarioRepository repository;
@@ -90,7 +94,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 		}
 		usuario.setRoles(roles);
 		Usuario usuarioGuardado = this.repository.save(usuario);
-		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT, MENSAJE + usuarioGuardado.getId());
+		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT_ACTIVA_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
 	}
 
 
@@ -152,6 +156,27 @@ public class UsuarioServiceImpl implements UsuarioService {
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 		this.repository.activarUsuario(usuarioId.longValue(), OffsetDateTime.now());
+	}
+
+
+	@Override
+	public void updatePassword(Usuario usuario) {
+		// Generar password
+	    String characters = "abcdefghijklmnopqrstuvwxyz";
+        int wordLength = 10; // Genera una longitud aleatoria entre 1 y 10
+        StringBuilder randomWord = new StringBuilder();
+        Random random = new Random();
+        for (int i = 0; i < wordLength; i++) {
+            int randomIndex = random.nextInt(characters.length());
+            char randomChar = characters.charAt(randomIndex);
+            randomWord.append(randomChar);
+        }
+		usuario.setPassword(passwordEncoder.encode(randomWord.toString()));
+		usuario.setFechaActualizacion(OffsetDateTime.now());
+		this.repository.save(usuario);
+		
+		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT_CAMBIO_CLAVE, MENSAJE_CAMBIO_CLAVE + randomWord.toString());
+		
 	}
 
 

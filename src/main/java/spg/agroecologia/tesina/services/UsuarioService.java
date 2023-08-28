@@ -29,5 +29,7 @@ public interface UsuarioService {
 	public void deleteUsuarioByID(Long id) throws ResourceNotFoundExc;
 	
 	public Boolean existeEmailUsuario(String email);
+
+	public void updatePassword(Usuario usuario);
 	
 }

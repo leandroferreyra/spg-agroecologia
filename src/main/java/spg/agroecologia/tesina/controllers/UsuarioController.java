@@ -3,17 +3,24 @@ package spg.agroecologia.tesina.controllers;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,6 +31,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import spg.agroecologia.tesina.dtos.requests.JwtDTO;
+import spg.agroecologia.tesina.dtos.requests.LoginDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
@@ -65,12 +74,26 @@ public class UsuarioController {
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza el estado de un usuario según su ID")
-	@PatchMapping("/cambiarRolAdmin/{id}")
+	@PutMapping("/cambiarRolAdmin/{id}")
 	@ResponseStatus(value = HttpStatus.OK)
 	public void convertirEnAdmin(@PathVariable Long id, @RequestParam Boolean rolAdmin) throws BadRequestExc, ResourceNotFoundExc {
 		this.usuarioValidation.validateID(id);
 		Usuario usuario = this.usuarioService.getUsuario(id);
 		this.usuarioService.cambiarRolAdmin(usuario, rolAdmin);
+	}
+	
+	@ApiOperation(value = "Envia por mail la nueva clave de un usuario")
+	@PutMapping("/sendNewPassword/{email}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void convertirEnAdmin(@PathVariable String email) throws BadRequestExc, ResourceNotFoundExc {
+		if (StringUtils.isBlank(email)) {
+			throw new BadRequestExc("Email es obligatorio");
+		}
+		Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(email);
+		if (!usuario.isPresent()) {
+			throw new ResourceNotFoundExc("No se encuentra usuario con email: " + email);
+		}
+		this.usuarioService.updatePassword(usuario.get());
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
@@ -100,5 +123,6 @@ public class UsuarioController {
 			});
 		this.usuarioService.updateUsuario(u);
 	}
+	
 
 }

@@ -12,7 +12,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import spg.agroecologia.tesina.dtos.requests.ChangePasswordDTO;
 import spg.agroecologia.tesina.dtos.requests.JwtDTO;
 import spg.agroecologia.tesina.dtos.requests.LoginDTO;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
@@ -86,6 +89,16 @@ public class AuthController {
 		return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
 	}
 	
-	
+	@ApiOperation(value = "Cambiar password manualmente")
+	@PutMapping("/changePassword/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void changePassword(@RequestBody ChangePasswordDTO changePasswordDTO, @PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc, ConflictEmailExc {
+		Usuario usuario = this.usuarioService.getUsuario(id);
+		if (!passwordEncoder.matches(changePasswordDTO.getClaveAnterior(), usuario.getPassword())) {
+			throw new BadRequestExc("La clave anterior no es correcta.");
+		}
+		usuario.setPassword(passwordEncoder.encode(changePasswordDTO.getClaveNueva()));
+		this.usuarioService.updateUsuario(usuario);
+	}
 
 }
