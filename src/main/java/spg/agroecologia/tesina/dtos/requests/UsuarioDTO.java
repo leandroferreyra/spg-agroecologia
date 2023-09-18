@@ -27,6 +27,8 @@ public class UsuarioDTO {
 	
 	private Integer posicion;
 	
+	private String celular;
+	
 	private Set<String> roles = new HashSet<>();
 	
 }

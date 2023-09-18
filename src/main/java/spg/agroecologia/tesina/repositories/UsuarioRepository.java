@@ -21,6 +21,10 @@ public interface UsuarioRepository extends CrudRepository<Usuario, Long>{
 	@Query(value = "UPDATE Usuario SET estado = 1, fecha_actualizacion = ?2 where id= ?1")
 	void activarUsuario(Long id, OffsetDateTime date);
 	
+	@Modifying
+	@Query(value = "UPDATE Usuario SET estado = 0, fecha_actualizacion = ?2 where id= ?1")
+	void desactivarUsuario(Long id, OffsetDateTime date);
+	
 	
 
 }

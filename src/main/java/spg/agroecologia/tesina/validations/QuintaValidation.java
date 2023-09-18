@@ -42,7 +42,7 @@ public class QuintaValidation {
 			throw new BadRequestExc("El parámetro 'SuperficieTotalInvernaculo' es obligatorio.");
 		}
 		if (quinta.getSuperficieAgroecologiaCampo() > quinta.getSuperficieTotalCampo() || 
-			quinta.getSuperficieAgroecologiaCampo() > quinta.getSuperficieTotalInvernaculo()) {
+			quinta.getSuperficieAgroecologiaInvernaculo() > quinta.getSuperficieTotalInvernaculo()) {
 			log.error("El parámetro 'SuperficieAgroecologiaCampo' no puede ser mayor al total de campo o invernáculo.");
 			throw new BadRequestExc("El parámetro 'SuperficieAgroecologiaCampo' no puede ser mayor al total de campo o invernáculo.");
 		}

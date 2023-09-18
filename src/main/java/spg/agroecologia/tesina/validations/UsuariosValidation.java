@@ -24,6 +24,9 @@ public class UsuariosValidation {
 			log.error("El parámetro 'Nombre' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'Nombre' es obligatorio.");
 		}
+		if (StringUtils.isBlank(u.getCelular())) {
+			throw new BadRequestExc("El parámetro 'Celular' es obligatorio.");
+		}
 	}
 	
 	public void validateID(Long id) throws BadRequestExc {

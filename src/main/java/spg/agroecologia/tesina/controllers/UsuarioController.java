@@ -67,9 +67,9 @@ public class UsuarioController {
 	}
 	
 	@ApiOperation(value = "Activa el usuario pasado como parámetro")
-	@PutMapping("/activacion/{id}")
-	public void activacion(@PathVariable Integer id) throws BadRequestExc {
-		this.usuarioService.activarUsuario(id);
+	@PutMapping("/estado/{id}/{estado}")
+	public void activacion(@PathVariable Integer id, @PathVariable String estado) throws BadRequestExc {
+		this.usuarioService.setearEstado(id, estado);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
