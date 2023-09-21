@@ -60,7 +60,7 @@ public class UsuarioController {
 	
 	@ApiOperation(value = "Setea el estado del usuario pasado como parámetro")
 	@PutMapping("/estado/{id}/{estado}")
-	public void activacion(@PathVariable Integer id, @PathVariable String estado) throws BadRequestExc {
+	public void activacion(@PathVariable Integer id, @PathVariable String estado) throws BadRequestExc, ResourceNotFoundExc {
 		this.usuarioService.setearEstado(id, estado);
 	}
 	
