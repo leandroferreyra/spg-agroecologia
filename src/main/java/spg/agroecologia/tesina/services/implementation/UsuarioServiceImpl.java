@@ -108,19 +108,26 @@ public class UsuarioServiceImpl implements UsuarioService {
 	@Transactional
 	@Override
 	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc {
+		String subject;
+		String mensaje;
 		Rol rol = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
 		if (rolAdmin) {
 			if (usuario.getRoles().contains(rol)) {
 				throw new BadRequestExc("El usuario ya posee rol administrador.");
 			} 
 			usuario.getRoles().add(rol);
+			subject = "Nuevo rol admin agregado";
+			mensaje = "Su cuenta tiene el nuevo rol de administrador/a";
 		} else {
 			if (!usuario.getRoles().contains(rol)) {
 				throw new BadRequestExc("El usuario no posee rol administrador.");
 			}
 			usuario.getRoles().remove(rol);
+			subject = "Rol admin removido";
+			mensaje = "Se ha removido el rol administrador/a de su cuenta";
 		}
 		this.repository.save(usuario);
+		this.emailSenderService.sendEmail(usuario.getEmail(), subject, mensaje);
 	}
 
 
