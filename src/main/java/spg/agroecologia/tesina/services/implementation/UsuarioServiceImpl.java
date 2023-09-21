@@ -32,10 +32,17 @@ import spg.agroecologia.tesina.services.UsuarioService;
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
-	private static final String SUBJECT_ACTIVA_CUENTA = "Activar cuenta";
+	private static final String ACTIVAR = "ACTIVAR";
+	private static final String SUBJECT_ADMIN_ACTIVAR_CUENTA= "Activar cuenta de usuario";
+
+	private static final String SUBJECT_CUENTA_ACTIVADA = "Cuenta activada";
+	private static final String SUBJECT_CUENTA_DESACTIVADA = "Cuenta desactivada";
+
 	private static final String SUBJECT_CAMBIO_CLAVE = "Recuperá tu clave";
 	
 	private static final String MENSAJE_ACTIVA_CUENTA = "Activá la cuenta ahora haciendo click en el siguiente enlace -> http://localhost:4200/activacion/";
+	private static final String MENSAJE_CUENTA_ACTIVADA= "Tu cuenta ha sido activada";
+	private static final String MENSAJE_CUENTA_DESACTIVADA= "Tu cuenta ha sido desactivada";
 	private static final String MENSAJE_CAMBIO_CLAVE = "Ingresá con esta nueva clave. No olvides modificarla por una propia. Clave nueva: ";
 
 	
@@ -85,9 +92,8 @@ public class UsuarioServiceImpl implements UsuarioService {
 		}
 		usuario.setRoles(roles);
 		Usuario usuarioGuardado = this.repository.save(usuario);
-//		this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT_ACTIVA_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
-		this.emailSenderService.sendEmail("lean224@hotmail.com", SUBJECT_ACTIVA_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
-
+		// TODO reemplazar por email del admin.
+		this.emailSenderService.sendEmail("lean224@hotmail.com", SUBJECT_ADMIN_ACTIVAR_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
 	}
 
 
@@ -143,7 +149,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
 	@Transactional
 	@Override
-	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc {
+	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc, ResourceNotFoundExc {
 		if (usuarioId== null) {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
@@ -151,10 +157,13 @@ public class UsuarioServiceImpl implements UsuarioService {
 		if (StringUtils.isBlank(estado)) {
 			throw new BadRequestExc("El parámetro 'estado' es obligatorio.");
 		}
-		if (estado.equals("ACTIVAR")) {
+		Usuario usuario = this.getUsuario(usuarioId.longValue());
+		if (estado.equals(ACTIVAR)) {
 			this.repository.activarUsuario(usuarioId.longValue(), OffsetDateTime.now());
+			this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT_CUENTA_ACTIVADA, MENSAJE_CUENTA_ACTIVADA );
 		} else {
 			this.repository.desactivarUsuario(usuarioId.longValue(), OffsetDateTime.now());
+			this.emailSenderService.sendEmail(usuario.getEmail(), SUBJECT_CUENTA_DESACTIVADA, MENSAJE_CUENTA_DESACTIVADA );
 		}
 	}
 

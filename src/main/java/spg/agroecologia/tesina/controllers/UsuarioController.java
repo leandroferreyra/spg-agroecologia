@@ -58,7 +58,7 @@ public class UsuarioController {
 		return this.usuarioService.getUsuario(id);
 	}
 	
-	@ApiOperation(value = "Activa el usuario pasado como parámetro")
+	@ApiOperation(value = "Setea el estado del usuario pasado como parámetro")
 	@PutMapping("/estado/{id}/{estado}")
 	public void activacion(@PathVariable Integer id, @PathVariable String estado) throws BadRequestExc {
 		this.usuarioService.setearEstado(id, estado);

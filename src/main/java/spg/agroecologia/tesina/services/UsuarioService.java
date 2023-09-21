@@ -26,11 +26,7 @@ public interface UsuarioService {
 	
 	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc;
 	
-//	public void activarUsuario(Integer usuarioId) throws BadRequestExc;
-//	
-//	public void desactivarUsuario(Integer usuarioId) throws BadRequestExc;
-	
-	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc;
+	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc, ResourceNotFoundExc;
 	
 	public void deleteUsuarioByID(Long id) throws ResourceNotFoundExc;
 	
