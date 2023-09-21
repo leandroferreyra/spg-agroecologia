@@ -14,6 +14,8 @@ public interface UsuarioService {
 	
 	public List<UsuarioResponse> getUsuarios();
 	
+	public List<UsuarioResponse> getUsuariosActivos();
+	
 	public Usuario getUsuario(Long id) throws ResourceNotFoundExc;
 	
 	public Optional<Usuario> getUsuarioByEmail(String email);

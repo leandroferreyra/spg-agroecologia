@@ -18,6 +18,7 @@ public class UsuarioToUsuarioResponse implements Converter<Usuario, UsuarioRespo
 				.nombre(source.getNombre())
 				.organizacion(source.getOrganizacion())
 				.email(source.getEmail())
+				.celular(source.getCelular())
 				.estado(source.getEstado())
 				.posicionResponse(PosicionResponse.builder().id(source.getPosicion().getId()).nombre(source.getPosicion().getNombre()).habilitado(source.getPosicion().getHabilitado()).build())
 				.roles(source.getRoles())

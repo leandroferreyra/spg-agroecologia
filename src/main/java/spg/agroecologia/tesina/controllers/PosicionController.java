@@ -2,11 +2,8 @@ package spg.agroecologia.tesina.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,27 +14,30 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
 import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.PosicionService;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/posiciones")
 public class PosicionController {
 	
-	@Autowired
-	private PosicionService posicionService;
+	private final PosicionService posicionService;
 	
 	@GetMapping("/")
-	public ResponseEntity<List<PosicionResponse>> getParametros() throws ResourceNotFoundExc {
-		return new ResponseEntity<List<PosicionResponse>>(this.posicionService.getPosiciones(), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<PosicionResponse> getParametros() throws ResourceNotFoundExc {
+		return this.posicionService.getPosiciones();
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<PosicionResponse> getParametro(@PathVariable Integer id) throws ResourceNotFoundExc {
-		return new ResponseEntity<PosicionResponse>(this.posicionService.getPosicion(id), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public PosicionResponse getParametro(@PathVariable Integer id) throws ResourceNotFoundExc {
+		return this.posicionService.getPosicion(id);
 	}
 		
 	@PreAuthorize("hasRole('ADMIN')")

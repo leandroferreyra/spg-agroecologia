@@ -1,12 +1,8 @@
 package spg.agroecologia.tesina.controllers;
 
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,29 +11,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/principios")
 public class PrincipioAgroecologicoController {
 	
-	@Autowired
-	private PrincipioAgroecologicoService service;
+	private final PrincipioAgroecologicoService service;
 	
 	@GetMapping("/")
-	public ResponseEntity<List<PrincipioAgroecologicoResponse>> getPrincipios() throws ResourceNotFoundExc {
-		return new ResponseEntity<List<PrincipioAgroecologicoResponse>>(this.service.getPrincipiosAgroecologicos(), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<PrincipioAgroecologicoResponse> getPrincipios() throws ResourceNotFoundExc {
+		return this.service.getPrincipiosAgroecologicos();
 	}
 	
 	@GetMapping("/habilitados")
-	public ResponseEntity<List<PrincipioAgroecologicoResponse>> getParametrosHabilitados() throws ResourceNotFoundExc {
-		return new ResponseEntity<List<PrincipioAgroecologicoResponse>>(this.service.getPrincipiosAgroecologicosHabilitados(), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<PrincipioAgroecologicoResponse> getParametrosHabilitados() throws ResourceNotFoundExc {
+		return this.service.getPrincipiosAgroecologicosHabilitados();
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")

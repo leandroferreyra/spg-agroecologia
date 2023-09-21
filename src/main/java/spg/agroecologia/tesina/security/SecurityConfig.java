@@ -21,7 +21,7 @@ import org.springframework.web.filter.CorsFilter;
 
 import spg.agroecologia.tesina.security.jwt.JwtEntryPoint;
 import spg.agroecologia.tesina.security.jwt.JwtTokenFilter;
-import spg.agroecologia.tesina.servicesImpl.UserDetailServiceImpl;
+import spg.agroecologia.tesina.services.implementation.UserDetailServiceImpl;
 
 @Configuration
 @EnableWebSecurity

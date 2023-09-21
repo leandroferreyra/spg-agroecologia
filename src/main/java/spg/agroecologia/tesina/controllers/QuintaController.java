@@ -2,12 +2,9 @@ package spg.agroecologia.tesina.controllers;
 
 import java.io.IOException;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
@@ -28,27 +25,27 @@ import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.validations.QuintaValidation;
 
 @Slf4j
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/quintas")
 public class QuintaController {
 	
 	
-	@Autowired
-	private QuintaService quintaService;
-	
-	@Autowired
-	private QuintaValidation quintaValidation;
+	private final QuintaService quintaService;
+	private final QuintaValidation quintaValidation;
 	
 	@ApiOperation(value = "Retorna todas las quintas")
 	@GetMapping("/")
-	public ResponseEntity<List<QuintaResponse>> getQuintas() {
-		return new ResponseEntity<>(this.quintaService.getAllQuintas() , HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<QuintaResponse> getQuintas() {
+		return this.quintaService.getAllQuintas();
 	}
 	
 	@ApiOperation(value = "Retorna una quinta según su ID")
 	@GetMapping("/{id}")
-	public ResponseEntity<QuintaResponse> getQuintaById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
-		return new ResponseEntity<>(this.quintaService.getQuinta(id), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public QuintaResponse getQuintaById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
+		return this.quintaService.getQuinta(id);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")

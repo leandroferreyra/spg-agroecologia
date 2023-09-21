@@ -2,6 +2,7 @@ package spg.agroecologia.tesina.entities;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -10,6 +11,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
@@ -40,8 +42,8 @@ public class Visita {
 	@Column(name = "usuario_operacion", nullable = false)
 	private String usuarioOperacion;
 	
-	@Column(name = "integrantes", nullable = false)
-	private String integrantes;
+    @ManyToMany(mappedBy = "visitas")
+    private List<Usuario> integrantes = Collections.emptyList();
 
 	@OneToMany(mappedBy = "visita", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<VisitaParametro> parametros = new ArrayList<>();

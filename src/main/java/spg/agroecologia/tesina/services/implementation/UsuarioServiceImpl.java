@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.time.OffsetDateTime;
 import java.util.HashSet;
@@ -7,13 +7,11 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Rol;
@@ -30,6 +28,7 @@ import spg.agroecologia.tesina.services.UsuarioService;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class UsuarioServiceImpl implements UsuarioService {
 	
 	
@@ -40,20 +39,11 @@ public class UsuarioServiceImpl implements UsuarioService {
 	private static final String MENSAJE_CAMBIO_CLAVE = "Ingresá con esta nueva clave. No olvides modificarla por una propia. Clave nueva: ";
 
 	
-	@Autowired
-	private UsuarioRepository repository;
-	
-	@Autowired
-	private PasswordEncoder passwordEncoder;
-	
-	@Autowired
-	RolService rolService;
-	
-	@Autowired
-	private UsuarioToUsuarioResponse usuarioConverter;
-	
-	@Autowired
-	private EmailSenderService emailSenderService;
+	private final UsuarioRepository repository;
+	private final PasswordEncoder passwordEncoder;
+	private final RolService rolService;
+	private final UsuarioToUsuarioResponse usuarioConverter;
+	private final EmailSenderService emailSenderService;
 
 
 	@Transactional(readOnly = true)
@@ -151,26 +141,6 @@ public class UsuarioServiceImpl implements UsuarioService {
 		return this.repository.findByEmail(email);
 	}
 
-//	@Transactional
-//	@Override
-//	public void activarUsuario(Integer usuarioId) throws BadRequestExc {
-//		if (usuarioId== null) {
-//			log.error("El parámetro 'ID' es obligatorio.");
-//			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
-//		}
-//		this.repository.activarUsuario(usuarioId.longValue(), OffsetDateTime.now());
-//	}
-
-	//	@Transactional
-//	@Override
-//	public void desactivarUsuario(Integer usuarioId) throws BadRequestExc {
-//		if (usuarioId== null) {
-//			log.error("El parámetro 'ID' es obligatorio.");
-//			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
-//		}
-//		this.repository.desactivarUsuario(usuarioId.longValue(), OffsetDateTime.now());
-//	}
-	
 	@Transactional
 	@Override
 	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc {
@@ -187,7 +157,6 @@ public class UsuarioServiceImpl implements UsuarioService {
 			this.repository.desactivarUsuario(usuarioId.longValue(), OffsetDateTime.now());
 		}
 	}
-
 
 	@Override
 	public void updatePassword(Usuario usuario) {
@@ -209,10 +178,16 @@ public class UsuarioServiceImpl implements UsuarioService {
 		
 	}
 
-
-
-
-
+	@Transactional(readOnly = true)
+	@Override
+	public List<UsuarioResponse> getUsuariosActivos() {
+		List<Usuario> usuarios = (List<Usuario>) this.repository.findAll();
+		List<UsuarioResponse> response = usuarios.stream()
+				.filter(usuario -> Boolean.TRUE.equals(usuario.getEstado()))
+				.map(this.usuarioConverter::convert)
+				.collect(Collectors.toList());
+		return response;
+	}
 
 
 }

@@ -1,21 +1,18 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.util.Optional;
-
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.repositories.ImagenVisitaRepository;
 import spg.agroecologia.tesina.services.ImagenVisitaService;
 
+@RequiredArgsConstructor
 @Service
 public class ImagenVisitaServiceImpl implements ImagenVisitaService {
 	
-	@Autowired
-	private ImagenVisitaRepository repository;
+	private final ImagenVisitaRepository repository;
 	
 	@Override
 	public ImagenVisita getImagenById(Long imagenId) throws ResourceNotFoundExc {

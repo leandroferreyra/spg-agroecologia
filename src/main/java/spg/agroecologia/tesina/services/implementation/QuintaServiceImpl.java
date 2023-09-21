@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -6,14 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.entities.ImagenQuinta;
@@ -26,19 +24,13 @@ import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.services.QuintaService;
 
 @Service
+@RequiredArgsConstructor
 public class QuintaServiceImpl implements QuintaService {
 
-	@Autowired
-	private QuintaRepository quintaRepository;
-
-	@Autowired
-	private QuintaDTOToQuinta quintaMapper;
-
-	@Autowired
-	private QuintaResponseToQuinta responseToEntity;
-
-	@Autowired
-	private QuintaToQuintaResponse mapQuintaToResponse;
+	private final QuintaRepository quintaRepository;
+	private final QuintaDTOToQuinta quintaMapper;
+	private final QuintaResponseToQuinta responseToEntity;
+	private final QuintaToQuintaResponse mapQuintaToResponse;
 
 	@Transactional(readOnly = true)
 	@Override

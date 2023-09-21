@@ -1,18 +1,15 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.PrincipioAgroecologicoDTO;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
-import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.entities.PrincipioAgroecologico;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -22,13 +19,11 @@ import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class PrincipioAgroecologicoServiceImpl implements PrincipioAgroecologicoService {
 	
-	@Autowired
-	private PrincipioAgroecologicoRepository repository;
-
-	@Autowired
-	private PrincipioAgroecologicoDTOToPrincipioAgroecologico mapper;
+	private final PrincipioAgroecologicoRepository repository;
+	private final PrincipioAgroecologicoDTOToPrincipioAgroecologico mapper;
 	
 	@Transactional(readOnly=true)	
 	@Override

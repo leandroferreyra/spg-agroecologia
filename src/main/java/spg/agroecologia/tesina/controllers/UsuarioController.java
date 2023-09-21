@@ -4,35 +4,23 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.util.ReflectionUtils;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.JwtDTO;
-import spg.agroecologia.tesina.dtos.requests.LoginDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
@@ -40,30 +28,34 @@ import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
 
-
 @Slf4j
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/usuarios")
 public class UsuarioController {
 	
-
-	@Autowired
-	private UsuarioService usuarioService;
-	
-	@Autowired
-	private UsuariosValidation usuarioValidation;
+	private final UsuarioService usuarioService;
+	private final UsuariosValidation usuarioValidation;
 	
 	@ApiOperation(value = "Retorna todos los usuarios")
 	@GetMapping("/")
-	public ResponseEntity<List<UsuarioResponse>> getUsuarios() {
-		List<UsuarioResponse> usuarios= this.usuarioService.getUsuarios();
-		return new ResponseEntity<>(usuarios, HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<UsuarioResponse> getUsuarios() {
+		return this.usuarioService.getUsuarios();
+	}
+	
+	@ApiOperation(value = "Retorna todos los usuarios activos")
+	@GetMapping("/activos")
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<UsuarioResponse> getUsuariosActivos() {
+		 return this.usuarioService.getUsuariosActivos();
 	}
 	
 	@ApiOperation(value = "Retorna un usuario según su ID")
 	@GetMapping("/{id}")
-	public ResponseEntity<Usuario> getUsuarioById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
-		return new ResponseEntity<>(this.usuarioService.getUsuario(id), HttpStatus.NOT_FOUND);
+	@ResponseStatus(value = HttpStatus.OK)
+	public Usuario getUsuarioById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
+		return this.usuarioService.getUsuario(id);
 	}
 	
 	@ApiOperation(value = "Activa el usuario pasado como parámetro")

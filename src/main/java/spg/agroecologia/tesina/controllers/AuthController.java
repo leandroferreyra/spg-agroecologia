@@ -1,8 +1,6 @@
 package spg.agroecologia.tesina.controllers;
 
 import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -11,7 +9,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -19,8 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.ChangePasswordDTO;
 import spg.agroecologia.tesina.dtos.requests.JwtDTO;
@@ -37,30 +34,18 @@ import spg.agroecologia.tesina.validations.LoginValidation;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
 
 @Slf4j
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
 	
-	@Autowired
-	private UsuarioService usuarioService;
-	
-	@Autowired
-	private UsuariosValidation usuarioValidation;
-	
-	@Autowired
-	PasswordEncoder passwordEncoder;
-	
-	@Autowired
-	AuthenticationManager authenticationManager;
-	
-	@Autowired
-	JwtProvider jwtProvider;
-	
-	@Autowired
-	private LoginValidation loginValidation;
-	
-	@Autowired
-	UsuarioDTOtoUsuario usuarioMapper;
+	private final UsuarioService usuarioService;
+	private final UsuariosValidation usuarioValidation;
+	private final PasswordEncoder passwordEncoder;
+	private final AuthenticationManager authenticationManager;
+	private final JwtProvider jwtProvider;
+	private final LoginValidation loginValidation;
+	private final UsuarioDTOtoUsuario usuarioMapper;
 	
 	
 	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El correo no debe estar utilizado.")

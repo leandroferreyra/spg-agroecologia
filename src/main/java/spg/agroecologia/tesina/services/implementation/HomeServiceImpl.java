@@ -1,14 +1,14 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
@@ -19,15 +19,13 @@ import spg.agroecologia.tesina.mappers.HomeConverter;
 import spg.agroecologia.tesina.repositories.HomeRepository;
 import spg.agroecologia.tesina.services.HomeService;
 
+@RequiredArgsConstructor
 @Slf4j
 @Service
 public class HomeServiceImpl implements HomeService {
 	
-	@Autowired
-	private HomeRepository homeRepository;
-
-	@Autowired
-	private HomeConverter homeConverter;
+	private final HomeRepository homeRepository;
+	private final HomeConverter homeConverter;
 	
 	@Transactional(readOnly=true)	
 	@Override

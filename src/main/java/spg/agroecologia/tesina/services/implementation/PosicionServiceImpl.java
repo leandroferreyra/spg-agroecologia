@@ -1,14 +1,12 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.PosicionDTO;
 import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
@@ -21,13 +19,11 @@ import spg.agroecologia.tesina.services.PosicionService;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class PosicionServiceImpl implements PosicionService {
 	
-	@Autowired
-	private PosicionRepository posicionRepository;
-	
-	@Autowired
-	private PosicionDTOToPosicion mapper;
+	private final PosicionRepository posicionRepository;
+	private final PosicionDTOToPosicion mapper;
 	
 	@Transactional(readOnly = true)
 	@Override

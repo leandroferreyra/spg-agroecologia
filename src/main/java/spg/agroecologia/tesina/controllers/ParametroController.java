@@ -1,12 +1,8 @@
 package spg.agroecologia.tesina.controllers;
 
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,29 +11,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.ParametroResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.ParametroService;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/parametros")
 public class ParametroController {
 
-	@Autowired
-	private ParametroService parametroService;
+	private final ParametroService parametroService;
 
 	@GetMapping("/")
-	public ResponseEntity<List<ParametroResponse>> getParametros() throws ResourceNotFoundExc {
-		return new ResponseEntity<List<ParametroResponse>>(this.parametroService.getAllParametros(), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<ParametroResponse> getParametros() throws ResourceNotFoundExc {
+		return this.parametroService.getAllParametros();
 	}
 	
 	@GetMapping("/habilitados")
-	public ResponseEntity<List<ParametroResponse>> getParametrosHabilitados() throws ResourceNotFoundExc {
-		return new ResponseEntity<List<ParametroResponse>>(this.parametroService.getParametrosHabilitados(), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<ParametroResponse> getParametrosHabilitados() throws ResourceNotFoundExc {
+		return this.parametroService.getParametrosHabilitados();
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")

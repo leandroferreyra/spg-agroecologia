@@ -14,7 +14,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.servicesImpl.UserDetailServiceImpl;
+import spg.agroecologia.tesina.services.implementation.UserDetailServiceImpl;
 
 @Slf4j
 public class JwtTokenFilter extends OncePerRequestFilter{

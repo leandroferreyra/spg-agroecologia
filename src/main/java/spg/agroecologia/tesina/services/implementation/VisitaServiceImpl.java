@@ -1,4 +1,4 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -7,49 +7,39 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
+import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
-import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.entities.Parametro;
+import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.entities.Visita;
 import spg.agroecologia.tesina.entities.VisitaParametro;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.VisitaToVisitaResponse;
-import spg.agroecologia.tesina.repositories.QuintaRepository;
 import spg.agroecologia.tesina.repositories.VisitaRepository;
-import spg.agroecologia.tesina.services.ImagenVisitaService;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.services.QuintaService;
+import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.services.VisitaService;
 
+@RequiredArgsConstructor
 @Service
 public class VisitaServiceImpl implements VisitaService {
 
-	@Autowired
-	private VisitaRepository repository;
-
-	@Autowired
-	private ParametroService parametroService;
-
-	@Autowired
-	private QuintaService quintaService;
-
-	@Autowired
-	private QuintaResponseToQuinta responseToQuinta;
-
-	@Autowired
-	private VisitaToVisitaResponse mapVisitaToVisitaResponse;
-
-	@Autowired
-	private ImagenVisitaService imagenVisitaService;
+	private final VisitaRepository repository;
+	private final ParametroService parametroService;
+	private final QuintaService quintaService;
+	private final QuintaResponseToQuinta responseToQuinta;
+	private final VisitaToVisitaResponse mapVisitaToVisitaResponse;
+	private final UsuarioService usuarioService;
 	
 	@Transactional(readOnly = true)
 	@Override
@@ -80,7 +70,17 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setFechaCreacion(OffsetDateTime.now());
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
-		visita.setIntegrantes(visitaDTO.getIntegrantes());
+		List<Usuario> integrantes = new ArrayList<>();
+		visitaDTO.getIntegrantes().stream().forEach(id -> {
+			try {
+				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
+				integrante.getVisitas().add(visita);
+				integrantes.add(integrante);
+			} catch (ResourceNotFoundExc e) {
+				e.printStackTrace();
+			}
+		});
+		visita.setIntegrantes(integrantes);
 		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
@@ -114,7 +114,6 @@ public class VisitaServiceImpl implements VisitaService {
 			});
 		}
 		visita.setImagenes(imagenes);
-		
 		Visita visitaGuardada = this.repository.save(visita);
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
@@ -142,43 +141,46 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse updateVisita(VisitaResponse visitaResponse, VisitaDTO visitaDTO, List<MultipartFile> files) {
-		Visita visita = new Visita();
-		visita.setId(visitaResponse.getId());
-		visita.setFechaVisita(visitaDTO.getFechaVisita());
-		visita.setQuinta(this.responseToQuinta.map(visitaResponse.getQuintaResponse()));
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO, List<MultipartFile> files) {
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
-		visita.setIntegrantes(visitaDTO.getIntegrantes());
-		visita.setFechaCreacion(visitaResponse.getFechaCreacion());
+		
+		// Solo el admin puede manipular integrantes y fecha de visita.
+		visita.setFechaVisita(visitaDTO.getFechaVisita());
+		List<Usuario> integrantes = new ArrayList<>();
+		visitaDTO.getIntegrantes().stream().forEach(id -> {
+			try {
+				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
+				if (integrante.getVisitas().isEmpty()) {
+					integrante.getVisitas().add(visita);
+				}
+				integrantes.add(integrante);
+			} catch (ResourceNotFoundExc e) {
+				e.printStackTrace();
+			}
+		});
+		visita.setIntegrantes(integrantes);
+		
 		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 		
-		// Acá carga en la visita las imagenes que ya tenia previamente
-		List<ImagenVisita> imagenesVisita = new ArrayList<>();
-		if (visitaResponse.getImagenes() != null) {
-			visitaResponse.getImagenes().stream().forEach(imagen -> {
-				try {
-					ImagenVisita im = imagenVisitaService.getImagenById(imagen.getId());
-					imagenesVisita.add(im);
-				} catch (ResourceNotFoundExc e) {
-					e.printStackTrace();
-				}
-			});
-		}		
-		visita.setImagenes(imagenesVisita);
-		
-		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
-			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
-			VisitaParametro visitaParametro = new VisitaParametro();
-			visitaParametro.setNombre(parametro.getNombre());
-			visitaParametro.setVisita(visita);
-			visitaParametro.setParametro(parametro);
-			visitaParametro.setComentarios(visitaParametroDTO.getComentarios());
-			visitaParametro.setAspiracionesFamiliares(visitaParametroDTO.getAspiracionesFamiliares());
-			visitaParametro.setSugerencias(visitaParametroDTO.getSugerencias());
-			visitaParametro.setCumple(visitaParametroDTO.isCumple());
-			visita.getParametros().add(visitaParametro);
-		});		
+		// Actualiza los parametros
+        List<VisitaParametroDTO> parametrosDTO = visitaDTO.getParametros();
+        for (VisitaParametroDTO parametroDTO : parametrosDTO) {
+            Long parametroId = parametroDTO.getParametroId().longValue();
+            
+            // Buscar el parámetro en la lista existente por ID
+            Optional<VisitaParametro> parametroOptional = visita.getParametros().stream()
+                    .filter(parametro -> parametro.getParametro().getId().equals(parametroId))
+                    .findFirst();
+            
+            if (parametroOptional.isPresent()) {
+                VisitaParametro parametro = parametroOptional.get();
+                parametro.setCumple(parametroDTO.isCumple());
+                parametro.setSugerencias(parametroDTO.getSugerencias());
+                parametro.setComentarios(parametroDTO.getComentarios());
+                parametro.setAspiracionesFamiliares(parametroDTO.getAspiracionesFamiliares());
+            }
+        }
 		
 		// Si vienen imagenes nuevas, las reemplaza en la visita
 		List<ImagenVisita> imagenes = new ArrayList<>();
@@ -204,6 +206,14 @@ public class VisitaServiceImpl implements VisitaService {
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
-
+	@Transactional(readOnly = true)
+	@Override
+	public Visita get(Long id) throws ResourceNotFoundExc {
+		Optional<Visita> optVisita = this.repository.findById(id);
+		if (!optVisita.isPresent()) {
+			throw new ResourceNotFoundExc("No se encontró visita con id " + id);
+		}
+		return optVisita.get();
+	}
 
 }

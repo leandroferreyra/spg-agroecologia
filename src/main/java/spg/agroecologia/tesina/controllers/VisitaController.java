@@ -2,13 +2,9 @@ package spg.agroecologia.tesina.controllers;
 
 import java.io.IOException;
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,44 +14,43 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
+import spg.agroecologia.tesina.entities.Visita;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.VisitaService;
 import spg.agroecologia.tesina.validations.VisitaValidation;
 
 @Slf4j
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/visitas")
 public class VisitaController {
 
-	@Autowired
-	private VisitaService visitaService;
-
-	@Autowired
-	private VisitaValidation visitaValidation;
+	private final VisitaService visitaService;
+	private final VisitaValidation visitaValidation;
 	
 	@ResponseStatus(value = HttpStatus.OK)
 	@GetMapping("/")
 	public List<VisitaResponse> getVisitas() throws ResourceNotFoundExc {
 		return this.visitaService.getVisitas();
 	}
-
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<VisitaResponse> getVisitaById(@PathVariable Long id) throws ResourceNotFoundExc {
-		return new ResponseEntity<>(this.visitaService.getVisita(id), HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public VisitaResponse getVisitaById(@PathVariable Long id) throws ResourceNotFoundExc {
+		return this.visitaService.getVisita(id);
 	}
 
 	@ApiOperation(value = "Retorna el listado de visitas según la quinta")
 	@GetMapping("/quinta/{quintaId}")
-	public ResponseEntity<List<VisitaResponse>> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
-		List<VisitaResponse> visitas = visitaService.getByQuintaID(quintaId);
-		return new ResponseEntity<>(visitas, HttpStatus.OK);
+	@ResponseStatus(value = HttpStatus.OK)
+	public List<VisitaResponse> getAllVisitasByQuintaID(@PathVariable Long quintaId) throws ResourceNotFoundExc {
+		return visitaService.getByQuintaID(quintaId);
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")
@@ -84,7 +79,7 @@ public class VisitaController {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-		VisitaResponse visitaResponse = this.visitaService.getVisita(id);
-		return this.visitaService.updateVisita(visitaResponse, visitaDTO, files);
+		Visita visita = this.visitaService.get(id);
+		return this.visitaService.updateVisita(visita, visitaDTO, files);
 	}
 }

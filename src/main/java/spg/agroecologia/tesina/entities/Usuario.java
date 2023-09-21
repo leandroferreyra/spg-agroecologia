@@ -1,9 +1,12 @@
 package spg.agroecologia.tesina.entities;
 
 import java.time.OffsetDateTime;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -60,6 +63,14 @@ public class Usuario {
     @ManyToOne
     @JoinColumn(name = "posicion_id", referencedColumnName = "id")
     private Posicion posicion;
+    
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(
+        name = "usuario_visita",
+        joinColumns = { @JoinColumn(name = "usuario_id") },
+        inverseJoinColumns = { @JoinColumn(name = "visita_id") }
+    )
+    private List<Visita> visitas = Collections.emptyList();
 
 
 	

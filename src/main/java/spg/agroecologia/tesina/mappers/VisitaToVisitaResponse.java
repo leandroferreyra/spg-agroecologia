@@ -2,6 +2,7 @@ package spg.agroecologia.tesina.mappers;
 
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -11,9 +12,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import spg.agroecologia.tesina.dtos.responses.ImagenResponse;
+import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Visita;
+import spg.agroecologia.tesina.repositories.UsuarioRepository;
 
 @Component
 public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
@@ -45,7 +48,9 @@ public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 		response.setFechaCreacion(in.getFechaCreacion());
 		response.setFechaVisita(in.getFechaVisita());
 		response.setUsuarioOperacion(in.getUsuarioOperacion());
-		response.setIntegrantes(in.getIntegrantes());
+		List<UsuarioResponse> usuarioResponse = in.getIntegrantes().stream()
+				.map(usuario -> UsuarioResponse.builder().nombre(usuario.getNombre()).id(usuario.getId()).build()).collect(Collectors.toList());
+		response.setIntegrantes(usuarioResponse);
 		response.setQuintaResponse(this.mapQuintaToQuintaResponse.map(in.getQuinta()));
 		response.setComentarioImagenes(in.getComentarioImagenes());
 		

@@ -1,21 +1,18 @@
-package spg.agroecologia.tesina.servicesImpl;
+package spg.agroecologia.tesina.services.implementation;
 
 import java.util.Optional;
-
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.repositories.ImagenQuintaRepository;
 import spg.agroecologia.tesina.services.ImagenQuintaService;
 
 @Service
+@RequiredArgsConstructor
 public class ImagenQuintaServiceImpl implements ImagenQuintaService {
 	
-	@Autowired
-	private ImagenQuintaRepository repository;
+	private final ImagenQuintaRepository repository;
 	
 	@Override
 	public ImagenQuinta getImagenById(Long imagenId) throws ResourceNotFoundExc {

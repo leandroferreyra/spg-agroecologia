@@ -21,8 +21,10 @@ public class VisitaDTO {
 	
     private List<VisitaParametroDTO> parametros;
 
-    private String integrantes;
+    private List<Integer> integrantes;
     
     private String comentarioImagenes;
-
+    
 }
+
+
