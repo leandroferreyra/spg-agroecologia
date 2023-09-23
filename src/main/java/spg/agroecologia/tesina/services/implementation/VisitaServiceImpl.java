@@ -65,11 +65,12 @@ public class VisitaServiceImpl implements VisitaService {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
 //		quintaResponse.setFechaUltimaVisita(visitaDTO.getFechaVisita());
 		Visita visita = new Visita();
-		visita.setFechaVisita(visitaDTO.getFechaVisita());
-		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
 		visita.setFechaCreacion(OffsetDateTime.now());
+		visita.setFechaVisita(visitaDTO.getFechaVisita());
 		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
+		
 		List<Usuario> integrantes = new ArrayList<>();
 		visitaDTO.getIntegrantes().stream().forEach(id -> {
 			try {
@@ -81,7 +82,8 @@ public class VisitaServiceImpl implements VisitaService {
 			}
 		});
 		visita.setIntegrantes(integrantes);
-		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
+		
+//		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
@@ -97,23 +99,23 @@ public class VisitaServiceImpl implements VisitaService {
 		});
 
 		// Manejo de imágenes
-		List<ImagenVisita> imagenes = new ArrayList<>();
-		if (files != null) {
-			files.stream().forEach(file -> {
-				ImagenVisita imagen = new ImagenVisita();
-				try {
-					imagen.setNombre(file.getName());
-					imagen.setType(file.getContentType());
-					imagen.setVisita(visita);
-					imagen.setSize(file.getSize());
-					imagen.setContenido(file.getBytes());
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-				imagenes.add(imagen);
-			});
-		}
-		visita.setImagenes(imagenes);
+//		List<ImagenVisita> imagenes = new ArrayList<>();
+//		if (files != null) {
+//			files.stream().forEach(file -> {
+//				ImagenVisita imagen = new ImagenVisita();
+//				try {
+//					imagen.setNombre(file.getName());
+//					imagen.setType(file.getContentType());
+//					imagen.setVisita(visita);
+//					imagen.setSize(file.getSize());
+//					imagen.setContenido(file.getBytes());
+//				} catch (IOException e) {
+//					e.printStackTrace();
+//				}
+//				imagenes.add(imagen);
+//			});
+//		}
+//		visita.setImagenes(imagenes);
 		Visita visitaGuardada = this.repository.save(visita);
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
@@ -125,6 +127,10 @@ public class VisitaServiceImpl implements VisitaService {
 		Optional<Visita> opt = this.repository.findById(id);
 		if (!opt.isPresent()) {
 			throw new ResourceNotFoundExc("No se encontró la visita con id " + id);
+		}
+		// Si es la única visita de la quinta, se setea en NULL la fecha última visita para esa quinta
+		if (opt.get().getQuinta().getVisitas().size() == 1) {
+			this.quintaService.modificarFechaUltimaVisita(opt.get().getQuinta().getId(), null);
 		}
 		this.repository.deleteById(id);
 	}
@@ -183,8 +189,12 @@ public class VisitaServiceImpl implements VisitaService {
         }
 		
 		// Si vienen imagenes nuevas, las reemplaza en la visita
-		List<ImagenVisita> imagenes = new ArrayList<>();
 		if (files != null) {
+			if (visita.getImagenes() != null) {
+				visita.getImagenes().clear();
+			} else {
+				visita.setImagenes(new ArrayList<>());
+			}
 			files.stream().forEach(file -> {
 				ImagenVisita imagen = new ImagenVisita();
 				try {
@@ -193,16 +203,16 @@ public class VisitaServiceImpl implements VisitaService {
 					imagen.setVisita(visita);
 					imagen.setSize(file.getSize());
 					imagen.setContenido(file.getBytes());
+					imagen.setVisita(visita);
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
-				imagenes.add(imagen);
+				visita.getImagenes().add(imagen);
 			});
-			visita.setImagenes(imagenes);
 		}
-	
+		visita.getQuinta().setFechaUltimaVisita(visita.getFechaVisita());
 		Visita visitaGuardada = this.repository.save(visita);
-		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
+//		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
