@@ -13,6 +13,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.SignatureException;
 import io.jsonwebtoken.UnsupportedJwtException;
 import lombok.extern.slf4j.Slf4j;
+import spg.agroecologia.tesina.exceptions.TokenExpiredException;
 import spg.agroecologia.tesina.security.model.UsuarioPrincipal;
 
 @Component
@@ -39,7 +40,7 @@ public class JwtProvider {
 		return Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody().getSubject();
 	}
 	
-	public boolean validateToken(String token) {
+	public boolean validateToken(String token) throws TokenExpiredException {
 		try {
 			Jwts.parser().setSigningKey(secret).parseClaimsJws(token);
 			return true;
@@ -49,6 +50,7 @@ public class JwtProvider {
 			log.error("Token no soportado");
 		} catch (ExpiredJwtException e) {
 			log.error("Token expirado");
+			throw new TokenExpiredException("Token expirado");
 		} catch (IllegalArgumentException e) {
 			log.error("Token vacío");
 		} catch (SignatureException e) {
