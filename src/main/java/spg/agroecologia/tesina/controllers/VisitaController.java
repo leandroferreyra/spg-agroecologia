@@ -70,8 +70,8 @@ public class VisitaController {
 		this.visitaService.deleteVisitaByID(id);
 	}
 
-	@PreAuthorize("hasRole('ADMIN')")
-	@ApiOperation(value = "Actualiza una visita según su ID. Debe ser administrador")
+//	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza una visita según su ID. Puede editar cualquiera que esté agregado en la visita como integrante")
 	@RequestMapping(path = "/{id}", method = RequestMethod.PUT, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE})
 	@ResponseStatus(value = HttpStatus.OK)
 	public VisitaResponse updateVisita(@PathVariable Long id, @RequestPart("visitaDTO") VisitaDTO visitaDTO, @RequestPart(required = false, value = "files") List<MultipartFile> files) throws BadRequestExc, ResourceNotFoundExc {

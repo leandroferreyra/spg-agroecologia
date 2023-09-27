@@ -95,7 +95,8 @@ public class QuintaServiceImpl implements QuintaService {
 
 	@Transactional
 	@Override
-	public QuintaResponse updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
+	public QuintaResponse updateQuinta(QuintaResponse quintaResponse, QuintaDTO quintaDTO, List<MultipartFile> files)
+			throws ResourceNotFoundExc {
 		quintaResponse.setOrganizacion(quintaDTO.getOrganizacion());
 		quintaResponse.setNombreProductor(quintaDTO.getNombreProductor());
 		quintaResponse.setDireccion(quintaDTO.getDireccion());
@@ -107,7 +108,7 @@ public class QuintaServiceImpl implements QuintaService {
 		quintaResponse.setSelloGarantia(quintaDTO.getSelloGarantia());
 		Quinta quinta = this.responseToEntity.map(quintaResponse);
 		quinta.setFechaActualizacion(OffsetDateTime.now());
-		
+
 		List<ImagenQuinta> imagenes = new ArrayList<>();
 		if (files != null) {
 			files.stream().forEach(file -> {

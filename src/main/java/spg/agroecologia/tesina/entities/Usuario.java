@@ -64,7 +64,7 @@ public class Usuario {
     @JoinColumn(name = "posicion_id", referencedColumnName = "id")
     private Posicion posicion;
     
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.ALL, CascadeType.REMOVE})
     @JoinTable(
         name = "usuario_visita",
         joinColumns = { @JoinColumn(name = "usuario_id") },

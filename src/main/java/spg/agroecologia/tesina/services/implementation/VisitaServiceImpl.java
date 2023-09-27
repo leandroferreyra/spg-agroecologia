@@ -1,8 +1,8 @@
 package spg.agroecologia.tesina.services.implementation;
 
-import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -16,7 +16,6 @@ import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
-import spg.agroecologia.tesina.entities.ImagenVisita;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.entities.Visita;
@@ -63,7 +62,6 @@ public class VisitaServiceImpl implements VisitaService {
 	@Override
 	public VisitaResponse save(VisitaDTO visitaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
-//		quintaResponse.setFechaUltimaVisita(visitaDTO.getFechaVisita());
 		Visita visita = new Visita();
 		visita.setFechaCreacion(OffsetDateTime.now());
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
@@ -83,8 +81,6 @@ public class VisitaServiceImpl implements VisitaService {
 		});
 		visita.setIntegrantes(integrantes);
 		
-//		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
-
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
 			VisitaParametro visitaParametro = new VisitaParametro();
@@ -98,24 +94,8 @@ public class VisitaServiceImpl implements VisitaService {
 			visita.getParametros().add(visitaParametro);
 		});
 
-		// Manejo de imágenes
-//		List<ImagenVisita> imagenes = new ArrayList<>();
-//		if (files != null) {
-//			files.stream().forEach(file -> {
-//				ImagenVisita imagen = new ImagenVisita();
-//				try {
-//					imagen.setNombre(file.getName());
-//					imagen.setType(file.getContentType());
-//					imagen.setVisita(visita);
-//					imagen.setSize(file.getSize());
-//					imagen.setContenido(file.getBytes());
-//				} catch (IOException e) {
-//					e.printStackTrace();
-//				}
-//				imagenes.add(imagen);
-//			});
-//		}
-//		visita.setImagenes(imagenes);
+		visita.setImagenes(Collections.emptyList());
+		visita.setComentarioImagenes(null);		
 		Visita visitaGuardada = this.repository.save(visita);
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
@@ -132,6 +112,8 @@ public class VisitaServiceImpl implements VisitaService {
 		if (opt.get().getQuinta().getVisitas().size() == 1) {
 			this.quintaService.modificarFechaUltimaVisita(opt.get().getQuinta().getId(), null);
 		}
+		List<Usuario> integrantes = opt.get().getIntegrantes();
+		integrantes.forEach(usuario -> usuario.getVisitas().remove(opt.get()));
 		this.repository.deleteById(id);
 	}
 
@@ -153,19 +135,24 @@ public class VisitaServiceImpl implements VisitaService {
 		
 		// Solo el admin puede manipular integrantes y fecha de visita.
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
-		List<Usuario> integrantes = new ArrayList<>();
+		if (visita.getIntegrantes() != null) {
+			visita.getIntegrantes().forEach(usuario -> usuario.getVisitas().remove(visita));			
+			visita.getIntegrantes().clear();
+		} else {
+			visita.setIntegrantes(new ArrayList<>());		
+		}
+		
+//		List<Usuario> integrantes = new ArrayList<>();
 		visitaDTO.getIntegrantes().stream().forEach(id -> {
 			try {
 				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
-				if (integrante.getVisitas().isEmpty()) {
-					integrante.getVisitas().add(visita);
-				}
-				integrantes.add(integrante);
+				integrante.getVisitas().add(visita);
+				visita.getIntegrantes().add(integrante);
 			} catch (ResourceNotFoundExc e) {
 				e.printStackTrace();
 			}
 		});
-		visita.setIntegrantes(integrantes);
+//		visita.setIntegrantes(integrantes);
 		
 		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 		
@@ -189,27 +176,27 @@ public class VisitaServiceImpl implements VisitaService {
         }
 		
 		// Si vienen imagenes nuevas, las reemplaza en la visita
-		if (files != null) {
-			if (visita.getImagenes() != null) {
-				visita.getImagenes().clear();
-			} else {
-				visita.setImagenes(new ArrayList<>());
-			}
-			files.stream().forEach(file -> {
-				ImagenVisita imagen = new ImagenVisita();
-				try {
-					imagen.setNombre(file.getName());
-					imagen.setType(file.getContentType());
-					imagen.setVisita(visita);
-					imagen.setSize(file.getSize());
-					imagen.setContenido(file.getBytes());
-					imagen.setVisita(visita);
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-				visita.getImagenes().add(imagen);
-			});
-		}
+//		if (files != null) {
+//			if (visita.getImagenes() != null) {
+//				visita.getImagenes().clear();
+//			} else {
+//				visita.setImagenes(new ArrayList<>());
+//			}
+//			files.stream().forEach(file -> {
+//				ImagenVisita imagen = new ImagenVisita();
+//				try {
+//					imagen.setNombre(file.getName());
+//					imagen.setType(file.getContentType());
+//					imagen.setVisita(visita);
+//					imagen.setSize(file.getSize());
+//					imagen.setContenido(file.getBytes());
+//					imagen.setVisita(visita);
+//				} catch (IOException e) {
+//					e.printStackTrace();
+//				}
+//				visita.getImagenes().add(imagen);
+//			});
+//		}
 		visita.getQuinta().setFechaUltimaVisita(visita.getFechaVisita());
 		Visita visitaGuardada = this.repository.save(visita);
 //		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());

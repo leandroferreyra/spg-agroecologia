@@ -17,4 +17,4 @@ public interface ImagenQuintaService {
 
 	public List<ImagenResponse> saveImagen(Integer quintaId, List<MultipartFile> files) throws BadRequestExc, ResourceNotFoundExc;
 	
-}
+} 	 	
