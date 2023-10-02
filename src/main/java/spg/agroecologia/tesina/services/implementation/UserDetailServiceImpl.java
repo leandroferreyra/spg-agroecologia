@@ -1,6 +1,8 @@
 package spg.agroecologia.tesina.services.implementation;
 
 import java.util.Optional;
+
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

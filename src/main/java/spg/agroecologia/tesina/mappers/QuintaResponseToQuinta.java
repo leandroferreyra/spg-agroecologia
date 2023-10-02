@@ -3,23 +3,20 @@ package spg.agroecologia.tesina.mappers;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.google.common.util.concurrent.Service;
-
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
 import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
-import spg.agroecologia.tesina.repositories.ImagenQuintaRepository;
 import spg.agroecologia.tesina.services.ImagenQuintaService;
 
 @Component
+@RequiredArgsConstructor
 public class QuintaResponseToQuinta implements IMapper<QuintaResponse, Quinta> {
 
-	@Autowired
-	private ImagenQuintaService imagenQuintaService;
+	private final ImagenQuintaService imagenQuintaService;
 
 	@Override
 	public Quinta map(QuintaResponse in) {

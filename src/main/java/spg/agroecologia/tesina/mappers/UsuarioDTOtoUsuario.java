@@ -3,9 +3,9 @@ package spg.agroecologia.tesina.mappers;
 
 import java.time.OffsetDateTime;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.entities.Posicion;
@@ -17,15 +17,12 @@ import spg.agroecologia.tesina.services.RolService;
 
 
 @Component
+@RequiredArgsConstructor
 public class UsuarioDTOtoUsuario implements IMapper<UsuarioDTO, Usuario>{
 
-//	private final static String ESTADO_DESAHABILITADO = "0";
+	private final RolService rolService;
 	
-	@Autowired
-	RolService rolService;
-	
-	@Autowired
-	private PosicionService posicionService;
+	private final PosicionService posicionService;
 	
 	@Override
 	public Usuario map(UsuarioDTO in) throws ResourceNotFoundExc {

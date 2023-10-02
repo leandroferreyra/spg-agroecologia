@@ -20,10 +20,10 @@ import spg.agroecologia.tesina.services.implementation.UserDetailServiceImpl;
 public class JwtTokenFilter extends OncePerRequestFilter{
 	
 	@Autowired
-	JwtProvider jwtProvider;
+	private JwtProvider jwtProvider;
 	
 	@Autowired
-	UserDetailServiceImpl userDetailServiceImpl;
+	private UserDetailServiceImpl userDetailServiceImpl;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -50,5 +50,6 @@ public class JwtTokenFilter extends OncePerRequestFilter{
 		} 
 		return null;
 	}
+
 
 }

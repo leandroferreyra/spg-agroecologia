@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,6 @@ public class UsuarioServiceImpl implements UsuarioService {
 	private static final String MENSAJE_CUENTA_DESACTIVADA= "Tu cuenta ha sido desactivada";
 	private static final String MENSAJE_CAMBIO_CLAVE = "Ingresá con esta nueva clave. No olvides modificarla por una propia. Clave nueva: ";
 
-	
 	private final UsuarioRepository repository;
 	private final PasswordEncoder passwordEncoder;
 	private final RolService rolService;

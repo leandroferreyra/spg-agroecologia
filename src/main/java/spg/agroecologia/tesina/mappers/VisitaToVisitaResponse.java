@@ -2,30 +2,27 @@ package spg.agroecologia.tesina.mappers;
 
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import javax.sql.rowset.serial.SerialBlob;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.responses.ImagenResponse;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaParametroResponse;
 import spg.agroecologia.tesina.dtos.responses.VisitaResponse;
 import spg.agroecologia.tesina.entities.Visita;
-import spg.agroecologia.tesina.repositories.UsuarioRepository;
 
 @Component
+@RequiredArgsConstructor
 public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 	
-	@Autowired
-	private QuintaToQuintaResponse mapQuintaToQuintaResponse;
+	private final QuintaToQuintaResponse mapQuintaToQuintaResponse;
 	
-	@Autowired
-	private ParametroToParametroResponse mapParametroToParametroResponse;
+	private final ParametroToParametroResponse mapParametroToParametroResponse;
 
 	@Override
 	public VisitaResponse map(Visita in) {

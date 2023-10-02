@@ -1,24 +1,22 @@
 package spg.agroecologia.tesina.mappers;
 
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.ParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.PrincipioAgroecologicoResponse;
 import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.PrincipioAgroecologicoService;
 
-
 @Component
+@RequiredArgsConstructor
 public class ParametroDTOToParametro implements IMapper<ParametroDTO, Parametro> {
 
-	@Autowired
-	private PrincipioAgroecologicoResponseToPrincipioAgroecologico responseToEntity;
+	private final PrincipioAgroecologicoResponseToPrincipioAgroecologico responseToEntity;
 	
-	@Autowired
-	private PrincipioAgroecologicoService service;
+	private final PrincipioAgroecologicoService service;
 	
 	@Override
 	public Parametro map(ParametroDTO in) throws ResourceNotFoundExc {

@@ -2,7 +2,6 @@ package spg.agroecologia.tesina;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.entities.Posicion;
 import spg.agroecologia.tesina.entities.Rol;
 import spg.agroecologia.tesina.enums.PosicionNombre;
@@ -21,6 +21,7 @@ import spg.agroecologia.tesina.repositories.RolRepository;
 
 @SpringBootApplication
 @EnableCaching
+@RequiredArgsConstructor
 public class SpgAgroecologiaApplication implements CommandLineRunner{
 
 	public static void main(String[] args) {
@@ -32,11 +33,9 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 	    return new BCryptPasswordEncoder();
 	}
 	
-	@Autowired
-	private RolRepository rolRepository;
+	private final RolRepository rolRepository;
 	
-	@Autowired
-	private PosicionRepository posicionRepository;
+	private final PosicionRepository posicionRepository;
 	
 	@Override
 	public void run(String... args) throws Exception {
