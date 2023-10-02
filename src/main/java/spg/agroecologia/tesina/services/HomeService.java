@@ -3,6 +3,8 @@ package spg.agroecologia.tesina.services;
 
 import java.util.List;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
@@ -14,7 +16,7 @@ public interface HomeService {
 	
 	public List<HomeResponse> getHome();
 	
-	public HomeResponse saveHome(HomeDTO home) throws BadRequestExc;
+	public HomeResponse saveHome(HomeDTO home, List<MultipartFile> files) throws BadRequestExc;
 	
 	void deleteByID(Long id);
 	

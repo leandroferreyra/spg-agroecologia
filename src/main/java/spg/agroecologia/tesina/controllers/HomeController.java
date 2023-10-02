@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
+import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
@@ -37,8 +41,9 @@ public class HomeController {
 	@ApiOperation(value = "Guarda datos a mostrar en el home. Debe ser administrador")
 	@PostMapping("/")
 	@ResponseStatus(value = HttpStatus.OK)
-	public HomeResponse saveHome(@RequestBody HomeDTO homeDTO) throws BadRequestExc {
-		return this.homeService.saveHome(homeDTO);
+	public HomeResponse saveHome(@RequestPart("home") HomeDTO home, 
+								 @RequestPart(required = false, value = "files") List<MultipartFile> files) throws BadRequestExc {
+		return this.homeService.saveHome(home, files);
 	}
 	
 	

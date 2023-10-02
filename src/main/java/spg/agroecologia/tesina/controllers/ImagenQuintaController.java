@@ -17,10 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
-import spg.agroecologia.tesina.dtos.requests.QuintaDTO;
 import spg.agroecologia.tesina.dtos.responses.ImagenResponse;
-import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
-import spg.agroecologia.tesina.entities.ImagenQuinta;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.ImagenQuintaService;

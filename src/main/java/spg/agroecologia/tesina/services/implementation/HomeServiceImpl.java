@@ -1,5 +1,7 @@
 package spg.agroecologia.tesina.services.implementation;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -7,12 +9,16 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.HomeDTO;
 import spg.agroecologia.tesina.dtos.responses.HomeResponse;
 import spg.agroecologia.tesina.entities.Home;
+import spg.agroecologia.tesina.entities.ImagenHome;
+import spg.agroecologia.tesina.entities.ImagenQuinta;
+import spg.agroecologia.tesina.entities.Quinta;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.HomeConverter;
@@ -34,13 +40,35 @@ public class HomeServiceImpl implements HomeService {
 		return (list.stream().map(this.homeConverter::convert).collect(Collectors.toList()));
 	}
 
-	@Transactional	
+	@Transactional
 	@Override
-	public HomeResponse saveHome(HomeDTO home) throws BadRequestExc {
+	public HomeResponse saveHome(HomeDTO home, List<MultipartFile> files) throws BadRequestExc {
 		if (home.getTitulo().isEmpty() || home.getContenido().isEmpty()) {
 			throw new BadRequestExc("Campo título y contenido son requeridos.");
 		}
-		Home homeGuardada = this.homeRepository.save(this.homeConverter.convertFromDTO(home));
+		
+		Home homeEntity = new Home();
+		homeEntity.setTitulo(home.getTitulo());
+		homeEntity.setContenido(home.getContenido());
+	
+		List<ImagenHome> imagenes = new ArrayList<>();
+		if (files != null) {
+			files.stream().forEach(file -> {
+				ImagenHome imagen = new ImagenHome();
+				try {
+					imagen.setNombre(file.getName());
+					imagen.setType(file.getContentType());
+					imagen.setHome(homeEntity);
+					imagen.setSize(file.getSize());
+					imagen.setContenido(file.getBytes());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				imagenes.add(imagen);
+			});
+		}
+		homeEntity.setImagenes(imagenes);
+		Home homeGuardada = this.homeRepository.save(homeEntity);
 		return this.homeConverter.convert(homeGuardada);
 	}
 
@@ -66,5 +94,6 @@ public class HomeServiceImpl implements HomeService {
 	public void deleteByID(Long id) {
 		this.homeRepository.deleteById(id);
 	}
+
 
 }
