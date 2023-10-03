@@ -41,7 +41,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
 	private static final String SUBJECT_CAMBIO_CLAVE = "Recuperá tu clave";
 	
-	private static final String MENSAJE_ACTIVA_CUENTA = "Activá la cuenta ahora haciendo click en el siguiente enlace -> http://localhost:4200/activacion/";
+	private static final String MENSAJE_ACTIVA_CUENTA = "Activá la cuenta ahora haciendo click en el siguiente enlace -> https://spg-agroecologia.abrilit.ar/activacion/";
 	private static final String MENSAJE_CUENTA_ACTIVADA= "Tu cuenta ha sido activada";
 	private static final String MENSAJE_CUENTA_DESACTIVADA= "Tu cuenta ha sido desactivada";
 	private static final String MENSAJE_CAMBIO_CLAVE = "Ingresá con esta nueva clave. No olvides modificarla por una propia. Clave nueva: ";
