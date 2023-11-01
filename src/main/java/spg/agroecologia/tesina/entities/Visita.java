@@ -7,6 +7,8 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -16,6 +18,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import lombok.Data;
+import spg.agroecologia.tesina.enums.EstadoVisita;
+import spg.agroecologia.tesina.enums.RolNombre;
 
 @Data
 @Entity
@@ -54,5 +58,7 @@ public class Visita {
 	@Column(name = "comentario_imagenes", nullable = true)
 	private String comentarioImagenes;
 
+	@Enumerated(EnumType.STRING)
+	private EstadoVisita estado;
 
 }

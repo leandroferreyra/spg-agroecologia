@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -70,7 +71,6 @@ public class VisitaController {
 		this.visitaService.deleteVisitaByID(id);
 	}
 
-//	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza una visita según su ID. Puede editar cualquiera que esté agregado en la visita como integrante")
 	@RequestMapping(path = "/{id}", method = RequestMethod.PUT, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE})
 	@ResponseStatus(value = HttpStatus.OK)
@@ -82,4 +82,13 @@ public class VisitaController {
 		Visita visita = this.visitaService.get(id);
 		return this.visitaService.updateVisita(visita, visitaDTO, files);
 	}
+	
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Cierra la visita")
+	@PutMapping("cerrarVisita/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public VisitaResponse cerrarVisita(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
+		return this.visitaService.cerrarVisita(id);
+	}
+	
 }

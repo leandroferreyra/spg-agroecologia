@@ -93,7 +93,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 		usuario.setRoles(roles);
 		Usuario usuarioGuardado = this.repository.save(usuario);
 		// TODO reemplazar por email del admin.
-		this.emailSenderService.sendEmail("lean224@hotmail.com", SUBJECT_ADMIN_ACTIVAR_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
+		this.emailSenderService.sendEmail("agroecologiaspg@gmail.com", SUBJECT_ADMIN_ACTIVAR_CUENTA, MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
 	}
 
 

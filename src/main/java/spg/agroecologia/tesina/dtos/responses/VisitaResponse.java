@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
+import spg.agroecologia.tesina.enums.EstadoVisita;
 
 @Data
 @Builder
@@ -24,5 +25,6 @@ public class VisitaResponse {
 	private List<VisitaParametroResponse> visitaParametrosResponse;
 	private List<ImagenResponse> imagenes;
 	private String comentarioImagenes;
+	private String estadoVisita;
 	
 }

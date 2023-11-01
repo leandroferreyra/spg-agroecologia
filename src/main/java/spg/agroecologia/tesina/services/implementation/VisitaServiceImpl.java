@@ -7,11 +7,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import spg.agroecologia.tesina.dtos.requests.VisitaDTO;
 import spg.agroecologia.tesina.dtos.requests.VisitaParametroDTO;
 import spg.agroecologia.tesina.dtos.responses.QuintaResponse;
@@ -20,15 +22,20 @@ import spg.agroecologia.tesina.entities.Parametro;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.entities.Visita;
 import spg.agroecologia.tesina.entities.VisitaParametro;
+import spg.agroecologia.tesina.enums.EstadoVisita;
+import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.VisitaToVisitaResponse;
 import spg.agroecologia.tesina.repositories.VisitaRepository;
+import spg.agroecologia.tesina.security.jwt.JwtProvider;
+import spg.agroecologia.tesina.security.model.UsuarioPrincipal;
 import spg.agroecologia.tesina.services.ParametroService;
 import spg.agroecologia.tesina.services.QuintaService;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.services.VisitaService;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class VisitaServiceImpl implements VisitaService {
@@ -96,6 +103,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 		visita.setImagenes(Collections.emptyList());
 		visita.setComentarioImagenes(null);		
+		visita.setEstado(EstadoVisita.ABIERTA);
 		Visita visitaGuardada = this.repository.save(visita);
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
@@ -129,7 +137,12 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO, List<MultipartFile> files) {
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO, List<MultipartFile> files) throws BadRequestExc {
+		
+		if (EstadoVisita.CERRADA.equals(visita.getEstado())) {
+			throw new BadRequestExc("La visita ya se encuentra cerrada");
+		}
+		
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
 		
@@ -142,7 +155,7 @@ public class VisitaServiceImpl implements VisitaService {
 			visita.setIntegrantes(new ArrayList<>());		
 		}
 		
-//		List<Usuario> integrantes = new ArrayList<>();
+		// List<Usuario> integrantes = new ArrayList<>();
 		visitaDTO.getIntegrantes().stream().forEach(id -> {
 			try {
 				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
@@ -152,7 +165,6 @@ public class VisitaServiceImpl implements VisitaService {
 				e.printStackTrace();
 			}
 		});
-//		visita.setIntegrantes(integrantes);
 		
 		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
 		
@@ -175,31 +187,8 @@ public class VisitaServiceImpl implements VisitaService {
             }
         }
 		
-		// Si vienen imagenes nuevas, las reemplaza en la visita
-//		if (files != null) {
-//			if (visita.getImagenes() != null) {
-//				visita.getImagenes().clear();
-//			} else {
-//				visita.setImagenes(new ArrayList<>());
-//			}
-//			files.stream().forEach(file -> {
-//				ImagenVisita imagen = new ImagenVisita();
-//				try {
-//					imagen.setNombre(file.getName());
-//					imagen.setType(file.getContentType());
-//					imagen.setVisita(visita);
-//					imagen.setSize(file.getSize());
-//					imagen.setContenido(file.getBytes());
-//					imagen.setVisita(visita);
-//				} catch (IOException e) {
-//					e.printStackTrace();
-//				}
-//				visita.getImagenes().add(imagen);
-//			});
-//		}
 		visita.getQuinta().setFechaUltimaVisita(visita.getFechaVisita());
 		Visita visitaGuardada = this.repository.save(visita);
-//		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
@@ -211,6 +200,21 @@ public class VisitaServiceImpl implements VisitaService {
 			throw new ResourceNotFoundExc("No se encontró visita con id " + id);
 		}
 		return optVisita.get();
+	}
+
+	@Override
+	public VisitaResponse cerrarVisita(Long id) throws ResourceNotFoundExc, BadRequestExc {
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		Visita visita = this.get(id);
+		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setEstado(EstadoVisita.CERRADA);
+		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
+		Visita visitaGuardada = this.repository.save(visita);
+		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
 }

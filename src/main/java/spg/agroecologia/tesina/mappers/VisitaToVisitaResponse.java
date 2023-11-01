@@ -50,7 +50,7 @@ public class VisitaToVisitaResponse implements IMapper<Visita, VisitaResponse> {
 		response.setIntegrantes(usuarioResponse);
 		response.setQuintaResponse(this.mapQuintaToQuintaResponse.map(in.getQuinta()));
 		response.setComentarioImagenes(in.getComentarioImagenes());
-		
+		response.setEstadoVisita(in.getEstado().name());
 		if (in.getImagenes() == null) {
 			response.setImagenes(null);
 		} else {
