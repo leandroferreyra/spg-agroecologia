@@ -45,6 +45,9 @@ public class SwaggerConfig {
 				, regex("/home/.*")
 				, regex("/posiciones/.*")
 				, regex("/parametros/.*")
+				, regex("/imagenHome/.*")
+				, regex("/imagenQuinta/.*")
+				, regex("/imagenVisita/.*")
 				, regex("/principios/.*"));
 	}
 	
