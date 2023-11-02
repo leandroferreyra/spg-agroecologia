@@ -1,0 +1,40 @@
+## Primero se debe descargar de docker la imagen correspondiente a mysql
+
+docker pull mysql (por defecto latest)
+
+## Correr el comando para correrlo, se expone en el puerto 3307 por si ya tienen levantada una base local en el 3306. 
+
+docker run -p 3307:3306 --name mysqldb -e MYSQL_ROOT_PASSWORD=root -e MYSQL_ROOT_DATABASE=spg_agroecologia mysql
+
+## Se crea Dockerfile en Springboot
+
+FROM openjdk:8-jre-alpine
+ADD target/spg-agroecologia-0.0.1.jar spg-agroecologia.jar
+ENTRYPOINT ["java", "-jar", "spg-agroecologia.jar"]
+
+## Se corre el maven install y luego el comando docker para crear la imagen de springboot
+
+maven install
+docker build -t spg_agroecologia .
+
+## Se levanta la app exponiendolo en el puerto 9090 apuntando a la base de datos dockerizada. En el HOST se pone el contenedor de la base dockerizada.
+
+docker run -p 9090:8080 --name spg_agroecologia -e MYSQL_HOST=mysqldb -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_PORT=3306 spg_agroecologia
+
+---- En este punto no va a funcionar ya que ambos contenedores están en networks apartes. Hay que crear una nueva conexión que comunique a ambos.
+
+## Creamos la red
+
+docker network create spring-net
+
+## Conectamos el contenedor 'mysqldb' a la nueva red creada
+
+docker network connect spring-net mysqldb
+
+## Podemos ver que se conecto
+
+docker container inspect mysqldb
+
+## Removemos el contenedor de springboot que creamos en el paso 5 y volvemos a crearlo con la conexión a la nueva red creada
+
+docker run -p 9090:8080 --name spg_agroecologia --net spring-net -e MYSQL_HOST=mysqldb -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_PORT=3306 spg_agroecologia
