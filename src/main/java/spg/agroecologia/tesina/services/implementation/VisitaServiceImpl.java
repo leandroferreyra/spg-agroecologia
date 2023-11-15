@@ -46,14 +46,14 @@ public class VisitaServiceImpl implements VisitaService {
 	private final QuintaResponseToQuinta responseToQuinta;
 	private final VisitaToVisitaResponse mapVisitaToVisitaResponse;
 	private final UsuarioService usuarioService;
-	
+
 	@Transactional(readOnly = true)
 	@Override
 	public List<VisitaResponse> getVisitas() {
 		List<Visita> visitas = (List<Visita>) this.repository.findAll();
 		return visitas.stream().map(visita -> this.mapVisitaToVisitaResponse.map(visita)).collect(Collectors.toList());
 	}
-	
+
 	@Transactional(readOnly = true)
 	@Override
 	public VisitaResponse getVisita(Long id) throws ResourceNotFoundExc {
@@ -74,8 +74,10 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
-		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
 		
+		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
+
 		List<Usuario> integrantes = new ArrayList<>();
 		visitaDTO.getIntegrantes().stream().forEach(id -> {
 			try {
@@ -87,7 +89,7 @@ public class VisitaServiceImpl implements VisitaService {
 			}
 		});
 		visita.setIntegrantes(integrantes);
-		
+
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
 			Parametro parametro = parametroService.getById(visitaParametroDTO.getParametroId().longValue());
 			VisitaParametro visitaParametro = new VisitaParametro();
@@ -102,10 +104,11 @@ public class VisitaServiceImpl implements VisitaService {
 		});
 
 		visita.setImagenes(Collections.emptyList());
-		visita.setComentarioImagenes(null);		
+		visita.setComentarioImagenes(null);
 		visita.setEstado(EstadoVisita.ABIERTA);
 		Visita visitaGuardada = this.repository.save(visita);
-		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(), visitaGuardada.getFechaVisita());
+		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(),
+				visitaGuardada.getFechaVisita());
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
 	}
 
@@ -116,7 +119,8 @@ public class VisitaServiceImpl implements VisitaService {
 		if (!opt.isPresent()) {
 			throw new ResourceNotFoundExc("No se encontró la visita con id " + id);
 		}
-		// Si es la única visita de la quinta, se setea en NULL la fecha última visita para esa quinta
+		// Si es la única visita de la quinta, se setea en NULL la fecha última visita
+		// para esa quinta
 		if (opt.get().getQuinta().getVisitas().size() == 1) {
 			this.quintaService.modificarFechaUltimaVisita(opt.get().getQuinta().getId(), null);
 		}
@@ -138,55 +142,65 @@ public class VisitaServiceImpl implements VisitaService {
 	@Transactional
 	@Override
 	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc {
-		
+
 		if (EstadoVisita.CERRADA.equals(visita.getEstado())) {
 			throw new BadRequestExc("La visita ya se encuentra cerrada");
 		}
-		
+
 		visita.setFechaActualizacion(OffsetDateTime.now());
-		visita.setUsuarioOperacion(visitaDTO.getUsuarioOperacion());
 		
+		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
+
 		// Solo el admin puede manipular integrantes y fecha de visita.
-		visita.setFechaVisita(visitaDTO.getFechaVisita());
-		if (visita.getIntegrantes() != null) {
-			visita.getIntegrantes().forEach(usuario -> usuario.getVisitas().remove(visita));			
-			visita.getIntegrantes().clear();
-		} else {
-			visita.setIntegrantes(new ArrayList<>());		
-		}
+		visita.setFechaVisita(visitaDTO.getFechaVisita() == null ? visita.getFechaVisita() : visitaDTO.getFechaVisita()); // Esto es por si desde el swagger mandan null
 		
-		// List<Usuario> integrantes = new ArrayList<>();
-		visitaDTO.getIntegrantes().stream().forEach(id -> {
-			try {
-				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
-				integrante.getVisitas().add(visita);
-				visita.getIntegrantes().add(integrante);
-			} catch (ResourceNotFoundExc e) {
-				e.printStackTrace();
+	
+
+		// Este if es para ver si envían lista vacía desde swagger para que ponga los que ya estaban previamente.
+//		if (visitaDTO.getIntegrantes() == null || visitaDTO.getIntegrantes().size() == 0) {
+//			visita.getIntegrantes().stream().forEach(usuario -> {
+//				usuario.getVisitas().add(visita);
+//				visita.getIntegrantes().add(usuario);
+//			});
+//		} else {
+		if (visitaDTO.getIntegrantes() != null) {
+			if (visita.getIntegrantes() != null) {
+				visita.getIntegrantes().forEach(usuario -> usuario.getVisitas().remove(visita));
+				visita.getIntegrantes().clear();
+			} else {
+				visita.setIntegrantes(new ArrayList<>());
 			}
-		});
-		
-		visita.setComentarioImagenes(visitaDTO.getComentarioImagenes());
-		
+			visitaDTO.getIntegrantes().stream().forEach(id -> {
+				try {
+					Usuario integrante = this.usuarioService.getUsuario(id.longValue());
+					integrante.getVisitas().add(visita);
+					visita.getIntegrantes().add(integrante);
+				} catch (ResourceNotFoundExc e) {
+					e.printStackTrace();
+				}
+			});
+		}
+//		}
+
 		// Actualiza los parametros
-        List<VisitaParametroDTO> parametrosDTO = visitaDTO.getParametros();
-        for (VisitaParametroDTO parametroDTO : parametrosDTO) {
-            Long parametroId = parametroDTO.getParametroId().longValue();
-            
-            // Buscar el parámetro en la lista existente por ID
-            Optional<VisitaParametro> parametroOptional = visita.getParametros().stream()
-                    .filter(parametro -> parametro.getParametro().getId().equals(parametroId))
-                    .findFirst();
-            
-            if (parametroOptional.isPresent()) {
-                VisitaParametro parametro = parametroOptional.get();
-                parametro.setCumple(parametroDTO.isCumple());
-                parametro.setSugerencias(parametroDTO.getSugerencias());
-                parametro.setComentarios(parametroDTO.getComentarios());
-                parametro.setAspiracionesFamiliares(parametroDTO.getAspiracionesFamiliares());
-            }
-        }
-		
+		List<VisitaParametroDTO> parametrosDTO = visitaDTO.getParametros();
+		for (VisitaParametroDTO parametroDTO : parametrosDTO) {
+			Long parametroId = parametroDTO.getParametroId().longValue();
+
+			// Buscar el parámetro en la lista existente por ID
+			Optional<VisitaParametro> parametroOptional = visita.getParametros().stream()
+					.filter(parametro -> parametro.getParametro().getId().equals(parametroId)).findFirst();
+
+			if (parametroOptional.isPresent()) {
+				VisitaParametro parametro = parametroOptional.get();
+				parametro.setCumple(parametroDTO.isCumple());
+				parametro.setSugerencias(parametroDTO.getSugerencias());
+				parametro.setComentarios(parametroDTO.getComentarios());
+				parametro.setAspiracionesFamiliares(parametroDTO.getAspiracionesFamiliares());
+			}
+		}
+
 		visita.getQuinta().setFechaUltimaVisita(visita.getFechaVisita());
 		Visita visitaGuardada = this.repository.save(visita);
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);
@@ -211,7 +225,8 @@ public class VisitaServiceImpl implements VisitaService {
 		Visita visita = this.get(id);
 		visita.setFechaActualizacion(OffsetDateTime.now());
 		visita.setEstado(EstadoVisita.CERRADA);
-		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication()
+				.getPrincipal();
 		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
 		Visita visitaGuardada = this.repository.save(visita);
 		return this.mapVisitaToVisitaResponse.map(visitaGuardada);

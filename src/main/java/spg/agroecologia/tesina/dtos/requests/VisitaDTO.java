@@ -15,15 +15,11 @@ public class VisitaDTO {
 	
 	private Integer quintaId;
 	
-	private String usuarioOperacion;
-	
 	private OffsetDateTime fechaVisita;
 	
     private List<VisitaParametroDTO> parametros;
 
     private List<Integer> integrantes;
-    
-    private String comentarioImagenes;
     
 }
 
