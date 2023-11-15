@@ -2,7 +2,7 @@ version: "3"
 services: 
   springboot-app:
     container_name: spg
-    image: spg_agroecologia
+    image: leandroferreyra22/agroecologia:v1
     build: .
     restart: always
     ports:

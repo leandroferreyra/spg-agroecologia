@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -56,10 +57,10 @@ public class VisitaController {
 
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Agrega una visita a la quinta que se envía como parámetro dentro de visitaDTO")
-	@RequestMapping(path = "/", method = RequestMethod.POST, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE})
+	@RequestMapping(path = "/", method = RequestMethod.POST)
 	@ResponseStatus(value = HttpStatus.CREATED)
-	public VisitaResponse saveVisita(@RequestPart("visitaDTO") VisitaDTO visitaDTO, @RequestPart(required = false, value = "files") List<MultipartFile> files) throws BadRequestExc, IOException, ResourceNotFoundExc {
-		return visitaService.save(visitaDTO, files);
+	public VisitaResponse saveVisita(@RequestBody VisitaDTO visitaDTO) throws BadRequestExc, IOException, ResourceNotFoundExc {
+		return visitaService.save(visitaDTO);
 	}
 
 	@PreAuthorize("hasRole('ADMIN')")
@@ -72,15 +73,15 @@ public class VisitaController {
 	}
 
 	@ApiOperation(value = "Actualiza una visita según su ID. Puede editar cualquiera que esté agregado en la visita como integrante")
-	@RequestMapping(path = "/{id}", method = RequestMethod.PUT, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE})
+	@RequestMapping(path = "/{id}", method = RequestMethod.PUT)
 	@ResponseStatus(value = HttpStatus.OK)
-	public VisitaResponse updateVisita(@PathVariable Long id, @RequestPart("visitaDTO") VisitaDTO visitaDTO, @RequestPart(required = false, value = "files") List<MultipartFile> files) throws BadRequestExc, ResourceNotFoundExc {
+	public VisitaResponse updateVisita(@PathVariable Long id, @RequestBody VisitaDTO visitaDTO) throws BadRequestExc, ResourceNotFoundExc {
 		if (id == null) {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 		Visita visita = this.visitaService.get(id);
-		return this.visitaService.updateVisita(visita, visitaDTO, files);
+		return this.visitaService.updateVisita(visita, visitaDTO);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")

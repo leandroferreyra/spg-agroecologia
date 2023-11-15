@@ -20,7 +20,7 @@ public interface VisitaService {
 	
 	public Visita get(Long id) throws ResourceNotFoundExc;
 	
-	public VisitaResponse save(VisitaDTO visitaDTO, List<MultipartFile> files) throws ResourceNotFoundExc;
+	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc;
 	
 	public void deleteVisitaByID(Long id) throws ResourceNotFoundExc;
 	
@@ -28,6 +28,6 @@ public interface VisitaService {
 
 	public List<VisitaResponse> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
 	
-	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO, List<MultipartFile> files) throws BadRequestExc;
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc;
 	
 }

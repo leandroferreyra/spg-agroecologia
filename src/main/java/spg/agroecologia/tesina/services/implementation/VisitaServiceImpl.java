@@ -67,7 +67,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse save(VisitaDTO visitaDTO, List<MultipartFile> files) throws ResourceNotFoundExc {
+	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
 		Visita visita = new Visita();
 		visita.setFechaCreacion(OffsetDateTime.now());
@@ -137,7 +137,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO, List<MultipartFile> files) throws BadRequestExc {
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc {
 		
 		if (EstadoVisita.CERRADA.equals(visita.getEstado())) {
 			throw new BadRequestExc("La visita ya se encuentra cerrada");
