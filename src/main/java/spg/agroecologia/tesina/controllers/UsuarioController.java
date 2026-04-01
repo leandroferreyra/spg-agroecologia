@@ -58,6 +58,7 @@ public class UsuarioController {
 		return this.usuarioService.getUsuario(id);
 	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Setea el estado(activa o desactiva) del usuario pasado como parámetro")
 	@PutMapping("/estado/{id}/{estado}")
 	public void activacion(@PathVariable Integer id, @PathVariable String estado) throws BadRequestExc, ResourceNotFoundExc {

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import spg.agroecologia.tesina.dtos.responses.PosicionResponse;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
+import spg.agroecologia.tesina.enums.RolNombre;
 
 @Component
 public class UsuarioToUsuarioResponse implements Converter<Usuario, UsuarioResponse>{
@@ -22,6 +23,7 @@ public class UsuarioToUsuarioResponse implements Converter<Usuario, UsuarioRespo
 				.estado(source.getEstado())
 				.posicionResponse(PosicionResponse.builder().id(source.getPosicion().getId()).nombre(source.getPosicion().getNombre()).habilitado(source.getPosicion().getHabilitado()).build())
 				.roles(source.getRoles())
+				.isAdmin(source.getRoles().stream().anyMatch(rol -> rol.getNombre().equals(RolNombre.ROLE_ADMIN)))
 				.build();
 	}
 

@@ -26,6 +26,7 @@ public class UsuarioResponse {
 	private Boolean estado;
 	private String celular;
 	private PosicionResponse posicionResponse;
+	private Boolean isAdmin;
 	private Set<Rol> roles = new HashSet<>();
 	
 

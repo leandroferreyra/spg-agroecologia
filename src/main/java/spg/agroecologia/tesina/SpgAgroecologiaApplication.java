@@ -107,7 +107,7 @@ public class SpgAgroecologiaApplication implements CommandLineRunner{
 		Usuario superAdmin = new Usuario();
 		if (!optUsuarioSuperAdmin.isPresent()) {
 			superAdmin.setNombre("Super admin");
-			superAdmin.setCelular(" ");
+			superAdmin.setCelular("2216006006");
 			superAdmin.setEstado(true);
 			superAdmin.setEmail("agroecologiaspg@gmail.com");
 			superAdmin.setPassword(encoder().encode("Agroecologiaspg1"));
