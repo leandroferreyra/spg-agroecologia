@@ -1,6 +1,7 @@
 package spg.agroecologia.tesina.services.implementation;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -107,7 +108,7 @@ public class QuintaServiceImpl implements QuintaService {
 		quintaResponse.setSuperficieAgroecologiaInvernaculo(quintaDTO.getSuperficieAgroecologiaInvernaculo());
 		quintaResponse.setSelloGarantia(quintaDTO.getSelloGarantia());
 		Quinta quinta = this.responseToEntity.map(quintaResponse);
-		quinta.setFechaActualizacion(OffsetDateTime.now());
+		quinta.setFechaActualizacion(LocalDate.now());
 
 		List<ImagenQuinta> imagenes = new ArrayList<>();
 		if (files != null) {
@@ -131,8 +132,8 @@ public class QuintaServiceImpl implements QuintaService {
 	}
 
 	@Override
-	public void modificarFechaUltimaVisita(Long idQuinta, OffsetDateTime fechaUltimaVisita) {
-		this.quintaRepository.modificarFechaUltimaVisita(idQuinta, OffsetDateTime.now(), fechaUltimaVisita);
+	public void modificarFechaUltimaVisita(Long idQuinta, LocalDate fechaUltimaVisita) {
+		this.quintaRepository.modificarFechaUltimaVisita(idQuinta, LocalDate.now(), fechaUltimaVisita);
 	}
 
 }

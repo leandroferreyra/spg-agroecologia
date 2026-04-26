@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.dtos.responses;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -16,15 +17,15 @@ import spg.agroecologia.tesina.enums.EstadoVisita;
 public class VisitaResponse {
 
 	private Long id;
-	private OffsetDateTime fechaActualizacion;
-	private OffsetDateTime fechaCreacion;
-	private OffsetDateTime fechaVisita;
+	private LocalDate fechaActualizacion;
+	private LocalDate fechaCreacion;
+	private LocalDate fechaVisita;
 	private QuintaResponse quintaResponse;
 	private String usuarioOperacion;
 	private List<UsuarioResponse> integrantes;
 	private List<VisitaParametroResponse> visitaParametrosResponse;
 	private List<ImagenResponse> imagenes;
-	private String comentarioImagenes;
+	private String comentarios;
 	private String estadoVisita;
 	
 }

@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.dtos.responses;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -25,8 +26,8 @@ public class QuintaResponse {
 	private Double superficieAgroecologiaCampo;
 	private String comentarios;
 	private String usuarioOperacion;
-	private OffsetDateTime fechaCreacion;
-	private OffsetDateTime fechaUltimaVisita;
+	private LocalDate fechaCreacion;
+	private LocalDate fechaUltimaVisita;
 	private List<ImagenResponse> imagenes;
 	
 }

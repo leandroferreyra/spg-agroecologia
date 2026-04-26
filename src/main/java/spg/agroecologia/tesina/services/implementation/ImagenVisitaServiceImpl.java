@@ -50,7 +50,7 @@ public class ImagenVisitaServiceImpl implements ImagenVisitaService {
 	}
 
 	@Override
-	public List<ImagenResponse> saveImagen(Integer visitaId, List<MultipartFile> files, String comentarioImagenes)
+	public List<ImagenResponse> saveImagen(Integer visitaId, List<MultipartFile> files)
 			throws BadRequestExc, ResourceNotFoundExc {
 		if (visitaId == null) {
 			throw new BadRequestExc("Visita id no puede ser nulo");
@@ -76,7 +76,6 @@ public class ImagenVisitaServiceImpl implements ImagenVisitaService {
 			});
 		}
 		visita.get().getImagenes().addAll(imagenes);
-		visita.get().setComentarioImagenes(comentarioImagenes);
 		List<ImagenVisita> imagenesGuardadas = this.repository.saveAll(imagenes);
 		return imagenesGuardadas.stream().map(imagen -> 
 				{

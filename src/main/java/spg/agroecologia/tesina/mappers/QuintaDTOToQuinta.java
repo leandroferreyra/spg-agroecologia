@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.mappers;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 import org.springframework.stereotype.Component;
@@ -23,8 +24,8 @@ public class QuintaDTOToQuinta implements IMapper<QuintaDTO, Quinta> {
 		quinta.setSuperficieAgroecologiaInvernaculo(in.getSuperficieAgroecologiaInvernaculo());
 		quinta.setSuperficieTotalCampo(in.getSuperficieTotalCampo());
 		quinta.setSuperficieTotalInvernaculo(in.getSuperficieTotalInvernaculo());
-		quinta.setFechaCreacion(OffsetDateTime.now());
-		quinta.setFechaActualizacion(OffsetDateTime.now());
+		quinta.setFechaCreacion(LocalDate.now());
+		quinta.setFechaActualizacion(LocalDate.now());
 		quinta.setUsuarioOperacion(in.getUsuarioOperacion());
 		return quinta;
 	}

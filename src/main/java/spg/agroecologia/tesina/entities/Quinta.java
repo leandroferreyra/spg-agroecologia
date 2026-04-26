@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.entities;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 import javax.persistence.CascadeType;
@@ -50,10 +51,10 @@ public class Quinta {
 	private String comentarios;
 	
 	@Column(name="fecha_creacion", nullable = false)
-	private OffsetDateTime fechaCreacion;
+	private LocalDate fechaCreacion;
 	
 	@Column(name="fecha_actualizacion", nullable = false)
-	private OffsetDateTime fechaActualizacion;
+	private LocalDate fechaActualizacion;
 	
 	@Column(name="usuario_operacion", nullable = false)
 	private String usuarioOperacion;
@@ -65,6 +66,6 @@ public class Quinta {
     private List<ImagenQuinta> imagenes;
     
     @Column(name="fecha_ultima_visita", nullable = true)
-	private OffsetDateTime fechaUltimaVisita;
+	private LocalDate fechaUltimaVisita;
 	
 }

@@ -15,6 +15,6 @@ public interface ImagenVisitaService {
 	
 	public void deleteImagenById(Long imagenId) throws BadRequestExc;
 
-	public List<ImagenResponse> saveImagen(Integer visitaId, List<MultipartFile> files, String comentarioImagenes) throws BadRequestExc, ResourceNotFoundExc;
+	public List<ImagenResponse> saveImagen(Integer visitaId, List<MultipartFile> files) throws BadRequestExc, ResourceNotFoundExc;
 
 }

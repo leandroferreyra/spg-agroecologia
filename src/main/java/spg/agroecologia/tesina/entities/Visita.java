@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.entities;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,13 +36,13 @@ public class Visita {
 	private Quinta quinta;
 
 	@Column(name = "fecha_creacion", nullable = false)
-	private OffsetDateTime fechaCreacion;
+	private LocalDate fechaCreacion;
 
 	@Column(name = "fecha_actualizacion", nullable = false)
-	private OffsetDateTime fechaActualizacion;
+	private LocalDate fechaActualizacion;
 
 	@Column(name = "fecha_visita", nullable = false)
-	private OffsetDateTime fechaVisita;
+	private LocalDate fechaVisita;
 
 	@Column(name = "usuario_operacion", nullable = false)
 	private String usuarioOperacion;
@@ -55,8 +56,8 @@ public class Visita {
     @OneToMany(mappedBy = "visita", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ImagenVisita> imagenes;
     
-	@Column(name = "comentario_imagenes", nullable = true)
-	private String comentarioImagenes;
+	@Column(name = "comentarios", nullable = true)
+	private String comentarios;
 
 	@Enumerated(EnumType.STRING)
 	private EstadoVisita estado;

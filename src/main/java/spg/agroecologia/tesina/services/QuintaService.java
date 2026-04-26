@@ -1,7 +1,7 @@
 package spg.agroecologia.tesina.services;
 
 import java.io.IOException;
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
@@ -26,6 +26,6 @@ public interface QuintaService {
 	
 	public boolean existsQuintaByID(Long id);
 	
-	void modificarFechaUltimaVisita(Long idQuinta, OffsetDateTime fechaUltimaVisita);
+	void modificarFechaUltimaVisita(Long idQuinta, LocalDate fechaUltimaVisita);
 
 }

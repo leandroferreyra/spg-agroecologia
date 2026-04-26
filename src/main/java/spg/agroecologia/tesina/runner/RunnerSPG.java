@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.runner;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -194,8 +195,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta1.setSuperficieAgroecologiaCampo(1D);
         quinta1.setSuperficieAgroecologiaInvernaculo(1D);
         quinta1.setComentarios(" ");
-        quinta1.setFechaCreacion(OffsetDateTime.now());
-        quinta1.setFechaActualizacion(OffsetDateTime.now());
+        quinta1.setFechaCreacion(LocalDate.now());
+        quinta1.setFechaActualizacion(LocalDate.now());
         quinta1.setUsuarioOperacion("Backend Runner");
         
         Quinta quinta2 = new Quinta();
@@ -208,8 +209,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta2.setSuperficieAgroecologiaCampo(1D);
         quinta2.setSuperficieAgroecologiaInvernaculo(1D);
         quinta2.setComentarios(" ");
-        quinta2.setFechaCreacion(OffsetDateTime.now());
-        quinta2.setFechaActualizacion(OffsetDateTime.now());
+        quinta2.setFechaCreacion(LocalDate.now());
+        quinta2.setFechaActualizacion(LocalDate.now());
         quinta2.setUsuarioOperacion("Backend Runner");
         quinta2.setVisitas(Collections.emptyList());
         
@@ -223,8 +224,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta3.setSuperficieAgroecologiaCampo(1D);
         quinta3.setSuperficieAgroecologiaInvernaculo(1D);
         quinta3.setComentarios(" ");
-        quinta3.setFechaCreacion(OffsetDateTime.now());
-        quinta3.setFechaActualizacion(OffsetDateTime.now());
+        quinta3.setFechaCreacion(LocalDate.now());
+        quinta3.setFechaActualizacion(LocalDate.now());
         quinta3.setUsuarioOperacion("Backend Runner");
         quinta3.setVisitas(Collections.emptyList());
         
@@ -238,8 +239,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta4.setSuperficieAgroecologiaCampo(1D);
         quinta4.setSuperficieAgroecologiaInvernaculo(1D);
         quinta4.setComentarios(" ");
-        quinta4.setFechaCreacion(OffsetDateTime.now());
-        quinta4.setFechaActualizacion(OffsetDateTime.now());
+        quinta4.setFechaCreacion(LocalDate.now());
+        quinta4.setFechaActualizacion(LocalDate.now());
         quinta4.setUsuarioOperacion("Backend Runner");
         quinta4.setVisitas(Collections.emptyList());
         
@@ -253,8 +254,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta5.setSuperficieAgroecologiaCampo(1D);
         quinta5.setSuperficieAgroecologiaInvernaculo(1D);
         quinta5.setComentarios(" ");
-        quinta5.setFechaCreacion(OffsetDateTime.now());
-        quinta5.setFechaActualizacion(OffsetDateTime.now());
+        quinta5.setFechaCreacion(LocalDate.now());
+        quinta5.setFechaActualizacion(LocalDate.now());
         quinta5.setUsuarioOperacion("Backend Runner");
         quinta5.setVisitas(Collections.emptyList());
         
@@ -268,8 +269,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta6.setSuperficieAgroecologiaCampo(1D);
         quinta6.setSuperficieAgroecologiaInvernaculo(1D);
         quinta6.setComentarios(" ");
-        quinta6.setFechaCreacion(OffsetDateTime.now());
-        quinta6.setFechaActualizacion(OffsetDateTime.now());
+        quinta6.setFechaCreacion(LocalDate.now());
+        quinta6.setFechaActualizacion(LocalDate.now());
         quinta6.setUsuarioOperacion("Backend Runner");
         quinta6.setVisitas(Collections.emptyList());
         
@@ -283,8 +284,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta7.setSuperficieAgroecologiaCampo(1D);
         quinta7.setSuperficieAgroecologiaInvernaculo(1D);
         quinta7.setComentarios(" ");
-        quinta7.setFechaCreacion(OffsetDateTime.now());
-        quinta7.setFechaActualizacion(OffsetDateTime.now());
+        quinta7.setFechaCreacion(LocalDate.now());
+        quinta7.setFechaActualizacion(LocalDate.now());
         quinta7.setUsuarioOperacion("Backend Runner");
         quinta7.setVisitas(Collections.emptyList());
         
@@ -298,8 +299,8 @@ public class RunnerSPG implements CommandLineRunner {
         quinta8.setSuperficieAgroecologiaCampo(1D);
         quinta8.setSuperficieAgroecologiaInvernaculo(1D);
         quinta8.setComentarios(" ");
-        quinta8.setFechaCreacion(OffsetDateTime.now());
-        quinta8.setFechaActualizacion(OffsetDateTime.now());
+        quinta8.setFechaCreacion(LocalDate.now());
+        quinta8.setFechaActualizacion(LocalDate.now());
         quinta8.setUsuarioOperacion("Backend Runner");
         quinta8.setVisitas(Collections.emptyList());
         

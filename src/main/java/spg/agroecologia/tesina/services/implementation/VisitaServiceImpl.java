@@ -1,5 +1,6 @@
 package spg.agroecologia.tesina.services.implementation;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,9 +71,9 @@ public class VisitaServiceImpl implements VisitaService {
 	public VisitaResponse save(VisitaDTO visitaDTO) throws ResourceNotFoundExc {
 		QuintaResponse quintaResponse = this.quintaService.getQuinta(visitaDTO.getQuintaId().longValue());
 		Visita visita = new Visita();
-		visita.setFechaCreacion(OffsetDateTime.now());
+		visita.setFechaCreacion(LocalDate.now());
 		visita.setFechaVisita(visitaDTO.getFechaVisita());
-		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setFechaActualizacion(LocalDate.now());
 		visita.setQuinta(this.responseToQuinta.map(quintaResponse));
 		
 		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
@@ -104,7 +105,7 @@ public class VisitaServiceImpl implements VisitaService {
 		});
 
 		visita.setImagenes(Collections.emptyList());
-		visita.setComentarioImagenes(null);
+		visita.setComentarios(visitaDTO.getComentarios());
 		visita.setEstado(EstadoVisita.ABIERTA);
 		Visita visitaGuardada = this.repository.save(visita);
 		this.quintaService.modificarFechaUltimaVisita(visitaGuardada.getQuinta().getId(),
@@ -147,7 +148,7 @@ public class VisitaServiceImpl implements VisitaService {
 			throw new BadRequestExc("La visita ya se encuentra cerrada");
 		}
 
-		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setFechaActualizacion(LocalDate.now());
 		
 		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
@@ -223,7 +224,7 @@ public class VisitaServiceImpl implements VisitaService {
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
 		Visita visita = this.get(id);
-		visita.setFechaActualizacion(OffsetDateTime.now());
+		visita.setFechaActualizacion(LocalDate.now());
 		visita.setEstado(EstadoVisita.CERRADA);
 		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication()
 				.getPrincipal();

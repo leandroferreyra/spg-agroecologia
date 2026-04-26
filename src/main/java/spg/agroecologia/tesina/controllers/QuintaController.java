@@ -59,7 +59,7 @@ public class QuintaController {
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Elimina una quinta según su ID. Debe ser administrador")
-	@DeleteMapping("/deleteByID/{id}")
+	@DeleteMapping("/{id}")
 	@ResponseStatus(value = HttpStatus.OK)
 	public void deleteByID(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		log.info("Request received for DELETE [/quintas/deleteByID/:id]");

@@ -35,9 +35,8 @@ public class ImagenVisitaController {
 	@RequestMapping(path = "/{visitaId}", method = RequestMethod.POST, consumes = { MediaType.MULTIPART_FORM_DATA_VALUE})
 	@ResponseStatus(value = HttpStatus.OK)
 	public List<ImagenResponse> guardarImagenVisita(@PathVariable Integer visitaId,
-					@RequestPart(required = false, value = "files") List<MultipartFile> files,
-					@RequestParam String comentarioImagenes) throws BadRequestExc, IOException, ResourceNotFoundExc {
-		return this.imagenVisitaService.saveImagen(visitaId, files, comentarioImagenes);
+					@RequestPart(required = false, value = "files") List<MultipartFile> files) throws BadRequestExc, IOException, ResourceNotFoundExc {
+		return this.imagenVisitaService.saveImagen(visitaId, files);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
