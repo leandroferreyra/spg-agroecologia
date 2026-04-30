@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 public class JwtDTO {
 	
 	private String token;
-//	private String bearer = "Bearer ";
+	private Long id;
 	private String usuario;
 	private Collection<? extends GrantedAuthority> authorities;
 	

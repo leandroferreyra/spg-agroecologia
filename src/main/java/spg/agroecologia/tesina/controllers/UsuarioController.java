@@ -1,13 +1,11 @@
 package spg.agroecologia.tesina.controllers;
 
-import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -21,9 +19,12 @@ import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import spg.agroecologia.tesina.dtos.requests.ChangePasswordDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
+import spg.agroecologia.tesina.exceptions.ConflictEmailExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.services.UsuarioService;
 import spg.agroecologia.tesina.validations.UsuariosValidation;
@@ -54,8 +55,20 @@ public class UsuarioController {
 	@ApiOperation(value = "Retorna un usuario según su ID")
 	@GetMapping("/{id}")
 	@ResponseStatus(value = HttpStatus.OK)
-	public Usuario getUsuarioById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
+	public UsuarioResponse getUsuarioById(@PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc {
 		return this.usuarioService.getUsuario(id);
+	}
+	
+	@PreAuthorize("hasRole('ADMIN')")
+	@ApiOperation(value = "Actualiza un usuario según su ID. Debe ser administrador. Puede actualizar nombre, celular, posición y organización")
+	@PutMapping("/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void update(@PathVariable Long id, @RequestBody UsuarioDTO usuarioDTO) throws BadRequestExc, ResourceNotFoundExc {
+		if (id == null) {
+			log.error("El parámetro 'ID' es obligatorio.");
+			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
+		}
+		this.usuarioService.update(id, usuarioDTO);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
@@ -71,8 +84,7 @@ public class UsuarioController {
 	@ResponseStatus(value = HttpStatus.OK)
 	public void convertirEnAdmin(@PathVariable Long id, @RequestParam Boolean rolAdmin) throws BadRequestExc, ResourceNotFoundExc {
 		this.usuarioValidation.validateID(id);
-		Usuario usuario = this.usuarioService.getUsuario(id);
-		this.usuarioService.cambiarRolAdmin(usuario, rolAdmin);
+		this.usuarioService.cambiarRolAdmin(id, rolAdmin);
 	}
 	
 	@ApiOperation(value = "Envia por mail la nueva clave de un usuario")
@@ -86,7 +98,7 @@ public class UsuarioController {
 		if (!usuario.isPresent()) {
 			throw new ResourceNotFoundExc("No se encuentra usuario con email: " + email);
 		}
-		this.usuarioService.updatePassword(usuario.get());
+		this.usuarioService.envioNuevaClave(usuario.get());
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
@@ -98,7 +110,6 @@ public class UsuarioController {
 		this.usuarioService.deleteUsuarioByID(id);
 	}
 	
-	
 	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza un usuario según su ID. Debe ser administrador. Puede actualizar nombre, organización y estado.")
 	@PatchMapping("/updateUsuario/{id}")
@@ -108,14 +119,13 @@ public class UsuarioController {
 			log.error("El parámetro 'ID' es obligatorio.");
 			throw new BadRequestExc("El parámetro 'ID' es obligatorio.");
 		}
-		Usuario u = this.usuarioService.getUsuario(id);
-			fields.forEach((key, value) -> {
-				Field field = ReflectionUtils.findField(Usuario.class, (String) key);
-				field.setAccessible(true);
-				ReflectionUtils.setField(field, u, value);
-			});
-		this.usuarioService.updateUsuario(u);
+		this.usuarioService.updateUsuario(id, fields);
 	}
 	
-
+	@ApiOperation(value = "Cambiar password manualmente")
+	@PutMapping("/changePassword/{id}")
+	@ResponseStatus(value = HttpStatus.OK)
+	public void changePassword(@RequestBody ChangePasswordDTO changePasswordDTO, @PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc, ConflictEmailExc {
+		this.usuarioService.changePassword(id, changePasswordDTO);
+	}
 }

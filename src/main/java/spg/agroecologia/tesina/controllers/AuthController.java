@@ -2,7 +2,6 @@ package spg.agroecologia.tesina.controllers;
 
 import java.util.Optional;
 
-import org.springframework.context.annotation.Lazy;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -10,10 +9,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -21,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import spg.agroecologia.tesina.dtos.requests.ChangePasswordDTO;
 import spg.agroecologia.tesina.dtos.requests.JwtDTO;
 import spg.agroecologia.tesina.dtos.requests.LoginDTO;
 import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
@@ -43,12 +38,10 @@ public class AuthController {
 	
 	private final UsuarioService usuarioService;
 	private final UsuariosValidation usuarioValidation;
-	private final PasswordEncoder passwordEncoder;
 	private final AuthenticationManager authenticationManager;
 	private final JwtProvider jwtProvider;
 	private final LoginValidation loginValidation;
 	private final UsuarioDTOtoUsuario usuarioMapper;
-	
 	
 	@ApiOperation(value = "Guarda un usuario en la bbdd", notes="El correo no debe estar utilizado.")
 	@PostMapping("/registro")
@@ -71,21 +64,10 @@ public class AuthController {
 		JwtDTO jwtDTO = new JwtDTO(jwt, userDetails.getUsername(), userDetails.getAuthorities());
 		Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(login.getEmail());
 		if (usuario.get().getEstado().equals(Boolean.FALSE)) {
-			throw new BadRequestExc("El email se encuentra deshabilitado. Revise su correo para activarlo.");
+			throw new BadRequestExc("El email se encuentra deshabilitado. Aguarde a ser activado.");
 		}
+		jwtDTO.setId(usuario.get().getId());
 		return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
-	}
-	
-	@ApiOperation(value = "Cambiar password manualmente")
-	@PutMapping("/changePassword/{id}")
-	@ResponseStatus(value = HttpStatus.OK)
-	public void changePassword(@RequestBody ChangePasswordDTO changePasswordDTO, @PathVariable Long id) throws BadRequestExc, ResourceNotFoundExc, ConflictEmailExc {
-		Usuario usuario = this.usuarioService.getUsuario(id);
-		if (!passwordEncoder.matches(changePasswordDTO.getClaveAnterior(), usuario.getPassword())) {
-			throw new BadRequestExc("La clave anterior no es correcta.");
-		}
-		usuario.setPassword(passwordEncoder.encode(changePasswordDTO.getClaveNueva()));
-		this.usuarioService.updateUsuario(usuario);
 	}
 
 }

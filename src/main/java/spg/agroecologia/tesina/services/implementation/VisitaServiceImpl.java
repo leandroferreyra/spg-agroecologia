@@ -28,6 +28,7 @@ import spg.agroecologia.tesina.exceptions.BadRequestExc;
 import spg.agroecologia.tesina.exceptions.ResourceNotFoundExc;
 import spg.agroecologia.tesina.mappers.QuintaResponseToQuinta;
 import spg.agroecologia.tesina.mappers.VisitaToVisitaResponse;
+import spg.agroecologia.tesina.repositories.UsuarioRepository;
 import spg.agroecologia.tesina.repositories.VisitaRepository;
 import spg.agroecologia.tesina.security.jwt.JwtProvider;
 import spg.agroecologia.tesina.security.model.UsuarioPrincipal;
@@ -46,7 +47,7 @@ public class VisitaServiceImpl implements VisitaService {
 	private final QuintaService quintaService;
 	private final QuintaResponseToQuinta responseToQuinta;
 	private final VisitaToVisitaResponse mapVisitaToVisitaResponse;
-	private final UsuarioService usuarioService;
+	private final UsuarioRepository usuarioRepository;
 
 	@Transactional(readOnly = true)
 	@Override
@@ -82,9 +83,12 @@ public class VisitaServiceImpl implements VisitaService {
 		List<Usuario> integrantes = new ArrayList<>();
 		visitaDTO.getIntegrantes().stream().forEach(id -> {
 			try {
-				Usuario integrante = this.usuarioService.getUsuario(id.longValue());
-				integrante.getVisitas().add(visita);
-				integrantes.add(integrante);
+				Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
+				if (!integrante.isPresent()) {
+					throw new ResourceNotFoundExc("Usuario no encontrado.");
+				}
+				integrante.get().getVisitas().add(visita);
+				integrantes.add(integrante.get());
 			} catch (ResourceNotFoundExc e) {
 				e.printStackTrace();
 			}
@@ -149,22 +153,13 @@ public class VisitaServiceImpl implements VisitaService {
 		}
 
 		visita.setFechaActualizacion(LocalDate.now());
-		
+		visita.setComentarios(visitaDTO.getComentarios());
 		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
 
 		// Solo el admin puede manipular integrantes y fecha de visita.
 		visita.setFechaVisita(visitaDTO.getFechaVisita() == null ? visita.getFechaVisita() : visitaDTO.getFechaVisita()); // Esto es por si desde el swagger mandan null
-		
-	
 
-		// Este if es para ver si envían lista vacía desde swagger para que ponga los que ya estaban previamente.
-//		if (visitaDTO.getIntegrantes() == null || visitaDTO.getIntegrantes().size() == 0) {
-//			visita.getIntegrantes().stream().forEach(usuario -> {
-//				usuario.getVisitas().add(visita);
-//				visita.getIntegrantes().add(usuario);
-//			});
-//		} else {
 		if (visitaDTO.getIntegrantes() != null) {
 			if (visita.getIntegrantes() != null) {
 				visita.getIntegrantes().forEach(usuario -> usuario.getVisitas().remove(visita));
@@ -174,15 +169,17 @@ public class VisitaServiceImpl implements VisitaService {
 			}
 			visitaDTO.getIntegrantes().stream().forEach(id -> {
 				try {
-					Usuario integrante = this.usuarioService.getUsuario(id.longValue());
-					integrante.getVisitas().add(visita);
-					visita.getIntegrantes().add(integrante);
+					Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
+					if (!integrante.isPresent()) {
+						throw new ResourceNotFoundExc("Usuario no encontrado");
+					}
+					integrante.get().getVisitas().add(visita);
+					visita.getIntegrantes().add(integrante.get());
 				} catch (ResourceNotFoundExc e) {
 					e.printStackTrace();
 				}
 			});
 		}
-//		}
 
 		// Actualiza los parametros
 		List<VisitaParametroDTO> parametrosDTO = visitaDTO.getParametros();

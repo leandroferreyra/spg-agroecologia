@@ -1,8 +1,11 @@
 package spg.agroecologia.tesina.services;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
+import spg.agroecologia.tesina.dtos.requests.ChangePasswordDTO;
+import spg.agroecologia.tesina.dtos.requests.UsuarioDTO;
 import spg.agroecologia.tesina.dtos.responses.UsuarioResponse;
 import spg.agroecologia.tesina.entities.Usuario;
 import spg.agroecologia.tesina.exceptions.BadRequestExc;
@@ -16,15 +19,17 @@ public interface UsuarioService {
 	
 	public List<UsuarioResponse> getUsuariosActivos();
 	
-	public Usuario getUsuario(Long id) throws ResourceNotFoundExc;
+	public UsuarioResponse getUsuario(Long id) throws ResourceNotFoundExc;
 	
 	public Optional<Usuario> getUsuarioByEmail(String email);
 	
 	public void saveUsuario(Usuario usuario) throws ConflictEmailExc;
 	
-	public void updateUsuario(Usuario usuario);
+	public void updateUsuario(Long idUsuario, Map<Object, Object> fields) throws ResourceNotFoundExc;
 	
-	public void cambiarRolAdmin(Usuario usuario, Boolean rolAdmin) throws BadRequestExc;
+	public void update(Long idUsuario, UsuarioDTO usuarioDTO) throws ResourceNotFoundExc;
+	
+	public void cambiarRolAdmin(Long idUsuario, Boolean rolAdmin) throws BadRequestExc, ResourceNotFoundExc;
 	
 	public void setearEstado(Integer usuarioId, String estado) throws BadRequestExc, ResourceNotFoundExc;
 	
@@ -32,6 +37,8 @@ public interface UsuarioService {
 	
 	public Boolean existeEmailUsuario(String email);
 
-	public void updatePassword(Usuario usuario);
+	public void envioNuevaClave(Usuario usuario);
+	
+	public void changePassword(Long idUsuario, ChangePasswordDTO changePasswordDTO) throws ResourceNotFoundExc, BadRequestExc;
 	
 }
