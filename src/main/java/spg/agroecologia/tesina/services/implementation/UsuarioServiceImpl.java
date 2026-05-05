@@ -126,19 +126,24 @@ public class UsuarioServiceImpl implements UsuarioService {
 		}
 		String subject;
 		String mensaje;
-		Rol rol = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
+		Rol rolAdmnistrador = rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get();
+		Rol rolUsuario = rolService.getRolByNombre(RolNombre.ROLE_USER).get();
 		if (rolAdmin) {
-			if (usuario.get().getRoles().contains(rol)) {
+			if (usuario.get().getRoles().contains(rolAdmnistrador)) {
 				throw new BadRequestExc("El usuario ya posee rol administrador.");
 			}
-			usuario.get().getRoles().add(rol);
+			Set<Rol> roles = new HashSet<Rol>();
+			roles.add(rolAdmnistrador);
+			usuario.get().setRoles(roles);
 			subject = "Nuevo rol admin agregado";
 			mensaje = "Su cuenta tiene el nuevo rol de administrador/a";
 		} else {
-			if (!usuario.get().getRoles().contains(rol)) {
+			if (!usuario.get().getRoles().contains(rolAdmnistrador)) {
 				throw new BadRequestExc("El usuario no posee rol administrador.");
 			}
-			usuario.get().getRoles().remove(rol);
+			Set<Rol> roles = new HashSet<Rol>();
+			roles.add(rolUsuario);
+			usuario.get().setRoles(roles);
 			subject = "Rol admin removido";
 			mensaje = "Se ha removido el rol administrador/a de su cuenta";
 		}

@@ -59,7 +59,6 @@ public class UsuarioController {
 		return this.usuarioService.getUsuario(id);
 	}
 	
-	@PreAuthorize("hasRole('ADMIN')")
 	@ApiOperation(value = "Actualiza un usuario según su ID. Debe ser administrador. Puede actualizar nombre, celular, posición y organización")
 	@PutMapping("/{id}")
 	@ResponseStatus(value = HttpStatus.OK)
@@ -87,10 +86,10 @@ public class UsuarioController {
 		this.usuarioService.cambiarRolAdmin(id, rolAdmin);
 	}
 	
-	@ApiOperation(value = "Envia por mail la nueva clave de un usuario")
+	@ApiOperation(value = "Envia por mail la nueva clave de un usuario cuando pone 'Recuperar clave'")
 	@PutMapping("/sendNewPassword/{email}")
 	@ResponseStatus(value = HttpStatus.OK)
-	public void convertirEnAdmin(@PathVariable String email) throws BadRequestExc, ResourceNotFoundExc {
+	public void recuperoClave(@PathVariable String email) throws BadRequestExc, ResourceNotFoundExc {
 		if (StringUtils.isBlank(email)) {
 			throw new BadRequestExc("Email es obligatorio");
 		}

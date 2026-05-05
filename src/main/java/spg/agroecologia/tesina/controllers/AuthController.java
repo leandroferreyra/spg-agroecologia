@@ -2,6 +2,8 @@ package spg.agroecologia.tesina.controllers;
 
 import java.util.Optional;
 
+import javax.security.sasl.AuthenticationException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -57,17 +59,22 @@ public class AuthController {
 	public ResponseEntity<JwtDTO> login(@RequestBody LoginDTO login) throws BadRequestExc {
 		log.info("Request received for POST [/login/]");
 		this.loginValidation.validateLogin(login);
-		Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(login.getEmail(), login.getPassword()));
-		SecurityContextHolder.getContext().setAuthentication(auth);
-		String jwt = jwtProvider.generateToken(auth);
-		UserDetails userDetails = (UserDetails) auth.getPrincipal();
-		JwtDTO jwtDTO = new JwtDTO(jwt, userDetails.getUsername(), userDetails.getAuthorities());
-		Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(login.getEmail());
-		if (usuario.get().getEstado().equals(Boolean.FALSE)) {
-			throw new BadRequestExc("El email se encuentra deshabilitado. Aguarde a ser activado.");
+		try {
+			Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(login.getEmail(), login.getPassword()));			
+			SecurityContextHolder.getContext().setAuthentication(auth);
+			String jwt = jwtProvider.generateToken(auth);
+			UserDetails userDetails = (UserDetails) auth.getPrincipal();
+			JwtDTO jwtDTO = new JwtDTO(jwt, userDetails.getUsername(), userDetails.getAuthorities());
+			Optional<Usuario> usuario = this.usuarioService.getUsuarioByEmail(login.getEmail());
+			if (usuario.get().getEstado().equals(Boolean.FALSE)) {
+				throw new BadRequestExc("El email se encuentra deshabilitado. Aguarde a ser activado.");
+			}
+			jwtDTO.setId(usuario.get().getId());
+			return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
+		} catch (Exception e) {
+			throw new BadRequestExc("Las credenciales son inválidas.");
 		}
-		jwtDTO.setId(usuario.get().getId());
-		return new ResponseEntity<JwtDTO>(jwtDTO, HttpStatus.OK);
+
 	}
 
 }
