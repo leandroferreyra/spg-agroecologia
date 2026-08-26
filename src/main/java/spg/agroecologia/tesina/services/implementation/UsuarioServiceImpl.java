@@ -95,8 +95,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 			roles.add(rolService.getRolByNombre(RolNombre.ROLE_ADMIN).get());
 		}
 		usuario.setRoles(roles);
-		Usuario usuarioGuardado = this.repository.save(usuario);
-		// TODO reemplazar por email del admin.
+		Usuario usuarioGuardado = this.repository.save(usuario); 
 		this.emailSenderService.sendEmail("agroecologiaspg@gmail.com", SUBJECT_ADMIN_ACTIVAR_CUENTA,
 				MENSAJE_ACTIVA_CUENTA + usuarioGuardado.getId());
 	}
@@ -111,7 +110,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 		fields.forEach((key, value) -> {
 			Field field = ReflectionUtils.findField(Usuario.class, (String) key);
 			field.setAccessible(true);
-			ReflectionUtils.setField(field, u, value);
+			ReflectionUtils.setField(field, u.get(), value);
 		});
 		u.get().setFechaActualizacion(OffsetDateTime.now());
 		this.repository.save(u.get());

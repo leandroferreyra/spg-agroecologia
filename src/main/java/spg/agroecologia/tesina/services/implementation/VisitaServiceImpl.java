@@ -81,18 +81,14 @@ public class VisitaServiceImpl implements VisitaService {
 		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
 
 		List<Usuario> integrantes = new ArrayList<>();
-		visitaDTO.getIntegrantes().stream().forEach(id -> {
-			try {
-				Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
-				if (!integrante.isPresent()) {
-					throw new ResourceNotFoundExc("Usuario no encontrado.");
-				}
-				integrante.get().getVisitas().add(visita);
-				integrantes.add(integrante.get());
-			} catch (ResourceNotFoundExc e) {
-				e.printStackTrace();
+		for (Integer id : visitaDTO.getIntegrantes()) {
+			Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
+			if (!integrante.isPresent()) {
+				throw new ResourceNotFoundExc("Usuario no encontrado.");
 			}
-		});
+			integrante.get().getVisitas().add(visita);
+			integrantes.add(integrante.get());
+		}
 		visita.setIntegrantes(integrantes);
 
 		visitaDTO.getParametros().stream().forEach(visitaParametroDTO -> {
@@ -146,7 +142,7 @@ public class VisitaServiceImpl implements VisitaService {
 
 	@Transactional
 	@Override
-	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc {
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc, ResourceNotFoundExc {
 
 		if (EstadoVisita.CERRADA.equals(visita.getEstado())) {
 			throw new BadRequestExc("La visita ya se encuentra cerrada");
@@ -167,18 +163,14 @@ public class VisitaServiceImpl implements VisitaService {
 			} else {
 				visita.setIntegrantes(new ArrayList<>());
 			}
-			visitaDTO.getIntegrantes().stream().forEach(id -> {
-				try {
-					Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
-					if (!integrante.isPresent()) {
-						throw new ResourceNotFoundExc("Usuario no encontrado");
-					}
-					integrante.get().getVisitas().add(visita);
-					visita.getIntegrantes().add(integrante.get());
-				} catch (ResourceNotFoundExc e) {
-					e.printStackTrace();
+			for (Integer id : visitaDTO.getIntegrantes()) {
+				Optional<Usuario> integrante = this.usuarioRepository.findById(id.longValue());
+				if (!integrante.isPresent()) {
+					throw new ResourceNotFoundExc("Usuario no encontrado");
 				}
-			});
+				integrante.get().getVisitas().add(visita);
+				visita.getIntegrantes().add(integrante.get());
+			}
 		}
 
 		// Actualiza los parametros

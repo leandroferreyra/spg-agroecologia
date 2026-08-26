@@ -28,6 +28,6 @@ public interface VisitaService {
 
 	public List<VisitaResponse> getByQuintaID(Long quintaId) throws ResourceNotFoundExc;
 	
-	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc;
+	public VisitaResponse updateVisita(Visita visita, VisitaDTO visitaDTO) throws BadRequestExc, ResourceNotFoundExc;
 	
 }

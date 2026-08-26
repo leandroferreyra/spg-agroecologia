@@ -1,31 +1,16 @@
-version: "3"
-services: 
-  springboot-app:
-    container_name: spg
+services:
+  backend:
+    container_name: spg-backend
     image: leandroferreyra22/agroecologia:v1
     build: .
-    restart: always
+    restart: unless-stopped
     ports:
-      - 9090:8080
-    networks:
-      spring-network:
-    environment:
-      MYSQL_HOST: mysqldb
-      MYSQL_PORT: 3306
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root 
-    depends_on:
-      - mysqldb
-      
-  mysqldb:
-    container_name: mysqldb
-    image: mysql
-    ports:
-      - 3307:3306
-    networks:
-      spring-network:
-    environment:
-      MYSQL_DATABASE: spg_agroecologia
-      MYSQL_ROOT_PASSWORD: root
-networks:
-    spring-network:
+      - "9090:8080"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/tesina/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
