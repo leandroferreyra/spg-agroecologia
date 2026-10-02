@@ -1,7 +1,10 @@
 # Etapa 1: Compilación
 FROM maven:3.6.3-jdk-8 AS build
 WORKDIR /app
-COPY . .
+# Primero solo el pom para cachear dependencias entre builds
+COPY pom.xml .
+RUN mvn -q dependency:go-offline || true
+COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Etapa 2: Ejecución

@@ -1,0 +1,8 @@
+target
+.env
+.git
+.settings
+.classpath
+.project
+.factorypath
+*.log
