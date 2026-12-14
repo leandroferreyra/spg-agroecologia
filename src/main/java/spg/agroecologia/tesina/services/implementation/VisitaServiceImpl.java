@@ -148,15 +148,29 @@ public class VisitaServiceImpl implements VisitaService {
 			throw new BadRequestExc("La visita ya se encuentra cerrada");
 		}
 
+		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		boolean esAdmin = usuarioLogueado.getAuthorities().stream()
+				.anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+
+		// Un usuario no admin solo puede editar la visita si es integrante de la misma.
+		if (!esAdmin) {
+			boolean esIntegrante = visita.getIntegrantes() != null && visita.getIntegrantes().stream()
+					.anyMatch(usuario -> usuario.getEmail().equalsIgnoreCase(usuarioLogueado.getEmail()));
+			if (!esIntegrante) {
+				throw new BadRequestExc("Solo los integrantes de la visita pueden editarla");
+			}
+		}
+
 		visita.setFechaActualizacion(LocalDate.now());
 		visita.setComentarios(visitaDTO.getComentarios());
-		UsuarioPrincipal usuarioLogueado = (UsuarioPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		visita.setUsuarioOperacion(usuarioLogueado.getEmail());
 
 		// Solo el admin puede manipular integrantes y fecha de visita.
-		visita.setFechaVisita(visitaDTO.getFechaVisita() == null ? visita.getFechaVisita() : visitaDTO.getFechaVisita()); // Esto es por si desde el swagger mandan null
+		if (esAdmin) {
+			visita.setFechaVisita(visitaDTO.getFechaVisita() == null ? visita.getFechaVisita() : visitaDTO.getFechaVisita()); // Esto es por si desde el swagger mandan null
+		}
 
-		if (visitaDTO.getIntegrantes() != null) {
+		if (esAdmin && visitaDTO.getIntegrantes() != null) {
 			if (visita.getIntegrantes() != null) {
 				visita.getIntegrantes().forEach(usuario -> usuario.getVisitas().remove(visita));
 				visita.getIntegrantes().clear();
